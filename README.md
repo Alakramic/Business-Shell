@@ -43,7 +43,18 @@ Sin uso de cajas negra (`scipy`, `numpy`, `sklearn`, `statsmodels` prohibidos y 
 
 ## Ejecución Local Rápida
 
-### 1. Backend (FastAPI en puerto `8000`)
+### Opción recomendada: Script de gestión automática (`finrisk.sh`)
+```bash
+./finrisk.sh start          # Enciende backend (:8000) y frontend (:3000) en modo dev
+./finrisk.sh start --prod   # Modo producción (más rápido, ideal para la defensa)
+./finrisk.sh status         # Verifica PID y estado HTTP de ambos servicios
+./finrisk.sh logs           # Muestra logs en tiempo real (o: logs backend / logs frontend)
+./finrisk.sh test           # Ejecuta pytest + verificación TypeScript
+./finrisk.sh stop           # Apaga ambos servicios limpiamente
+```
+
+### Opción manual
+#### 1. Backend (FastAPI en puerto `8000`)
 ```bash
 cd backend
 python3 -m venv .venv

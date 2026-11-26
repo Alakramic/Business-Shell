@@ -14,6 +14,10 @@ frontend/out/
 frontend/.env*.local
 npm-debug.log*
 
+# Runtime PIDs & logs
+.run/
+frontend/tsconfig.tsbuildinfo
+
 # Exports / Temp artifacts
 *.xlsx
 *.m
