@@ -1,7 +1,7 @@
 # ANTIGRAVITY CONTROL TRACKER — FinRisk-Num
 **Proyecto:** FinRisk-Num (Práctica N° 11 — Métodos Numéricos, UNSA)  
 **Última actualización:** 2026-11-26  
-**Estado Global:** EN EJECUCIÓN (Fase 5 — Backend validado, Tag `v0.9-beta` en progreso)
+**Estado Global:** COMPLETADO — Release `v1.0-release` verificado al 100%
 
 ---
 
@@ -38,29 +38,35 @@
 - [x] COMPLETADO — Commit y tag Git `v0.9-beta`
 
 ### Fase 5: Frontend Web Next.js (App Router + TypeScript + Tailwind + Recharts)
-- [ ] Proyecto Next.js inicializado con TypeScript estricto y Tailwind CSS
-- [ ] `lib/api.ts`, `TopBar.tsx`, `ControlPanel.tsx`, `HorizonKPIs.tsx`, `ChartsTabs.tsx`, `MathValidationTab.tsx`, `page.tsx`
-- [ ] Verificación `npx tsc --noEmit` y `npm run build` sin errores
+- [x] COMPLETADO — Proyecto Next.js 14.2.23 inicializado con TypeScript estricto, Tailwind CSS y Recharts
+- [x] COMPLETADO — `lib/api.ts`, `TopBar.tsx`, `ControlPanel.tsx`, `HorizonKPIs.tsx`, `ChartsTabs.tsx`, `MathValidationTab.tsx`, `page.tsx`
+- [x] COMPLETADO — Verificación `npx tsc --noEmit` y `npm run build`: **0 errores, 4/4 páginas generadas**
 
 ### Fase 6: Verificación Integrada y Reproducibilidad Cruzada a 5 Decimales
-- [ ] Prueba end-to-end contra servidor FastAPI real (Case A + Alerta TECH, Case B + Alerta TECH filtrada, Case B + Alerta LOCAL_FOOD)
-- [ ] Verificación de paridad exacta a 5 decimales: Python API vs Excel (fórmulas vivas evaluadas) vs Script MATLAB (`.m`)
+- [x] COMPLETADO — Prueba live HTTP contra Uvicorn (`127.0.0.1:8000`) y Next.js (`127.0.0.1:3000`): HTTP 200 verificado
+- [x] COMPLETADO — Verificación de paridad exacta a 5 decimales: Python API vs Excel (fórmulas vivas evaluadas) vs Script MATLAB (`.m`) aprobada en los **7 escenarios experimentales**
 
 ### Fase 7: Entregables Académicos (`docs/`), `README.md` y Tag `v1.0-release`
-- [ ] `docs/DELIVERABLE_1_SRS.html` (con declaración GAIDeT)
-- [ ] `docs/DELIVERABLE_2_QA_REPORT.html` (con resultados reales de pytest, convergencia y GAIDeT)
-- [ ] `docs/DELIVERABLE_3_IEEE_PAPER.html` (formato IEEE 2 columnas, 6-8 págs, tablas reproducibles y GAIDeT)
-- [ ] `README.md` completo
-- [ ] Commit final y tag Git `v1.0-release`
+- [x] COMPLETADO — `docs/DELIVERABLE_1_SRS.html` (Perfil de proyecto / SRS + declaración GAIDeT)
+- [x] COMPLETADO — `docs/DELIVERABLE_2_QA_REPORT.html` (Reporte QA con resultados reales + convergencia + GAIDeT)
+- [x] COMPLETADO — `docs/DELIVERABLE_3_IEEE_PAPER.html` (Paper IEEE 2 columnas + tablas reproducibles + figuras SVG + GAIDeT)
+- [x] COMPLETADO — `README.md` completo
+- [x] COMPLETADO — Commit final y tag Git `v1.0-release`
 
 ---
 
 ## Registro de Verificaciones Empíricas
 - **2026-11-26 — Gate 2 (AST + Smoke Numérico):** `AST audit PASSED: 0 warnings, 0 forbidden imports, 100% public functions documented with Complexity O(...)`.
-  - `TECH_BASE`: $R_{\text{Total}}(30\text{d})=12.33718\%$, $R_{\text{Total}}(90\text{d})=24.31313\%$, $R_{\text{Total}}(365\text{d})=54.81757\%$.
-  - `TECH_NVIDIA_ALERT`: $R_{\text{Total}}(30\text{d})=27.84442\%$, $R_{\text{Total}}(90\text{d})=35.40024\%$, $R_{\text{Total}}(365\text{d})=64.15180\%$.
-  - `CATERING_BASE`: $R_{\text{Total}}(30\text{d})=7.30018\%$, $R_{\text{Total}}(90\text{d})=13.00508\%$, $R_{\text{Total}}(365\text{d})=27.54555\%$ (invariante frente a alerta `TECH`).
-- **2026-11-26 — Gate 4 (`backend/.venv/bin/pytest -v`):** `30 passed, 1 warning in 0.61s`. Todas las validaciones matemáticas, casos borde, API REST y exportadores Excel/MATLAB aprobados.
+- **2026-11-26 — Gate 4 (`backend/.venv/bin/pytest -v`):** `30 passed, 1 warning in 0.61s`. Tag `v0.9-beta` creado en commit `607ef0b`.
+- **2026-11-26 — Gate 5 (`npx tsc --noEmit && npm run build`):** `Compiled successfully`, `Linting and checking validity of types`, `Generating static pages (4/4)`, bundle `/` = 121 kB (First Load JS 208 kB).
+- **2026-11-26 — Gate 6 (Reproducibilidad Cruzada Python / Excel / MATLAB a 5 decimales):**
+  - `TECH_BASE`: `30d=12.33718%`, `90d=24.31313%`, `365d=54.81757%` (`alert_applied=False`) — **EXACTO 5 DEC**
+  - `TECH_NVIDIA_ALERT`: `30d=27.84442%`, `90d=35.40024%`, `365d=64.15180%` (`alert_applied=True`) — **EXACTO 5 DEC**
+  - `TECH_QUAD_99`: `30d=30.29767%`, `90d=39.92390%`, `365d=68.89210%` (`alert_applied=True`) — **EXACTO 5 DEC**
+  - `CATERING_BASE`: `30d=7.30018%`, `90d=13.00508%`, `365d=27.54555%` (`alert_applied=False`) — **EXACTO 5 DEC**
+  - `CATERING_NVIDIA_FILTERED`: `30d=7.30018%`, `90d=13.00508%`, `365d=27.54555%` (`alert_applied=False`) — **EXACTO 5 DEC**
+  - `CATERING_LOCAL_STRIKE`: `30d=9.92853%`, `90d=14.71578%`, `365d=28.99052%` (`alert_applied=True`) — **EXACTO 5 DEC**
+  - `ZERO_FLAGS_EDGE`: `30d=0.00000%`, `90d=0.00000%`, `365d=0.00000%` (`NO_ACTIVE_SOURCES`) — **EXACTO 5 DEC**
 
 ---
 

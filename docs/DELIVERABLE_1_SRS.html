@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entregable 1 — Perfil de Proyecto y SRS | FinRisk-Num</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.55;
+      margin: 0 auto;
+      max-width: 900px;
+      padding: 28px 24px 48px;
+      background: #ffffff;
+      font-size: 10.5pt;
+    }
+    header.doc-header {
+      border-bottom: 3px solid #0f2942;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+    }
+    .inst {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1e4266;
+    }
+    h1 {
+      font-size: 19pt;
+      margin: 6px 0 4px;
+      color: #0f2942;
+    }
+    .subtitle {
+      font-size: 11pt;
+      color: #475569;
+      margin: 0 0 12px;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 9.5pt;
+    }
+    h2 {
+      font-size: 13pt;
+      color: #0f2942;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-top: 24px;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11pt;
+      color: #1e4266;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 9.2pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #0f2942;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .formula-box {
+      background: #f8fafc;
+      border-left: 4px solid #0f2942;
+      padding: 9px 14px;
+      margin: 10px 0;
+      font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+      font-size: 10.5pt;
+    }
+    code, .mono {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 9pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    .callout {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin: 12px 0;
+      font-size: 9.8pt;
+    }
+    .gaidet-box {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-top: 16px;
+    }
+    ul, ol { margin-top: 4px; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    @media print {
+      body { padding: 0; max-width: none; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="inst">Universidad Nacional de San Agustín de Arequipa · Escuela Profesional de Ingeniería de Sistemas</div>
+    <h1>Entregable 1: Perfil de Proyecto y Especificación de Requisitos (SRS)</h1>
+    <p class="subtitle">FinRisk-Num — Motor Cuantitativo de Análisis de Riesgo Financiero Multi-Ámbito y Multi-Horizonte</p>
+    <div class="meta-grid">
+      <div><strong>Asignatura:</strong> Métodos Numéricos (VI Semestre)</div>
+      <div><strong>Evaluación:</strong> Trabajo Final — Práctica N° 11 (Versión D)</div>
+      <div><strong>Versión del Documento:</strong> 1.0 (Alineado a Release v1.0)</div>
+      <div><strong>Fecha de Emisión:</strong> 26 de noviembre de 2026</div>
+      <div><strong>Entrega Final:</strong> 3 de diciembre de 2026</div>
+      <div><strong>Precisión Normativa:</strong> IEEE 754 float64 (reporte a 5 decimales)</div>
+    </div>
+  </header>
+
+  <h2>1. Planteamiento del Problema y Tesis Central</h2>
+  <p>
+    En la gestión financiera de empresas locales y regionales, las decisiones sobre precios, cobertura cambiaria y reservas de capital
+    suelen basarse en promedios simples o reglas lineales que fallan ante choques abruptos de costos. La matemática analítica elemental
+    exhibe tres limitaciones críticas frente a series reales de costos e incertidumbre de mercado:
+  </p>
+  <ol>
+    <li><strong>Ruido discreto y quiebres de tendencia:</strong> Las series históricas diarias contienen ruido y cambios súbitos de pendiente que requieren <em>Regresión por Mínimos Cuadrados</em> (global y local) resuelta por <em>Eliminación Gaussiana con Pivoteo Parcial</em> para separar la deriva estructural de largo plazo de las aceleraciones explosivas de corto plazo.</li>
+    <li><strong>No linealidad de la erosión de márgenes:</strong> Ante incrementos severos del costo unitario, el deterioro del capital operativo crece de forma convexa y exponencial. Asumir linealidad (aproximación de Orden 1) genera errores de truncamiento sistemáticos que subestiman las pérdidas extremas, haciendo indispensable la <em>Serie de Taylor de 2do Orden</em>.</li>
+    <li><strong>Integrales sin antiderivada elemental cerrada:</strong> El cálculo de la probabilidad de cola normal, el <em>Expected Shortfall</em> (CVaR) y la exposición promedio acumulada bajo alertas con decaimiento temporal exige integración numérica controlada mediante la <em>Regla de Simpson 1/3 Compuesto</em>.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Objetivo General:</strong> Diseñar, implementar desde cero y validar un motor cuantitativo web auditable (<strong>FinRisk-Num</strong>)
+    que opere bajo un único núcleo matemático parametrizado por <em>Perfiles de Ámbito Sectorial</em>, evaluando horizontes de 30, 90 y 365 días
+    con precisión verificada a 5 decimales y exportaciones reproducibles a MATLAB (<code>.m</code>) y Excel (<code>.xlsx</code>).
+  </div>
+
+  <h2>2. Alcance de Negocio Dual (Un Solo Motor, Dos Sectores Opuestos)</h2>
+  <p>
+    El software evita duplicar lógica matemática por negocio. En su lugar, parametriza el motor mediante dos perfiles económicos opuestos
+    y datasets deterministas offline de 240 días hábiles:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Atributo</th>
+        <th>Caso A: <code>TECH_IMPORT</code></th>
+        <th>Caso B: <code>CATERING_LOCAL</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sector Económico</strong></td>
+        <td><code>TECH</code> (Importación Hardware GPU/RAM en USD, venta en PEN)</td>
+        <td><code>LOCAL_FOOD</code> (Servicios presenciales de catering en PEN)</td>
+      </tr>
+      <tr>
+        <td><strong>Driver de Costo (S<sub>t</sub>)</strong></td>
+        <td>Índice FOB Hardware × Tipo de Cambio USD/PEN (<code>tech_hardware_usd_pen.csv</code>)</td>
+        <td>Costo unitario por plato/comensal en PEN (<code>catering_insumos_pen.csv</code>)</td>
+      </tr>
+      <tr>
+        <td><strong>Sectores de Alerta Aceptados</strong></td>
+        <td><code>["TECH", "FX", "GLOBAL_MACRO"]</code></td>
+        <td><code>["LOCAL_FOOD", "LOCAL_LOGISTICS", "MACRO_LOCAL"]</code></td>
+      </tr>
+      <tr>
+        <td><strong>Exponente de Apalancamiento (&eta;)</strong></td>
+        <td class="mono">1.80000</td>
+        <td class="mono">1.25000</td>
+      </tr>
+      <tr>
+        <td><strong>Pesos por Defecto [w<sub>1</sub>..w<sub>4</sub>]</strong></td>
+        <td class="mono">[0.30, 0.25, 0.20, 0.25]</td>
+        <td class="mono">[0.55, 0.25, 0.15, 0.05]</td>
+      </tr>
+      <tr>
+        <td><strong>Reacción ante Alerta CEO NVIDIA (<code>TECH</code>)</strong></td>
+        <td>Alta: eleva &lambda;<sub>&sigma;</sub> = 1.80000 y dispara R<sub>4</sub> en corto plazo.</td>
+        <td>Nula (0.00000%): filtrada por sector no aplicable al ámbito.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Formulación Matemática Exacta (Etapas 1 a 4)</h2>
+
+  <h3>3.1. Etapa 1 — Regresión por Mínimos Cuadrados (<code>least_squares.py</code>)</h3>
+  <p>
+    Dada la serie cronológica {(t<sub>k</sub>, S<sub>k</sub>)}<sub>k=1..m</sub> con t<sub>k</sub> = k y S<sub>0</sub> = S<sub>m</sub>, se calculan los retornos diarios r<sub>k</sub> = (S<sub>k</sub> &minus; S<sub>k&minus;1</sub>)/S<sub>k&minus;1</sub>, su media &mu;<sub>d</sub> y volatilidad muestral &sigma;<sub>d</sub>. El ajuste polinomial de grado d &isin; {1, 2} resuelve el sistema normal <strong>A c = b</strong> mediante <em>Eliminación Gaussiana con Pivoteo Parcial</em> (umbral de singularidad |a<sub>piv</sub>| &gt; 10<sup>&minus;12</sup>):
+  </p>
+  <div class="formula-box">
+    A<sub>ij</sub> = &Sigma;<sub>k=1..m</sub> t<sub>k</sub><sup>i+j</sup>, &nbsp;&nbsp; b<sub>i</sub> = &Sigma;<sub>k=1..m</sub> S<sub>k</sub> t<sub>k</sub><sup>i</sup>, &nbsp;&nbsp; m<sub>struct</sub> = S&#770;&apos;<sub>global</sub>(t<sub>m</sub>) / S<sub>0</sub>, &nbsp;&nbsp; m<sub>local</sub> = c<sub>1,local</sub> / S<sub>0</sub><br/>
+    u<sub>1</sub>(T) = &sigma;<sub>d</sub>&radic;T + max(0, m<sub>struct</sub>)&middot;T + max(0, m<sub>local</sub> &minus; m<sub>struct</sub>)&middot;(30T / (T + 30))
+  </div>
+
+  <h3>3.2. Etapa 2 — Series de Taylor de 1er y 2do Orden (<code>taylor.py</code>)</h3>
+  <p>
+    Para un horizonte T y nivel de confianza &alpha; &isin; (0.5, 0.999) con constantes normativas z<sub>0.95</sub> = 1.64485 y z<sub>0.99</sub> = 2.32635, se define el choque relativo &delta;<sub>S</sub> = &Delta;S(T)/S<sub>0</sub> = max(0, &mu;<sub>d</sub>)T + z<sub>&alpha;</sub>&sigma;<sub>d</sub>&radic;T sobre la función de erosión no lineal V(S) = C<sub>0</sub>(2 &minus; exp(&eta;(S &minus; S<sub>0</sub>)/S<sub>0</sub>)):
+  </p>
+  <div class="formula-box">
+    L<sub>exacta</sub> = C<sub>0</sub>(exp(&eta;&delta;<sub>S</sub>) &minus; 1), &nbsp;&nbsp; L<sub>O1</sub> = C<sub>0</sub>&eta;&delta;<sub>S</sub>, &nbsp;&nbsp; &Delta;L<sub>O2</sub> = &frac12;C<sub>0</sub>&eta;<sup>2</sup>&delta;<sub>S</sub><sup>2</sup>, &nbsp;&nbsp; L<sub>O2</sub> = L<sub>O1</sub> + &Delta;L<sub>O2</sub><br/>
+    E<sub>trunc,1</sub> = |L<sub>exacta</sub> &minus; L<sub>O1</sub>|, &nbsp;&nbsp; E<sub>trunc,2</sub> = |L<sub>exacta</sub> &minus; L<sub>O2</sub>|, &nbsp;&nbsp; u<sub>2</sub>(T) = L<sub>O1</sub>/C<sub>0</sub>, &nbsp;&nbsp; u<sub>3</sub>(T) = &Delta;L<sub>O2</sub>/C<sub>0</sub>
+  </div>
+
+  <h3>3.3. Etapa 3 — Integración por Simpson 1/3 Compuesto (<code>simpson.py</code>)</h3>
+  <p>
+    Con número estrictamente par de subintervalos n &ge; 2 y paso h = (b &minus; a)/n, se integran numéricamente la probabilidad de cola normal P<sub>cola</sub> y el CVaR relativo sobre [x<sub>&alpha;</sub>, x<sub>max</sub>] = [&mu;<sub>T</sub> + z<sub>&alpha;</sub>&sigma;<sub>T,eff</sub>, &mu;<sub>T</sub> + 6&sigma;<sub>T,eff</sub>], así como la función de decaimiento exponencial g(t) de alertas sectoriales compatibles (&lambda; = ln(2)/t<sub>1/2</sub>):
+  </p>
+  <div class="formula-box">
+    I<sub>Simpson</sub>(f, a, b, n) = (h/3)[f(x<sub>0</sub>) + 4&Sigma;<sub>impar</sub> f(x<sub>i</sub>) + 2&Sigma;<sub>par</sub> f(x<sub>i</sub>) + f(x<sub>n</sub>)]<br/>
+    u<sub>4</sub>(T) = (1/T)&middot;I<sub>Simpson</sub>(g, 0, T, n) + max(0, CVaR<sub>&alpha;</sub><sup>shock</sup>(T) &minus; CVaR<sub>&alpha;</sub><sup>base</sup>(T))
+  </div>
+
+  <h3>3.4. Etapa 4 — Normalización, Feature Flags y Atribución (<code>attribution.py</code>)</h3>
+  <p>
+    Con k = (1.80, 1.60, 3.20, 1.50), R<sub>i</sub>(T) = 100(1 &minus; exp(&minus;k<sub>i</sub> max(0, u<sub>i</sub>(T)))), flags binarios f<sub>i</sub> &isin; {0, 1} y W<sub>activo</sub> = &Sigma; f<sub>i</sub>w<sub>i</sub>:
+  </p>
+  <div class="formula-box">
+    R<sub>Total</sub>(T) = (&Sigma;<sub>i=1..4</sub> f<sub>i</sub>w<sub>i</sub>R<sub>i</sub>(T)) / W<sub>activo</sub> &nbsp; si W<sub>activo</sub> &gt; 0; &nbsp; 0.00000 (estado <code>NO_ACTIVE_SOURCES</code>) si W<sub>activo</sub> = 0.
+  </div>
+
+  <div class="page-break"></div>
+  <h2>4. Especificación de Requisitos Funcionales y No Funcionales</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Categoría</th>
+        <th>Descripción del Requisito</th>
+        <th>Criterio de Aceptación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>RF-01</strong></td>
+        <td>Motor Numérico</td>
+        <td>Ejecutar Mínimos Cuadrados, Taylor O1/O2 y Simpson 1/3 para T &isin; {30, 90, 365}.</td>
+        <td>Salida uniforme a 5 decimales y estudio de convergencia n &isin; {10, 50, 100, 500}.</td>
+      </tr>
+      <tr>
+        <td><strong>RF-02</strong></td>
+        <td>Ámbito Dual</td>
+        <td>Alternar entre <code>TECH_IMPORT</code> y <code>CATERING_LOCAL</code> con filtrado estricto de alertas JSON.</td>
+        <td>Alerta <code>TECH</code> produce impacto 0.00000% en <code>CATERING_LOCAL</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>RF-03</strong></td>
+        <td>Ingesta CSV</td>
+        <td>Cargar series históricas <code>date,value</code> vía <code>POST /api/upload-csv</code>.</td>
+        <td>Rechazo HTTP 422 descriptivo ante columnas inválidas, nulos, &le; 0 o &lt; 3 filas.</td>
+      </tr>
+      <tr>
+        <td><strong>RF-04</strong></td>
+        <td>Control Interactivo</td>
+        <td>Configurar C<sub>0</sub>, &eta;, d, &alpha;, n par, feature flags f<sub>1..4</sub>, pesos w<sub>1..4</sub> y alertas.</td>
+        <td>Recálculo reactivo en Dashboard con 5 pestañas gráficas y auditoría.</td>
+      </tr>
+      <tr>
+        <td><strong>RF-05</strong></td>
+        <td>Exportadores</td>
+        <td>Exportar simulación actual a script MATLAB/Octave (<code>.m</code>) y libro Excel (<code>.xlsx</code>).</td>
+        <td>Fórmulas vivas en Excel (<code>=SUMPRODUCT</code>, <code>=IF</code>), <code>subplot(2,2)</code> en <code>.m</code> y paridad a 5 decimales.</td>
+      </tr>
+      <tr>
+        <td><strong>RNF-01</strong></td>
+        <td>Pureza Algorítmica</td>
+        <td>Prohibición absoluta de <code>scipy</code>, <code>numpy</code>, <code>sklearn</code> o <code>statsmodels</code> en <code>numerics/</code>.</td>
+        <td>Verificado por auditoría estática AST y docstrings con complejidad O(&middot;).</td>
+      </tr>
+      <tr>
+        <td><strong>RNF-02</strong></td>
+        <td>Zero-Crash Policy</td>
+        <td>Validación defensiva para n impar, matrices singulares, &sigma;<sub>d</sub>=0 y W<sub>activo</sub>=0.</td>
+        <td>Cero excepciones no controladas; códigos HTTP 422 y estado <code>NO_ACTIVE_SOURCES</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>RNF-03</strong></td>
+        <td>Operación Offline</td>
+        <td>Ejecución 100% determinista sin scraping ni llamadas externas a LLMs.</td>
+        <td>Datasets locales de 240 días hábiles y alertas JSON inyectables localmente.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>5. Arquitectura de Software y Contratos REST</h2>
+  <p>
+    El monorepo se organiza en tres capas desacopladas: (1) <strong>Backend Python 3.12 / FastAPI</strong> separando el núcleo numérico puro (<code>src/numerics/</code>), la lógica de perfiles y orquestación (<code>src/domain/</code>), los exportadores (<code>src/exporters/</code>) y los endpoints REST (<code>src/api/main.py</code>); (2) <strong>Frontend Next.js 14 (App Router) + TypeScript estricto + Tailwind CSS + Recharts</strong>; y (3) <strong>Documentación y Control de Calidad</strong> (<code>docs/</code> y <code>backend/tests/</code>).
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Método y Ruta</th>
+        <th>Propósito</th>
+        <th>Validación / Respuesta</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>GET /api/health</code></td><td>Estado de salud y versión del motor.</td><td>HTTP 200 JSON.</td></tr>
+      <tr><td><code>GET /api/profiles</code></td><td>Catálogo de perfiles, pesos y alertas preset.</td><td>HTTP 200 <code>ProfilesCatalogResponse</code>.</td></tr>
+      <tr><td><code>POST /api/alerts/inject</code></td><td>Inyecta alerta JSON desacoplada y evalúa aplicabilidad por sector.</td><td>HTTP 200 / 422 Pydantic v2.</td></tr>
+      <tr><td><code>POST /api/simulate</code></td><td>Ejecuta el pipeline multi-horizonte completo (Etapas 1–4).</td><td>HTTP 200 <code>SimulationResponse</code> / 422.</td></tr>
+      <tr><td><code>POST /api/upload-csv</code></td><td>Valida y parsea CSV personalizado (<code>date,value</code>).</td><td>HTTP 200 filas / 422 por fila inválida.</td></tr>
+      <tr><td><code>POST /api/export/matlab</code></td><td>Genera script <code>.m</code> autocontenido ejecutable en MATLAB/Octave.</td><td><code>Content-Type: text/x-matlab</code>.</td></tr>
+      <tr><td><code>POST /api/export/excel</code></td><td>Genera libro <code>.xlsx</code> de 4 hojas con fórmulas vivas.</td><td><code>application/vnd.openxmlformats...sheet</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Cronograma de Ejecución (Sprint Único)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Fase / Hito</th>
+        <th>Fecha Objetivo</th>
+        <th>Entregables y Compuerta de Calidad</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Fases 1–2:</strong> Base, Datasets y Núcleo Numérico</td><td>26 nov 2026</td><td>CSVs deterministas (240d), <code>numerics/</code> puro + auditoría AST.</td></tr>
+      <tr><td><strong>Fases 3–4:</strong> Dominio, API, Exportadores y QA</td><td>27 nov 2026</td><td>Endpoints REST, <code>.m</code>/<code>.xlsx</code>, 30 pruebas <code>pytest</code> y Tag <code>v0.9-beta</code>.</td></tr>
+      <tr><td><strong>Fases 5–6:</strong> Frontend Next.js y Paridad Cruzada</td><td>29 nov 2026</td><td>Dashboard interactivo, <code>tsc --noEmit</code>, paridad Python/Excel/MATLAB a 5 decimales.</td></tr>
+      <tr><td><strong>Fase 7:</strong> Documentación IEEE, QA y Defensa</td><td>3 dic 2026</td><td>Entregables HTML/PDF (SRS, QA, Paper IEEE), Tag <code>v1.0-release</code> y demo en vivo.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>7. Referencias Bibliográficas</h2>
+  <ol>
+    <li>R. L. Burden y J. D. Faires, <em>Análisis Numérico</em>, 10.ª ed. Ciudad de México: Cengage Learning, 2017.</li>
+    <li>S. C. Chapra y R. P. Canale, <em>Métodos Numéricos para Ingenieros</em>, 7.ª ed. México: McGraw-Hill Education, 2015.</li>
+    <li>P. Jorion, <em>Value at Risk: The New Benchmark for Managing Financial Risk</em>, 3.ª ed. New York: McGraw-Hill, 2007.</li>
+    <li>C. Acerbi y D. Tasche, &ldquo;On the coherence of expected shortfall,&rdquo; <em>Journal of Banking &amp; Finance</em>, vol. 26, no. 7, pp. 1487–1503, 2002.</li>
+    <li>IEEE Std 754-2019, <em>IEEE Standard for Floating-Point Arithmetic</em>, IEEE Computer Society, 2019.</li>
+  </ol>
+
+  <div class="gaidet-box">
+    <h3 style="margin-top:0;">Declaración de Uso de Inteligencia Artificial (Taxonomía GAIDeT)</h3>
+    <p style="margin-bottom:6px;">
+      En cumplimiento de la política de integridad académica y la taxonomía <strong>GAIDeT</strong> (<em>Generative AI Delegation Taxonomy</em>),
+      se declara el uso transparente de herramientas de IA generativa en la elaboración del proyecto FinRisk-Num:
+    </p>
+    <ul>
+      <li><strong>Herramienta utilizada:</strong> Asistente autónomo de ingeniería de software <em>Antigravity</em> (Google DeepMind).</li>
+      <li><strong>Tareas delegadas (Nivel de asistencia y co-implementación):</strong> Estructuración del monorepo, redacción de código modular en Python/TypeScript bajo las ecuaciones y restricciones fijadas en la Directiva Maestra, generación de pruebas automatizadas <code>pytest</code> y maquetación de documentación técnica en HTML imprimible.</li>
+      <li><strong>Supervisión y validación humana:</strong> La formulación del problema académico, la validación de criterios sectoriales (Casos A y B), la auditoría de ausencia de librerías de caja negra, la revisión de la precisión a 5 decimales frente a Excel/MATLAB y la sustentación oral en vivo son responsabilidad exclusiva del equipo estudiantil.</li>
+    </ul>
+  </div>
+</body>
+</html>

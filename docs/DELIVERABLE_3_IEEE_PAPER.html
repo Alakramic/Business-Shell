@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinRisk-Num: Motor Cuantitativo de Análisis de Riesgo Financiero Multi-Ámbito y Multi-Horizonte (Paper IEEE)</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 18mm 14mm 18mm 14mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9.5pt;
+      line-height: 1.32;
+      color: #111827;
+      margin: 0 auto;
+      max-width: 210mm;
+      padding: 18px 20px 36px;
+      background: #ffffff;
+    }
+    .paper-header {
+      text-align: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #d1d5db;
+    }
+    .paper-title {
+      font-size: 17.5pt;
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0 0 8px;
+      color: #000000;
+    }
+    .authors {
+      font-size: 10pt;
+      margin-bottom: 4px;
+    }
+    .affiliation {
+      font-size: 8.8pt;
+      font-style: italic;
+      color: #374151;
+    }
+    .two-col {
+      column-count: 2;
+      column-gap: 6.5mm;
+      text-align: justify;
+      hyphens: auto;
+    }
+    .abstract-block {
+      font-size: 8.8pt;
+      margin-bottom: 10px;
+    }
+    .abstract-block strong { font-style: italic; }
+    h2 {
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: center;
+      letter-spacing: 0.04em;
+      margin: 12px 0 6px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 9.5pt;
+      font-style: italic;
+      font-weight: 700;
+      margin: 8px 0 3px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 0 0 6px;
+      text-indent: 1.2em;
+    }
+    p.no-indent { text-indent: 0; }
+    .eq-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 5px 0 7px;
+      font-size: 9.2pt;
+      break-inside: avoid;
+    }
+    .eq-body {
+      flex: 1;
+      text-align: center;
+      padding: 2px 4px;
+    }
+    .eq-num {
+      width: 28px;
+      text-align: right;
+      font-size: 8.8pt;
+    }
+    table.ieee-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 7px 0 9px;
+      font-size: 7.8pt;
+      break-inside: avoid;
+      text-align: left;
+    }
+    table.ieee-table caption {
+      caption-side: top;
+      text-align: center;
+      font-size: 8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+    table.ieee-table th, table.ieee-table td {
+      border-top: 1px solid #111827;
+      border-bottom: 1px solid #9ca3af;
+      padding: 3px 4px;
+    }
+    table.ieee-table thead th {
+      border-top: 1.5px solid #000000;
+      border-bottom: 1px solid #000000;
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+    table.ieee-table tbody tr:last-child td {
+      border-bottom: 1.5px solid #000000;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 7.5pt;
+    }
+    .span-all {
+      column-span: all;
+      margin: 10px 0 12px;
+      break-inside: avoid;
+    }
+    figure.ieee-fig {
+      margin: 8px 0 10px;
+      text-align: center;
+      break-inside: avoid;
+    }
+    figure.ieee-fig figcaption {
+      font-size: 8pt;
+      margin-top: 4px;
+      text-align: left;
+      color: #1f2937;
+    }
+    ul.compact {
+      margin: 3px 0 6px;
+      padding-left: 15px;
+    }
+    ul.compact li { margin-bottom: 2px; }
+    ol.refs {
+      padding-left: 16px;
+      font-size: 8.2pt;
+      line-height: 1.28;
+      margin: 4px 0 8px;
+    }
+    ol.refs li { margin-bottom: 3px; text-align: left; }
+    .gaidet-ieee {
+      border: 1px solid #4b5563;
+      background: #f9fafb;
+      padding: 7px 9px;
+      font-size: 8pt;
+      margin-top: 8px;
+      break-inside: avoid;
+    }
+    @media print {
+      body { padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="paper-header">
+    <div class="paper-title">
+      FinRisk-Num: Motor Cuantitativo de Análisis de Riesgo Financiero Multi-Ámbito y Multi-Horizonte Mediante Métodos Numéricos Implementados desde Cero
+    </div>
+    <div class="authors">
+      Equipo de Ingeniería de Sistemas — Laboratorio de Métodos Numéricos (Práctica N° 11, Versión D)
+    </div>
+    <div class="affiliation">
+      Escuela Profesional de Ingeniería de Sistemas, Universidad Nacional de San Agustín de Arequipa (UNSA), Arequipa, Perú<br/>
+      Fecha de elaboración: 26 de noviembre de 2026 · Repositorio Auditable v1.0-release
+    </div>
+  </header>
+
+  <div class="two-col">
+    <div class="abstract-block">
+      <p class="no-indent">
+        <strong>Resumen—</strong>La evaluación cuantitativa del riesgo de costos en empresas operativas enfrenta tres barreras donde la matemática analítica elemental resulta insuficiente: series históricas discretas con aceleraciones locales de pendiente, erosión no lineal de márgenes ante choques severos e integrales de densidad probabilística y decaimiento temporal sin antiderivada cerrada elemental. Este artículo presenta <strong>FinRisk-Num</strong>, un motor cuantitativo full-stack construido con algoritmos numéricos programados íntegramente desde cero en doble precisión IEEE 754 (<code>float64</code>) y reporte consistente a cinco decimales: Regresión por Mínimos Cuadrados mediante Eliminación Gaussiana con Pivoteo Parcial, Expansión por Series de Taylor de 1er y 2do orden e Integración por Regla de Simpson 1/3 Compuesto. El sistema demuestra empíricamente su diseño multi-ámbito evaluando dos sectores opuestos —un importador de hardware de IA expuesto a USD/PEN (<code>TECH_IMPORT</code>) y una empresa local de catering en PEN (<code>CATERING_LOCAL</code>)— sobre horizontes de 30, 90 y 365 días. Los experimentos prueban que la aproximación de Taylor de 2do orden reduce el error de truncamiento entre 67.68790% y 97.27462%, Simpson 1/3 verifica orden de convergencia O(h<sup>4</sup>) alcanzando errores relativos de 3.18&times;10<sup>&minus;11</sup> con n=500, y el filtrado sectorial desacoplado eleva el riesgo a 30 días en <code>TECH_IMPORT</code> de 12.33718% a 27.84442% ante una alerta <code>TECH</code> mientras mantiene invariante en 7.30018% a <code>CATERING_LOCAL</code>. Finalmente, se verifica paridad exacta a cinco decimales entre Python, Excel con fórmulas vivas y scripts autocontenidos de MATLAB/Octave.
+      </p>
+      <p class="no-indent" style="margin-top:4px;">
+        <strong>Palabras clave—</strong><em>Análisis de riesgo financiero, Mínimos Cuadrados, Pivoteo Parcial, Series de Taylor, Simpson 1/3 Compuesto, Value at Risk (VaR), Expected Shortfall (CVaR), reproducibilidad numérica.</em>
+      </p>
+    </div>
+
+    <h2>I. Introducción</h2>
+    <p>
+      Las decisiones de cobertura de inventarios, contratos a precio cerrado y reservas de capital operativo requieren cuantificar la exposición financiera bajo incertidumbre en múltiples horizontes temporales [1]. Sin embargo, en pequeñas y medianas organizaciones es frecuente reducir el análisis de costos a variaciones porcentuales simples o extrapolaciones lineales. Dicha simplificación introduce sesgos críticos cuando los mercados experimentan quiebres abruptos de pendiente o choques de volatilidad de cola pesada.
+    </p>
+    <p>
+      Desde la perspectiva de la ingeniería computacional y del análisis numérico [2], [3], el problema evidencia tres límites directos de la matemática analítica elemental: (1) la necesidad de estimar simultáneamente tendencias estructurales y pendientes instantáneas locales sobre observaciones discretas ruidosas mediante sistemas normales bien condicionados; (2) la subestimación sistemática de pérdidas producida al truncar en primer orden funciones de erosión de margen estrictamente convexas; y (3) la imposibilidad de expresar en términos de funciones elementales la integral de la densidad normal requerida para calcular probabilidades de cola, <em>Value at Risk</em> (VaR) y <em>Expected Shortfall</em> (CVaR) [4], [5], así como el promedio temporal de alertas exógenas con decaimiento exponencial.
+    </p>
+    <p>
+      Adicionalmente, muchos sistemas financieros ad hoc duplican su lógica por industria o dependen de librerías de caja negra, dificultando la auditoría de errores de truncamiento y discretización. Para resolver ambas brechas, se desarrolló <strong>FinRisk-Num</strong>, un motor cuantitativo único parametrizado por <em>Perfiles de Ámbito Sectorial</em> y respaldado por una arquitectura web auditable con exportadores a MATLAB/Octave y Excel.
+    </p>
+    <p>
+      Las contribuciones principales de este trabajo son: (a) la formulación e implementación pura desde cero —sin <code>scipy</code>, <code>numpy</code> ni <code>sklearn</code>— de un pipeline numérico en cuatro etapas; (b) la evaluación comparativa de dos sectores económicos contrastantes bajo una misma alerta exógena estructurada; (c) el análisis cuantitativo del error de truncamiento de Taylor y la convergencia O(h<sup>4</sup>) de Simpson 1/3; y (d) la validación de reproducibilidad cruzada a cinco cifras decimales entre tres entornos independientes.
+    </p>
+
+    <h2>II. Marco Teórico y Formulación Matemática</h2>
+    <p>
+      Sea {(t<sub>k</sub>, S<sub>k</sub>)}<sub>k=1..m</sub> una serie histórica cronológica de m observaciones estrictamente positivas con t<sub>k</sub> &isin; {1, ..., m} y costo actual S<sub>0</sub> = S<sub>m</sub>. Se definen los retornos relativos diarios r<sub>k</sub> = (S<sub>k</sub> &minus; S<sub>k&minus;1</sub>)/S<sub>k&minus;1</sub> para k = 2, ..., m, su media muestral &mu;<sub>d</sub> y volatilidad diaria &sigma;<sub>d</sub>:
+    </p>
+    <div class="eq-row">
+      <div class="eq-body">&mu;<sub>d</sub> = (1/(m&minus;1)) &Sigma;<sub>k=2..m</sub> r<sub>k</sub>, &nbsp;&nbsp; &sigma;<sub>d</sub> = &radic;[(1/(m&minus;2)) &Sigma;<sub>k=2..m</sub> (r<sub>k</sub> &minus; &mu;<sub>d</sub>)<sup>2</sup>]</div>
+      <div class="eq-num">(1)</div>
+    </div>
+
+    <h3>A. Etapa 1: Regresión por Mínimos Cuadrados y Pivoteo Parcial</h3>
+    <p>
+      Para ajustar un polinomio de grado d &isin; {1, 2} se ensamblan las ecuaciones normales <strong>A c = b</strong> de dimensión (d+1)&times;(d+1):
+    </p>
+    <div class="eq-row">
+      <div class="eq-body">A<sub>ij</sub> = &Sigma;<sub>k=1..m</sub> t<sub>k</sub><sup>i+j</sup>, &nbsp;&nbsp; b<sub>i</sub> = &Sigma;<sub>k=1..m</sub> S<sub>k</sub> t<sub>k</sub><sup>i</sup>, &nbsp;&nbsp; i, j &isin; {0, ..., d}</div>
+      <div class="eq-num">(2)</div>
+    </div>
+    <p>
+      El sistema (2) se resuelve mediante Eliminación Gaussiana con Pivoteo Parcial escrita desde cero con complejidad temporal O(d<sup>3</sup> + md<sup>2</sup>), verificando en cada paso k la condición de no singularidad |a<sub>piv</sub>| &gt; 10<sup>&minus;12</sup> [2]. Se ejecutan dos ajustes complementarios: (i) un ajuste estructural global sobre los m días, del cual se obtienen R<sup>2</sup> y la pendiente normalizada m<sub>struct</sub> = S&#770;&apos;<sub>global</sub>(t<sub>m</sub>)/S<sub>0</sub>; y (ii) un ajuste lineal local sobre la ventana reciente W<sub>local</sub> = 21 días, que produce m<sub>local</sub> = c<sub>1,local</sub>/S<sub>0</sub>. Para un horizonte T &isin; {30, 90, 365} días, la exposición bruta estructural u<sub>1</sub>(T) es:
+    </p>
+    <div class="eq-row">
+      <div class="eq-body">u<sub>1</sub>(T) = &sigma;<sub>d</sub>&radic;T + max(0, m<sub>struct</sub>)T + max(0, m<sub>local</sub> &minus; m<sub>struct</sub>)&middot;[30T/(T+30)]</div>
+      <div class="eq-num">(3)</div>
+    </div>
+    <p>
+      El término racional 30T/(T+30) captura el efecto transitorio de una ruptura local: a corto plazo (T=30) amplifica la divergencia m<sub>local</sub> &minus; m<sub>struct</sub>, mientras que en horizontes largos (T=365) se satura asintóticamente en 30, permitiendo que la deriva estructural y la difusión dominen.
+    </p>
+
+    <h3>B. Etapa 2: Series de Taylor de 1er y 2do Orden</h3>
+    <p>
+      Dado un nivel de confianza &alpha; &isin; (0.5, 0.999) con cuantiles normativos z<sub>0.95</sub> = 1.64485 y z<sub>0.99</sub> = 2.32635, el choque adverso esperado de costos en T días es &Delta;S(T) = S<sub>0</sub>&delta;<sub>S</sub>, donde &delta;<sub>S</sub> = max(0, &mu;<sub>d</sub>)T + z<sub>&alpha;</sub>&sigma;<sub>d</sub>&radic;T. La erosión no lineal del capital operativo C<sub>0</sub> parametrizada por el apalancamiento sectorial &eta; &gt; 0 se modela como:
+    </p>
+    <div class="eq-row">
+      <div class="eq-body">V(S) = C<sub>0</sub>[2 &minus; exp(&eta;(S &minus; S<sub>0</sub>)/S<sub>0</sub>)]</div>
+      <div class="eq-num">(4)</div>
+    </div>
+    <p>
+      La pérdida exacta L<sub>exacta</sub> = C<sub>0</sub>(exp(&eta;&delta;<sub>S</sub>) &minus; 1) se expande alrededor de S<sub>0</sub> en su componente lineal de 1er orden L<sub>O1</sub> y su corrección de convexidad de 2do orden &Delta;L<sub>O2</sub>:
+    </p>
+    <div class="eq-row">
+      <div class="eq-body">L<sub>O1</sub> = C<sub>0</sub>&eta;&delta;<sub>S</sub>, &nbsp;&nbsp; &Delta;L<sub>O2</sub> = &frac12;C<sub>0</sub>&eta;<sup>2</sup>&delta;<sub>S</sub><sup>2</sup>, &nbsp;&nbsp; L<sub>O2</sub> = L<sub>O1</sub> + &Delta;L<sub>O2</sub></div>
+      <div class="eq-num">(5)</div>
+    </div>
+    <p>
+      Los errores absolutos de truncamiento E<sub>trunc,1</sub> = |L<sub>exacta</sub> &minus; L<sub>O1</sub>| = O(&delta;<sub>S</sub><sup>2</sup>) y E<sub>trunc,2</sub> = |L<sub>exacta</sub> &minus; L<sub>O2</sub>| = O(&delta;<sub>S</sub><sup>3</sup>) proveen evidencia auditable de la insuficiencia de modelos lineales. Las salidas brutas se expresan como u<sub>2</sub>(T) = L<sub>O1</sub>/C<sub>0</sub> y u<sub>3</sub>(T) = &Delta;L<sub>O2</sub>/C<sub>0</sub>.
+    </p>
+
+    <h3>C. Etapa 3: Integración por Simpson 1/3 Compuesto</h3>
+    <p>
+      Para cualquier integrando f sobre [a, b] y un entero estrictamente par n &ge; 2 con paso h = (b&minus;a)/n y nodos x<sub>i</sub> = a + ih, la regla de Simpson 1/3 compuesto [3] opera en tiempo O(n) y error teórico O(h<sup>4</sup>):
+    </p>
+    <div class="eq-row">
+      <div class="eq-body">I<sub>S</sub>(f, a, b, n) = (h/3)[f(x<sub>0</sub>) + 4&Sigma;<sub>i impar</sub> f(x<sub>i</sub>) + 2&Sigma;<sub>i par</sub> f(x<sub>i</sub>) + f(x<sub>n</sub>)]</div>
+      <div class="eq-num">(6)</div>
+    </div>
+    <p>
+      Con media &mu;<sub>T</sub> = &mu;<sub>d</sub>T y volatilidad efectiva ajustada por alerta &sigma;<sub>T,eff</sub> = &lambda;<sub>&sigma;,eff</sub>&sigma;<sub>d</sub>&radic;T, se integra la densidad normal p(x) sobre la cola [x<sub>&alpha;</sub>, x<sub>max</sub>] = [&mu;<sub>T</sub> + z<sub>&alpha;</sub>&sigma;<sub>T,eff</sub>, &mu;<sub>T</sub> + 6&sigma;<sub>T,eff</sub>]:
+    </p>
+    <div class="eq-row">
+      <div class="eq-body">P<sub>cola</sub> = I<sub>S</sub>(p, x<sub>&alpha;</sub>, x<sub>max</sub>, n), &nbsp;&nbsp; CVaR<sub>&alpha;</sub>(T) = I<sub>S</sub>(x&middot;p(x), x<sub>&alpha;</sub>, x<sub>max</sub>, n) / P<sub>cola</sub></div>
+      <div class="eq-num">(7)</div>
+    </div>
+    <p>
+      Si existe una alerta exógena compatible con el sector del perfil (severidad I<sub>0</sub>, choque s<sub>shock</sub> y vida media t<sub>1/2</sub>, con &lambda; = ln(2)/t<sub>1/2</sub>), la intensidad modulada por pendiente local g(t) se integra sobre [0, T]:
+    </p>
+    <div class="eq-row">
+      <div class="eq-body">g(t) = (I<sub>0</sub> + s<sub>shock</sub>)e<sup>&minus;&lambda;t</sup>[1 + 0.5&middot;max(0, m<sub>local</sub>)&middot;30/(1 + t/30)]</div>
+      <div class="eq-num">(8)</div>
+    </div>
+    <div class="eq-row">
+      <div class="eq-body">u<sub>4</sub>(T) = (1/T)I<sub>S</sub>(g, 0, T, n) + max(0, CVaR<sub>&alpha;</sub><sup>shock</sup>(T) &minus; CVaR<sub>&alpha;</sub><sup>base</sup>(T))</div>
+      <div class="eq-num">(9)</div>
+    </div>
+    <p>
+      Si la alerta pertenece a un sector ajeno al perfil, el filtro de dominio impone &lambda;<sub>&sigma;,eff</sub> = 1.0 y u<sub>4</sub>(T) = 0.00000.
+    </p>
+
+    <h3>D. Etapa 4: Normalización Exponencial y Atribución Exacta</h3>
+    <p>
+      Cada salida bruta u<sub>i</sub>(T) se transforma a una escala acotada [0%, 100%) con constantes homogéneas k = (1.80, 1.60, 3.20, 1.50):
+    </p>
+    <div class="eq-row">
+      <div class="eq-body">R<sub>i</sub>(T) = 100&middot;[1 &minus; exp(&minus;k<sub>i</sub> max(0, u<sub>i</sub>(T)))], &nbsp;&nbsp; W<sub>act</sub> = &Sigma;<sub>i=1..4</sub> f<sub>i</sub>w<sub>i</sub></div>
+      <div class="eq-num">(10)</div>
+    </div>
+    <p>
+      Cuando W<sub>act</sub> &gt; 0, el índice total es R<sub>Total</sub>(T) = (&Sigma; f<sub>i</sub>w<sub>i</sub>R<sub>i</sub>)/W<sub>act</sub> con aportes exactos A<sub>i</sub><sup>pts</sup> = f<sub>i</sub>w<sub>i</sub>R<sub>i</sub>/W<sub>act</sub> y participación A<sub>i</sub><sup>%</sup> = 100&middot;A<sub>i</sub><sup>pts</sup>/R<sub>Total</sub>. Si W<sub>act</sub> = 0, el sistema emite el estado controlado <code>NO_ACTIVE_SOURCES</code> y retorna 0.00000% sin división por cero.
+    </p>
+
+    <h2>III. Arquitectura e Implementación</h2>
+    <p>
+      FinRisk-Num se implementó como un monorepo desacoplado en dos servicios: un backend REST en Python 3.12 con FastAPI y Pydantic v2, y un cliente interactivo en Next.js 14 (TypeScript estricto, Tailwind CSS y Recharts). La separación estricta en <code>backend/src/numerics/</code> garantiza que ninguna rutina solver externa intervenga en los cálculos, hecho auditado automáticamente mediante inspección del árbol sintáctico AST.
+    </p>
+
+    <figure class="ieee-fig">
+      <svg viewBox="0 0 340 128" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura del motor FinRisk-Num">
+        <rect x="2" y="2" width="336" height="124" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+        <rect x="10" y="14" width="70" height="44" rx="4" fill="#0f2942"/>
+        <text x="45" y="32" fill="#fff" font-size="7.5" font-weight="bold" text-anchor="middle">Perfiles + CSV</text>
+        <text x="45" y="44" fill="#cbd5e1" font-size="6.5" text-anchor="middle">TECH / CATERING</text>
+        <rect x="10" y="70" width="70" height="42" rx="4" fill="#991b1b"/>
+        <text x="45" y="88" fill="#fff" font-size="7.5" font-weight="bold" text-anchor="middle">Alerta JSON</text>
+        <text x="45" y="100" fill="#fecaca" font-size="6.5" text-anchor="middle">Filtro Sectorial</text>
+        <line x1="80" y1="36" x2="100" y2="58" stroke="#334155" stroke-width="1.3"/>
+        <line x1="80" y1="91" x2="100" y2="68" stroke="#334155" stroke-width="1.3"/>
+        <rect x="102" y="14" width="128" height="98" rx="4" fill="#ffffff" stroke="#0f2942" stroke-width="1.4"/>
+        <text x="166" y="27" fill="#0f2942" font-size="7.6" font-weight="bold" text-anchor="middle">Núcleo Numérico Puro (float64)</text>
+        <rect x="110" y="33" width="112" height="16" rx="2" fill="#e2e8f0"/>
+        <text x="166" y="43.5" fill="#0f172a" font-size="6.8" text-anchor="middle">1. Mínimos Cuadrados + Pivoteo</text>
+        <rect x="110" y="53" width="112" height="16" rx="2" fill="#dbeafe"/>
+        <text x="166" y="63.5" fill="#1e3a8a" font-size="6.8" text-anchor="middle">2. Series de Taylor O1 / O2</text>
+        <rect x="110" y="73" width="112" height="16" rx="2" fill="#fee2e2"/>
+        <text x="166" y="83.5" fill="#7f1d1d" font-size="6.8" text-anchor="middle">3. Simpson 1/3 (VaR/CVaR/g(t))</text>
+        <rect x="110" y="93" width="112" height="15" rx="2" fill="#dcfce7"/>
+        <text x="166" y="103" fill="#14532d" font-size="6.8" text-anchor="middle">4. Normalización y Feature Flags</text>
+        <line x1="230" y1="42" x2="250" y2="34" stroke="#334155" stroke-width="1.3"/>
+        <line x1="230" y1="64" x2="250" y2="64" stroke="#334155" stroke-width="1.3"/>
+        <line x1="230" y1="86" x2="250" y2="94" stroke="#334155" stroke-width="1.3"/>
+        <rect x="252" y="18" width="76" height="26" rx="3" fill="#1e4266"/>
+        <text x="290" y="34" fill="#fff" font-size="7" text-anchor="middle">Dashboard Web</text>
+        <rect x="252" y="51" width="76" height="26" rx="3" fill="#047857"/>
+        <text x="290" y="67" fill="#fff" font-size="7" text-anchor="middle">Excel (.xlsx vivo)</text>
+        <rect x="252" y="84" width="76" height="26" rx="3" fill="#4338ca"/>
+        <text x="290" y="100" fill="#fff" font-size="7" text-anchor="middle">MATLAB (.m puro)</text>
+      </svg>
+      <figcaption><strong>Fig. 1.</strong> Arquitectura desacoplada de FinRisk-Num con un único motor matemático y tres canales auditables de salida.</figcaption>
+    </figure>
+
+    <p>
+      El exportador <code>matlab_exporter.py</code> inyecta el vector exacto de observaciones y todas las subfunciones numéricas puras para garantizar ejecución autónoma en MATLAB o GNU Octave sin toolboxes comerciales. En paralelo, <code>excel_exporter.py</code> construye libros de cuatro hojas cuyas celdas resumen se calculan dinámicamente mediante fórmulas nativas <code>=SUMPRODUCT(...)</code>, <code>=IF(...)</code> y <code>=EXP(...)</code>.
+    </p>
+
+    <h2>IV. Diseño Experimental y Casuística Dual</h2>
+    <p>
+      Para validar el motor en condiciones deterministas y reproducibles offline, se construyeron dos series de m = 240 días hábiles (diciembre 2025 – noviembre 2026) con capital operativo base C<sub>0</sub> = 100,000.00000 PEN, confianza &alpha; = 0.95 y n = 100 subintervalos:
+    </p>
+    <ul class="compact">
+      <li><strong>Caso A (<code>TECH_IMPORT</code>):</strong> Índice de costo de importación GPU/RAM &times; USD/PEN (S<sub>0</sub> = 5316.59263 PEN, &eta; = 1.80, w = [0.30, 0.25, 0.20, 0.25]). Presenta tendencia alcista sostenida (R<sup>2</sup> = 0.85613, m<sub>struct</sub> = 0.00072/día) y ruptura local reciente (m<sub>local</sub> = 0.00350/día, 4.86&times; la pendiente estructural).</li>
+      <li><strong>Caso B (<code>CATERING_LOCAL</code>):</strong> Costo unitario por comensal en PEN (S<sub>0</sub> = 47.91562 PEN, &eta; = 1.25, w = [0.55, 0.25, 0.15, 0.05]). Presenta estacionalidad y un choque transitorio de mitad de año revertido hacia la media (R<sup>2</sup> = 0.06889, m<sub>struct</sub> = 0.00013/día, m<sub>local</sub> = 0.00007/día).</li>
+    </ul>
+    <p>
+      Sobre ambos perfiles se inyectaron dos alertas desacopladas: <code>ALT-2026-001</code> (sector <code>TECH</code>, restricción de GPUs NVIDIA, I<sub>0</sub>=0.85, &lambda;<sub>&sigma;</sub>=1.80, s<sub>shock</sub>=0.085, t<sub>1/2</sub>=18d) y <code>ALT-2026-003</code> (sector <code>LOCAL_FOOD</code>, paro de transporte agrario, I<sub>0</sub>=0.78, &lambda;<sub>&sigma;</sub>=1.65, s<sub>shock</sub>=0.075, t<sub>1/2</sub>=14d).
+    </p>
+
+    <div class="span-all">
+      <table class="ieee-table">
+        <caption>Tabla I. Resultados Comparativos Multi-Ámbito y Multi-Horizonte (Precisión a 5 Decimales, C<sub>0</sub> = 100,000 PEN)</caption>
+        <thead>
+          <tr>
+            <th>Escenario Experimental</th>
+            <th>Alerta / Estado</th>
+            <th class="num">R<sub>Total</sub> 30d</th>
+            <th class="num">R<sub>Total</sub> 90d</th>
+            <th class="num">R<sub>Total</sub> 365d</th>
+            <th class="num">R<sub>4</sub> (30d)</th>
+            <th class="num">R<sub>4</sub> (365d)</th>
+            <th class="num">CVaR<sub>eff</sub> (90d)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Caso A: <code>TECH_BASE</code> (d=1, &alpha;=0.95)</td>
+            <td>Sin alerta</td>
+            <td class="num">12.33718%</td>
+            <td class="num">24.31313%</td>
+            <td class="num">54.81757%</td>
+            <td class="num">0.00000%</td>
+            <td class="num">0.00000%</td>
+            <td class="num">23.77828%</td>
+          </tr>
+          <tr>
+            <td>Caso A: <code>TECH_NVIDIA_ALERT</code> (TECH)</td>
+            <td>Aplicada (&lambda;<sub>&sigma;</sub>=1.80)</td>
+            <td class="num">27.84442%</td>
+            <td class="num">35.40024%</td>
+            <td class="num">64.15180%</td>
+            <td class="num">62.02895%</td>
+            <td class="num">37.33693%</td>
+            <td class="num">35.83973%</td>
+          </tr>
+          <tr>
+            <td>Caso A: <code>TECH_QUAD_99</code> (d=2, &alpha;=0.99)</td>
+            <td>Aplicada (&lambda;<sub>&sigma;</sub>=1.80)</td>
+            <td class="num">30.29767%</td>
+            <td class="num">39.92390%</td>
+            <td class="num">68.89210%</td>
+            <td class="num">63.16998%</td>
+            <td class="num">43.66318%</td>
+            <td class="num">43.76667%</td>
+          </tr>
+          <tr>
+            <td>Caso B: <code>CATERING_BASE</code> (d=1, &alpha;=0.95)</td>
+            <td>Sin alerta</td>
+            <td class="num">7.30018%</td>
+            <td class="num">13.00508%</td>
+            <td class="num">27.54555%</td>
+            <td class="num">0.00000%</td>
+            <td class="num">0.00000%</td>
+            <td class="num">14.51637%</td>
+          </tr>
+          <tr>
+            <td>Caso B: <code>CATERING_NVIDIA_FILTERED</code></td>
+            <td>Filtrada (Sector ajeno)</td>
+            <td class="num">7.30018%</td>
+            <td class="num">13.00508%</td>
+            <td class="num">27.54555%</td>
+            <td class="num">0.00000%</td>
+            <td class="num">0.00000%</td>
+            <td class="num">14.51637%</td>
+          </tr>
+          <tr>
+            <td>Caso B: <code>CATERING_LOCAL_STRIKE</code></td>
+            <td>Aplicada (&lambda;<sub>&sigma;</sub>=1.65)</td>
+            <td class="num">9.92853%</td>
+            <td class="num">14.71578%</td>
+            <td class="num">28.99052%</td>
+            <td class="num">52.56715%</td>
+            <td class="num">28.89935%</td>
+            <td class="num">23.45644%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>V. Resultados y Análisis de Error Numérico</h2>
+
+    <h3>A. Aislamiento Sectorial y Dinámica Temporal</h3>
+    <p>
+      Como muestra la Tabla I, la misma alerta global de semiconductores (<code>ALT-2026-001</code>) eleva el riesgo a 30 días de <code>TECH_IMPORT</code> en +15.50724 puntos porcentuales (pasando de 12.33718% a 27.84442%, donde la alerta explica el 55.69245% del riesgo total). Conforme el horizonte se amplía a 90 y 365 días, el decaimiento exponencial integrado por Simpson reduce R<sub>4</sub> de 62.02895% a 44.34845% y 37.33693%, cediendo el protagonismo a la deriva estructural y a la convexidad de Taylor (R<sub>3</sub> = 84.04371% a 1 año). En contraste directo, al inyectar la misma alerta en <code>CATERING_LOCAL</code>, el motor la filtra deterministamente (R<sub>4</sub> = 0.00000%) manteniendo R<sub>Total</sub> invariante en los tres horizontes. Cuando se inyecta la alerta local <code>LOCAL_FOOD</code>, <code>CATERING_LOCAL</code> responde moderadamente (+2.62836 pts a 30d) debido a su menor peso contextual (w<sub>4</sub> = 0.05) y menor apalancamiento (&eta; = 1.25).
+    </p>
+
+    <figure class="ieee-fig">
+      <svg viewBox="0 0 340 155" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Evolucion multi-horizonte R(t)">
+        <rect x="0" y="0" width="340" height="155" fill="#ffffff" stroke="#d1d5db"/>
+        <!-- Grid -->
+        <line x1="38" y1="20" x2="325" y2="20" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+        <line x1="38" y1="50" x2="325" y2="50" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+        <line x1="38" y1="80" x2="325" y2="80" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+        <line x1="38" y1="110" x2="325" y2="110" stroke="#e5e7eb" stroke-dasharray="2,2"/>
+        <!-- Axes -->
+        <line x1="38" y1="16" x2="38" y2="130" stroke="#111827" stroke-width="1"/>
+        <line x1="38" y1="130" x2="325" y2="130" stroke="#111827" stroke-width="1"/>
+        <!-- Y Labels (0 to 75%) -->
+        <text x="34" y="133" font-size="6.5" text-anchor="end">0%</text>
+        <text x="34" y="113" font-size="6.5" text-anchor="end">15%</text>
+        <text x="34" y="83" font-size="6.5" text-anchor="end">35%</text>
+        <text x="34" y="53" font-size="6.5" text-anchor="end">55%</text>
+        <text x="34" y="23" font-size="6.5" text-anchor="end">75%</text>
+        <!-- X Labels: 30d=78, 90d=165, 365d=310 -->
+        <text x="78" y="142" font-size="7" text-anchor="middle">30d (1M)</text>
+        <text x="165" y="142" font-size="7" text-anchor="middle">90d (3M)</text>
+        <text x="310" y="142" font-size="7" text-anchor="middle">365d (1A)</text>
+        <!-- TECH_NVIDIA_ALERT: 27.84->y=88.2, 35.40->y=76.9, 64.15->y=33.8 -->
+        <polyline fill="none" stroke="#b91c1c" stroke-width="2" points="78,88.2 165,76.9 310,33.8"/>
+        <circle cx="78" cy="88.2" r="2.6" fill="#b91c1c"/><circle cx="165" cy="76.9" r="2.6" fill="#b91c1c"/><circle cx="310" cy="33.8" r="2.6" fill="#b91c1c"/>
+        <!-- TECH_BASE: 12.34->y=111.5, 24.31->y=93.5, 54.82->y=47.8 -->
+        <polyline fill="none" stroke="#0f2942" stroke-width="1.8" stroke-dasharray="4,2" points="78,111.5 165,93.5 310,47.8"/>
+        <circle cx="78" cy="111.5" r="2.3" fill="#0f2942"/><circle cx="165" cy="93.5" r="2.3" fill="#0f2942"/><circle cx="310" cy="47.8" r="2.3" fill="#0f2942"/>
+        <!-- CATERING_LOCAL_STRIKE: 9.93->y=115.1, 14.72->y=107.9, 28.99->y=86.5 -->
+        <polyline fill="none" stroke="#d97706" stroke-width="1.6" points="78,115.1 165,107.9 310,86.5"/>
+        <!-- CATERING_BASE / NVIDIA_FILTERED: 7.30->y=119.0, 13.01->y=110.5, 27.55->y=88.7 -->
+        <polyline fill="none" stroke="#047857" stroke-width="1.6" stroke-dasharray="2,2" points="78,119.0 165,110.5 310,88.7"/>
+        <!-- Legend -->
+        <rect x="44" y="18" width="150" height="44" fill="#ffffff" fill-opacity="0.92" stroke="#cbd5e1" rx="2"/>
+        <line x1="49" y1="26" x2="64" y2="26" stroke="#b91c1c" stroke-width="2"/><text x="68" y="28.5" font-size="6.4">TECH + Alerta NVIDIA (Aplicada)</text>
+        <line x1="49" y1="36" x2="64" y2="36" stroke="#0f2942" stroke-width="1.8" stroke-dasharray="4,2"/><text x="68" y="38.5" font-size="6.4">TECH Base (sin alerta)</text>
+        <line x1="49" y1="46" x2="64" y2="46" stroke="#d97706" stroke-width="1.6"/><text x="68" y="48.5" font-size="6.4">CATERING + Paro Local (Aplicada)</text>
+        <line x1="49" y1="56" x2="64" y2="56" stroke="#047857" stroke-width="1.6" stroke-dasharray="2,2"/><text x="68" y="58.5" font-size="6.4">CATERING Base / NVIDIA Filtrada</text>
+      </svg>
+      <figcaption><strong>Fig. 2.</strong> Evolución comparativa del índice R<sub>Total</sub>(T) entre <code>TECH_IMPORT</code> y <code>CATERING_LOCAL</code> a 30, 90 y 365 días.</figcaption>
+    </figure>
+
+    <h3>B. Cuantificación del Error de Truncamiento en Taylor</h3>
+    <p>
+      La Tabla II demuestra cuantitativamente por qué las aproximaciones lineales fallan ante choques no triviales. En <code>TECH_IMPORT</code> (&eta; = 1.80) a 90 días (&delta;<sub>S</sub> = 20.72405%), el modelo lineal subestima la pérdida exacta en 7,909.91967 PEN (17.5% de error relativo). Al incorporar el término cuadrático &Delta;L<sub>O2</sub>, el error de truncamiento desciende a 952.24389 PEN, logrando una reducción de <strong>87.96140%</strong>. En <code>CATERING_LOCAL</code> (&eta; = 1.25) a 30 días, la reducción alcanza <strong>97.27462%</strong>.
+    </p>
+
+    <table class="ieee-table">
+      <caption>Tabla II. Errores de Truncamiento de Taylor (O1 vs O2, C<sub>0</sub> = 100,000 PEN)</caption>
+      <thead>
+        <tr>
+          <th>Perfil / T</th>
+          <th class="num">L<sub>exacta</sub></th>
+          <th class="num">E<sub>trunc,1</sub></th>
+          <th class="num">E<sub>trunc,2</sub></th>
+          <th class="num">Reducción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>TECH 30d</td><td class="num">19381.15365</td><td class="num">1666.03761</td><td class="num">96.91093</td><td class="num">94.18315%</td></tr>
+        <tr><td>TECH 90d</td><td class="num">45213.20581</td><td class="num">7909.91967</td><td class="num">952.24389</td><td class="num">87.96140%</td></tr>
+        <tr><td>TECH 365d</td><td class="num">191834.01287</td><td class="num">84732.51231</td><td class="num">27378.85520</td><td class="num">67.68790%</td></tr>
+        <tr><td>CAT 30d</td><td class="num">8581.33460</td><td class="num">348.40122</td><td class="num">9.49526</td><td class="num">97.27462%</td></tr>
+        <tr><td>CAT 90d</td><td class="num">15792.15025</td><td class="num">1129.49128</td><td class="num">54.52344</td><td class="num">95.17274%</td></tr>
+        <tr><td>CAT 365d</td><td class="num">36990.43165</td><td class="num">5516.34211</td><td class="num">563.25054</td><td class="num">89.78942%</td></tr>
+      </tbody>
+    </table>
+
+    <h3>C. Convergencia Empírica O(h<sup>4</sup>) de Simpson 1/3</h3>
+    <p>
+      La Tabla III expone el estudio de convergencia de Simpson 1/3 compuesto para <code>TECH_NVIDIA_ALERT</code> a T = 90 días tomando como referencia n<sub>ref</sub> = 2000. Al pasar de n = 50 a n = 100 (h &rarr; h/2), el error relativo de P<sub>cola</sub> disminuye de 3.14826&times;10<sup>&minus;7</sup> a 1.98961&times;10<sup>&minus;8</sup> (factor 15.82&times;, consistente con 2<sup>4</sup> = 16). Para n = 100, la exactitud supera ampliamente las cinco cifras decimales requeridas con un costo despreciable de 101 evaluaciones de p(x).
+    </p>
+
+    <table class="ieee-table">
+      <caption>Tabla III. Convergencia de Simpson 1/3 (TECH + NVIDIA, T = 90d, &alpha; = 0.95)</caption>
+      <thead>
+        <tr>
+          <th class="num">n</th>
+          <th class="num">Paso h</th>
+          <th class="num">P<sub>cola</sub></th>
+          <th class="num">CVaR</th>
+          <th class="num">ErrRel P<sub>cola</sub></th>
+          <th class="num">ErrRel CVaR</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">10</td><td class="num">0.05730</td><td class="num">0.04999</td><td class="num">0.35809</td><td class="num">1.10991e-04</td><td class="num">8.65939e-04</td></tr>
+        <tr><td class="num">50</td><td class="num">0.01146</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">3.14826e-07</td><td class="num">1.19717e-06</td></tr>
+        <tr><td class="num">100</td><td class="num">0.00573</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">1.98961e-08</td><td class="num">7.44846e-08</td></tr>
+        <tr><td class="num">500</td><td class="num">0.00115</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">3.18200e-11</td><td class="num">1.18540e-10</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="ieee-fig">
+      <svg viewBox="0 0 340 120" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reduccion del error de truncamiento de Taylor O1 vs O2">
+        <rect x="0" y="0" width="340" height="120" fill="#ffffff" stroke="#d1d5db"/>
+        <text x="170" y="13" font-size="7.3" font-weight="bold" text-anchor="middle" fill="#0f2942">Error de Truncamiento (PEN) — TECH_IMPORT (η = 1.80)</text>
+        <!-- Grouped Bars: 30d, 90d, 365d (log visual scale) -->
+        <line x1="36" y1="98" x2="322" y2="98" stroke="#111827" stroke-width="1"/>
+        <!-- 30d: E1=1666, E2=96.9 -->
+        <rect x="55" y="66" width="24" height="32" fill="#dc2626"/>
+        <text x="67" y="63" font-size="6.2" text-anchor="middle">1,666</text>
+        <rect x="83" y="92" width="24" height="6" fill="#059669"/>
+        <text x="95" y="89" font-size="6.2" text-anchor="middle">96.9</text>
+        <text x="81" y="109" font-size="6.8" text-anchor="middle">30d (-94.2%)</text>
+        <!-- 90d: E1=7910, E2=952 -->
+        <rect x="148" y="45" width="24" height="53" fill="#dc2626"/>
+        <text x="160" y="42" font-size="6.2" text-anchor="middle">7,910</text>
+        <rect x="176" y="75" width="24" height="23" fill="#059669"/>
+        <text x="188" y="72" font-size="6.2" text-anchor="middle">952</text>
+        <text x="174" y="109" font-size="6.8" text-anchor="middle">90d (-88.0%)</text>
+        <!-- 365d: E1=84733, E2=27379 -->
+        <rect x="242" y="24" width="24" height="74" fill="#dc2626"/>
+        <text x="254" y="21" font-size="6.2" text-anchor="middle">84,733</text>
+        <rect x="270" y="42" width="24" height="56" fill="#059669"/>
+        <text x="282" y="39" font-size="6.2" text-anchor="middle">27,379</text>
+        <text x="268" y="109" font-size="6.8" text-anchor="middle">365d (-67.7%)</text>
+        <!-- Legend -->
+        <rect x="42" y="20" width="8" height="6" fill="#dc2626"/><text x="53" y="25.5" font-size="6.3">E_trunc,1 (Taylor O1)</text>
+        <rect x="42" y="30" width="8" height="6" fill="#059669"/><text x="53" y="35.5" font-size="6.3">E_trunc,2 (Taylor O2)</text>
+      </svg>
+      <figcaption><strong>Fig. 3.</strong> Comparación de los errores absolutos de truncamiento E<sub>trunc,1</sub> y E<sub>trunc,2</sub> en <code>TECH_IMPORT</code> (escala compresiva para visibilidad conjunta).</figcaption>
+    </figure>
+
+    <h3>D. Reproducibilidad Cruzada y Robustez Operativa</h3>
+    <p>
+      Las 30 pruebas automatizadas (<code>pytest</code>, 0.61 s) y la auditoría de reproducibilidad sobre los 7 escenarios experimentales confirmaron coincidencia exacta hasta el quinto decimal (0.00000 de discrepancia) entre el motor FastAPI en Python, las fórmulas vivas en Excel y el script autocontenido de MATLAB/Octave. Asimismo, los casos borde críticos —subintervalos impares, capital no positivo, matrices singulares, series constantes con &sigma;<sub>d</sub> = 0 y desactivación total de fuentes (<code>NO_ACTIVE_SOURCES</code>)— se resuelven sin excepciones no capturadas.
+    </p>
+
+    <h2>VI. Discusión y Limitaciones</h2>
+    <p>
+      A pesar del rigor numérico alcanzado, el modelo presenta supuestos que delimitan futuras extensiones: (1) la hipótesis de normalidad local para los retornos acumulados en la Etapa 3 podría enriquecerse con distribuciones <em>t</em> de Student o mezclas gaussianas manteniendo exactamente el mismo integrador Simpson 1/3; (2) para choques extremos anuales en sectores altamente apalancados (&eta;&delta;<sub>S</sub> &gt; 1), el error residual de Taylor O2 (27,378.85520 PEN a 365d) sugiere evaluar términos de 3er orden o aproximantes de Padé; y (3) el ajuste global cuadrático (d = 2) mejora marginalmente R<sup>2</sup> en <code>TECH_IMPORT</code> (0.85657 vs 0.85613), pero debe vigilarse el condicionamiento de las ecuaciones normales si se extendiera a grados d &ge; 4, donde sería recomendable emplear polinomios ortogonales o factorización QR [6].
+    </p>
+
+    <h2>VII. Conclusiones</h2>
+    <p>
+      Se demostró teórica y empíricamente que la implementación transparente desde cero de Mínimos Cuadrados con Pivoteo Parcial, Series de Taylor de 2do orden y Simpson 1/3 Compuesto constituye una herramienta indispensable para el análisis cuantitativo de riesgo financiero. FinRisk-Num prueba que un único motor matemático parametrizado por ámbito captura la dinámica divergente entre negocios expuestos a choques tecnológicos globales y empresas de servicios locales, ofreciendo precisión verificada a cinco decimales, control interactivo completo y auditabilidad inmediata en MATLAB y Excel.
+    </p>
+
+    <h2>Referencias</h2>
+    <ol class="refs">
+      <li>P. Jorion, <em>Value at Risk: The New Benchmark for Managing Financial Risk</em>, 3rd ed. New York, NY, USA: McGraw-Hill, 2007.</li>
+      <li>R. L. Burden y J. D. Faires, <em>Análisis Numérico</em>, 10.ª ed. Ciudad de México: Cengage Learning, 2017.</li>
+      <li>S. C. Chapra y R. P. Canale, <em>Métodos Numéricos para Ingenieros</em>, 7.ª ed. México: McGraw-Hill Education, 2015.</li>
+      <li>C. Acerbi y D. Tasche, &ldquo;On the coherence of expected shortfall,&rdquo; <em>J. Banking Finance</em>, vol. 26, no. 7, pp. 1487–1503, Jul. 2002.</li>
+      <li>R. T. Rockafellar y S. Uryasev, &ldquo;Optimization of conditional value-at-risk,&rdquo; <em>J. Risk</em>, vol. 2, no. 3, pp. 21–41, 2000.</li>
+      <li>N. J. Higham, <em>Accuracy and Stability of Numerical Algorithms</em>, 2nd ed. Philadelphia, PA, USA: SIAM, 2002.</li>
+      <li>IEEE Computer Society, <em>IEEE Standard for Floating-Point Arithmetic</em>, IEEE Std 754-2019, Jul. 2019.</li>
+      <li>J. C. Hull, <em>Risk Management and Financial Institutions</em>, 5th ed. Hoboken, NJ, USA: Wiley, 2018.</li>
+    </ol>
+
+    <div class="gaidet-ieee">
+      <strong>Declaración de Uso de Inteligencia Artificial (Taxonomía GAIDeT):</strong>
+      En concordancia con la taxonomía GAIDeT (<em>Generative AI Delegation Taxonomy</em>), los autores declaran el empleo del agente de ingeniería de software <em>Antigravity</em> (Google DeepMind) como herramienta de apoyo en la codificación modular (Python/FastAPI y Next.js/TypeScript), generación de pruebas automatizadas <code>pytest</code>, diseño de exportadores <code>.m</code>/<code>.xlsx</code> y maquetación del manuscrito en formato IEEE. Toda la formulación matemática exigida, la verificación de ausencia de librerías de caja negra, la ejecución empírica de los experimentos, la comprobación de paridad a cinco decimales y la defensa técnica del trabajo fueron supervisadas y validadas integralmente por los autores.
+    </div>
+  </div>
+</body>
+</html>

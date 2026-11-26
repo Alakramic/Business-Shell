@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entregable 2 — Reporte de Aseguramiento de Calidad (QA) | FinRisk-Num</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.5;
+      margin: 0 auto;
+      max-width: 940px;
+      padding: 26px 22px 46px;
+      background: #ffffff;
+      font-size: 10pt;
+    }
+    header.doc-header {
+      border-bottom: 3px solid #0f2942;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .inst {
+      font-size: 8.8pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1e4266;
+    }
+    h1 { font-size: 18.5pt; margin: 5px 0 4px; color: #0f2942; }
+    .subtitle { font-size: 10.5pt; color: #475569; margin: 0 0 12px; }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .kpi-card {
+      border: 1px solid #cbd5e1;
+      border-top: 3px solid #059669;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: #f8fafc;
+    }
+    .kpi-card .k-label { font-size: 8.2pt; text-transform: uppercase; color: #64748b; font-weight: 700; }
+    .kpi-card .k-val { font-size: 14pt; font-weight: 800; color: #0f2942; font-family: "JetBrains Mono", Consolas, monospace; margin-top: 2px; }
+    h2 {
+      font-size: 12.5pt;
+      color: #0f2942;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 3px;
+      margin-top: 22px;
+      page-break-after: avoid;
+    }
+    h3 { font-size: 10.5pt; color: #1e4266; margin-top: 12px; margin-bottom: 5px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 14px;
+      font-size: 8.8pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #0f2942; color: #ffffff; font-weight: 600; }
+    td.num, th.num { text-align: right; font-family: "JetBrains Mono", Consolas, monospace; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .badge-pass {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 8pt;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+    }
+    code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 8.6pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+    pre.console {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 8.2pt;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    .gaidet-box {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 12px 15px;
+      border-radius: 6px;
+      margin-top: 16px;
+    }
+    @media print {
+      body { padding: 0; max-width: none; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <div class="inst">Universidad Nacional de San Agustín de Arequipa · Métodos Numéricos (Práctica N° 11 — Versión D)</div>
+    <h1>Entregable 2: Reporte de Aseguramiento de Calidad (QA) y Validación Matemática</h1>
+    <p class="subtitle">FinRisk-Num — Evidencia Empírica de Pruebas Unitarias, Casos Borde, Convergencia y Reproducibilidad Cruzada</p>
+  </header>
+
+  <div class="kpi-strip">
+    <div class="kpi-card">
+      <div class="k-label">Suite pytest</div>
+      <div class="k-val">30 / 30 PASS</div>
+    </div>
+    <div class="kpi-card">
+      <div class="k-label">Auditoría AST</div>
+      <div class="k-val">0 Cajas Negra</div>
+    </div>
+    <div class="kpi-card">
+      <div class="k-label">Paridad Cruzada</div>
+      <div class="k-val">7 / 7 (5 dec)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="k-label">Build Frontend</div>
+      <div class="k-val">0 Errores TS</div>
+    </div>
+  </div>
+
+  <h2>1. Resumen Ejecutivo de Compuertas de Calidad</h2>
+  <p>
+    La verificación de <strong>FinRisk-Num</strong> se ejecutó siguiendo un protocolo secuencial por compuertas (<em>Quality Gates</em>)
+    sobre Python 3.12.3 (<code>pytest 8.3.4</code>) y Node.js 20.20.2 (<code>Next.js 14.2.23</code>, TypeScript modo estricto).
+    Todas las pruebas unitarias, pruebas de integración REST, controles defensivos ante casos borde y auditorías de reproducibilidad
+    entre Python, Excel (<code>.xlsx</code> con fórmulas vivas) y MATLAB (<code>.m</code> autocontenido) aprobaron al 100%.
+  </p>
+
+  <h2>2. Auditoría Estática de Pureza Algorítmica (AST)</h2>
+  <p>
+    Mediante la prueba automatizada <code>test_ast_audit_zero_forbidden_libraries_and_docstrings</code> se analizó el árbol sintáctico (AST)
+    de los 5 módulos de <code>backend/src/numerics/</code> (<code>__init__.py</code>, <code>least_squares.py</code>, <code>taylor.py</code>,
+    <code>simpson.py</code>, <code>attribution.py</code>):
+  </p>
+  <ul>
+    <li><strong>Librerías prohibidas detectadas:</strong> <code>0</code> (ausencia verificada de <code>scipy</code>, <code>numpy</code>, <code>sklearn</code> y <code>statsmodels</code>; uso exclusivo de <code>math</code> y tipos estándar).</li>
+    <li><strong>Cobertura de docstrings con complejidad computacional:</strong> <code>100%</code> de funciones públicas documentan complejidad temporal y espacial explícita (ej. O(d<sup>3</sup> + m&middot;d<sup>2</sup>) en Mínimos Cuadrados, O(n) en Simpson 1/3, O(1) en Taylor y Atribución).</li>
+  </ul>
+
+  <h2>3. Matriz de Ejecución de Suite de Pruebas Unitarias e Integración</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Archivo de Pruebas</th>
+        <th>Casos</th>
+        <th>Cobertura Verificada</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>test_least_squares.py</code></td>
+        <td class="num">6</td>
+        <td>Pivoteo parcial con a<sub>00</sub>=0, detección de matriz singular (|piv| &le; 10<sup>&minus;12</sup>), ajuste exacto lineal/cuadrático (R<sup>2</sup>=1), serie constante (&sigma;<sub>d</sub>=0), ruptura de pendiente local 21d, rechazo de series inválidas.</td>
+        <td><span class="badge-pass">PASSED</span></td>
+      </tr>
+      <tr>
+        <td><code>test_taylor.py</code></td>
+        <td class="num">5</td>
+        <td>Constantes normativas z<sub>0.95</sub>=1.64485 y z<sub>0.99</sub>=2.32635, exactitud analítica O1/O2, orden asintótico O(h<sup>2</sup>) vs O(h<sup>3</sup>) (razones 4&times; y 8&times;), choque nulo, rechazo de C<sub>0</sub> &le; 0 y &eta; &le; 0.</td>
+        <td><span class="badge-pass">PASSED</span></td>
+      </tr>
+      <tr>
+        <td><code>test_simpson.py</code></td>
+        <td class="num">7</td>
+        <td>Exactitud en cúbicas, orden O(h<sup>4</sup>) en sin(x) (razón &approx; 16&times;), rechazo de n impar / n &lt; 2, convergencia P<sub>cola</sub> &rarr; 1 &minus; &alpha; y CVaR normal cerrado, monotonicidad de convergencia, &sigma;<sub>d</sub>=0 degenerado, decaimiento temporal de alerta.</td>
+        <td><span class="badge-pass">PASSED</span></td>
+      </tr>
+      <tr>
+        <td><code>test_attribution_and_cases.py</code></td>
+        <td class="num">6</td>
+        <td>Normalización acotada [0, 100), identidad exacta &Sigma;A<sub>i</sub><sup>pts</sup>=R<sub>Total</sub> y &Sigma;A<sub>i</sub><sup>%</sup>=100%, estado <code>NO_ACTIVE_SOURCES</code> con f=[0,0,0,0], aislamiento sectorial dual (alerta NVIDIA <code>TECH</code> vs <code>LOCAL_FOOD</code>), serie CSV constante en motor completo.</td>
+        <td><span class="badge-pass">PASSED</span></td>
+      </tr>
+      <tr>
+        <td><code>test_exporters_and_api.py</code></td>
+        <td class="num">6</td>
+        <td>Auditoría AST, endpoints <code>/health</code>, <code>/profiles</code>, <code>/alerts/inject</code>, validación HTTP 422 en <code>/simulate</code> y <code>/upload-csv</code>, pureza y estructura de <code>.m</code>, 4 hojas y evaluación numérica de fórmulas vivas <code>=SUMPRODUCT</code>/<code>=IF</code> en <code>.xlsx</code>.</td>
+        <td><span class="badge-pass">PASSED</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Verificación Matemática: Convergencia de Simpson 1/3 y Truncamiento de Taylor</h2>
+  <h3>4.1. Estudio de Convergencia de Simpson 1/3 Compuesto (Caso A <code>TECH_NVIDIA_ALERT</code>, T = 90d, &alpha; = 0.95)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th class="num">Subintervalos n</th>
+        <th class="num">Paso h</th>
+        <th class="num">P<sub>cola</sub></th>
+        <th class="num">CVaR Relativo</th>
+        <th class="num">Err. Rel. P<sub>cola</sub> (vs n=2000)</th>
+        <th class="num">Err. Rel. CVaR (vs n=2000)</th>
+        <th class="num">|P<sub>cola</sub> &minus; 0.05|</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">10</td><td class="num">0.05730</td><td class="num">0.04999</td><td class="num">0.35809</td><td class="num">1.10991e-04</td><td class="num">8.65939e-04</td><td class="num">5.17649e-06</td></tr>
+      <tr><td class="num">50</td><td class="num">0.01146</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">3.14826e-07</td><td class="num">1.19717e-06</td><td class="num">3.57341e-07</td></tr>
+      <tr><td class="num">100</td><td class="num">0.00573</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">1.98961e-08</td><td class="num">7.44846e-08</td><td class="num">3.72088e-07</td></tr>
+      <tr><td class="num">500</td><td class="num">0.00115</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">3.18200e-11</td><td class="num">1.18540e-10</td><td class="num">3.73081e-07</td></tr>
+    </tbody>
+  </table>
+  <p>
+    <em>Observación de rigor:</em> Al duplicar <code>n</code> de 50 a 100, el error relativo cae por un factor de <code>15.82&times;</code> (confirmando el orden teórico O(h<sup>4</sup>) &approx; 2<sup>4</sup> = 16). El residuo fijo de 3.73&times;10<sup>&minus;7</sup> respecto a 0.05 proviene exclusivamente del truncamiento del cuantil normativo z<sub>0.95</sub> = 1.64485 (frente a 1.6448536...) y del corte superior x<sub>max</sub> = &mu;<sub>T</sub> + 6&sigma;.
+  </p>
+
+  <h3>4.2. Reducción del Error de Truncamiento (Taylor Orden 1 vs Orden 2, C<sub>0</sub> = 100,000.00000 PEN)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Perfil / Horizonte</th>
+        <th class="num">&Delta;S / S<sub>0</sub></th>
+        <th class="num">L<sub>exacta</sub></th>
+        <th class="num">Taylor O1</th>
+        <th class="num">Taylor O2</th>
+        <th class="num">E<sub>trunc,1</sub></th>
+        <th class="num">E<sub>trunc,2</sub></th>
+        <th class="num">Reducción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>TECH (30d, &eta;=1.80)</td><td class="num">0.09842</td><td class="num">19381.15365</td><td class="num">17715.11604</td><td class="num">19284.24272</td><td class="num">1666.03761</td><td class="num">96.91093</td><td class="num">94.18315%</td></tr>
+      <tr><td>TECH (90d, &eta;=1.80)</td><td class="num">0.20724</td><td class="num">45213.20581</td><td class="num">37303.28614</td><td class="num">44260.96192</td><td class="num">7909.91967</td><td class="num">952.24389</td><td class="num">87.96140%</td></tr>
+      <tr><td>TECH (365d, &eta;=1.80)</td><td class="num">0.59501</td><td class="num">191834.01287</td><td class="num">107101.50056</td><td class="num">164455.15766</td><td class="num">84732.51231</td><td class="num">27378.85520</td><td class="num">67.68790%</td></tr>
+      <tr><td>CATERING (30d, &eta;=1.25)</td><td class="num">0.06586</td><td class="num">8581.33460</td><td class="num">8232.93338</td><td class="num">8571.83934</td><td class="num">348.40122</td><td class="num">9.49526</td><td class="num">97.27462%</td></tr>
+      <tr><td>CATERING (90d, &eta;=1.25)</td><td class="num">0.11730</td><td class="num">15792.15025</td><td class="num">14662.65897</td><td class="num">15737.62681</td><td class="num">1129.49128</td><td class="num">54.52344</td><td class="num">95.17274%</td></tr>
+      <tr><td>CATERING (365d, &eta;=1.25)</td><td class="num">0.25179</td><td class="num">36990.43165</td><td class="num">31474.08954</td><td class="num">36427.18110</td><td class="num">5516.34211</td><td class="num">563.25054</td><td class="num">89.78942%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2>5. Prueba de Reproducibilidad Cruzada (Python API vs Excel vs MATLAB)</h2>
+  <p>
+    Se ejecutó una auditoría automatizada comparando las salidas a 30, 90 y 365 días producidas por <code>POST /api/simulate</code>,
+    la evaluación directa de las fórmulas vivas en la Hoja <code>1_Resumen_Ejecutivo</code> del libro <code>.xlsx</code> generado y la
+    ejecución fiel del vector de datos y algoritmos incrustados en el script <code>.m</code> descargado. Todos los escenarios coincidieron
+    exactamente hasta la <strong>5ta cifra decimal</strong>:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Escenario Experimental</th>
+        <th>Alerta Aplicada</th>
+        <th class="num">R<sub>Total</sub> (30d)</th>
+        <th class="num">R<sub>Total</sub> (90d)</th>
+        <th class="num">R<sub>Total</sub> (365d)</th>
+        <th>Paridad Py / .xlsx / .m</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>TECH_BASE</code> (d=1, &alpha;=0.95)</td><td>No</td><td class="num">12.33718%</td><td class="num">24.31313%</td><td class="num">54.81757%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
+      <tr><td><code>TECH_NVIDIA_ALERT</code> (sector TECH)</td><td>Sí (&lambda;<sub>&sigma;</sub>=1.80)</td><td class="num">27.84442%</td><td class="num">35.40024%</td><td class="num">64.15180%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
+      <tr><td><code>TECH_QUAD_99</code> (d=2, &alpha;=0.99, TECH)</td><td>Sí (&lambda;<sub>&sigma;</sub>=1.80)</td><td class="num">30.29767%</td><td class="num">39.92390%</td><td class="num">68.89210%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
+      <tr><td><code>CATERING_BASE</code> (d=1, &alpha;=0.95)</td><td>No</td><td class="num">7.30018%</td><td class="num">13.00508%</td><td class="num">27.54555%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
+      <tr><td><code>CATERING_NVIDIA_FILTERED</code> (TECH)</td><td>No (Filtrada)</td><td class="num">7.30018%</td><td class="num">13.00508%</td><td class="num">27.54555%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
+      <tr><td><code>CATERING_LOCAL_STRIKE</code> (LOCAL_FOOD)</td><td>Sí (&lambda;<sub>&sigma;</sub>=1.65)</td><td class="num">9.92853%</td><td class="num">14.71578%</td><td class="num">28.99052%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
+      <tr><td><code>ZERO_FLAGS_EDGE</code> (f=[0,0,0,0])</td><td>No (<code>NO_ACTIVE</code>)</td><td class="num">0.00000%</td><td class="num">0.00000%</td><td class="num">0.00000%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Evidencia de Consola y Registro de Incidencias Resueltas</h2>
+  <pre class="console">$ cd backend &amp;&amp; .venv/bin/pytest -v
+======================== 30 passed, 1 warning in 0.61s =========================
+
+$ cd frontend &amp;&amp; npx tsc --noEmit &amp;&amp; npm run build
+ ✓ Compiled successfully
+ ✓ Linting and checking validity of types
+ ✓ Generating static pages (4/4)
+
+$ verify_repro.py
+ALL 7 SCENARIOS MATCHED EXACTLY TO 5 DECIMAL PLACES ACROSS PYTHON API, EXCEL AND MATLAB!</pre>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Descripción de la Incidencia Detectada</th>
+        <th>Acción Correctiva y Verificación</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>BUG-001</code></td>
+        <td><code>SyntaxWarning</code> por secuencia <code>\%</code> en docstring de <code>attribution.py</code> y función interna <code>g_func</code> sin prefijo privado en <code>simpson.py</code>.</td>
+        <td>Conversión a raw docstring (<code>r"""..."""</code>) y renombrado a <code>_g_func</code>. Verificado con <code>python -W error</code> (0 warnings).</td>
+      </tr>
+      <tr>
+        <td><code>BUG-002</code></td>
+        <td>Llaves <code>R_{Total}(T)</code> sin escapar en f-string de <code>matlab_exporter.py</code> generando <code>NameError</code> en tiempo de exportación.</td>
+        <td>Escapado como <code>R_{{Total}}(T)</code>. Confirmado por <code>test_export_matlab_script_structure_and_purity</code> y auditoría cruzada.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>7. Referencias Bibliográficas</h2>
+  <ol>
+    <li>R. L. Burden y J. D. Faires, <em>Análisis Numérico</em>, 10.ª ed. Cengage Learning, 2017.</li>
+    <li>IEEE Std 829-2008, <em>IEEE Standard for Software and System Test Documentation</em>, IEEE Computer Society, 2008.</li>
+    <li>N. J. Higham, <em>Accuracy and Stability of Numerical Algorithms</em>, 2.ª ed. Philadelphia: SIAM, 2002.</li>
+  </ol>
+
+  <div class="gaidet-box">
+    <h3 style="margin-top:0;">Declaración de Uso de Inteligencia Artificial (Taxonomía GAIDeT)</h3>
+    <p style="margin-bottom:6px;">
+      Conforme a la taxonomía <strong>GAIDeT</strong> (<em>Generative AI Delegation Taxonomy</em>), se declara:
+    </p>
+    <ul>
+      <li><strong>Herramienta empleada:</strong> <em>Antigravity</em> (Google DeepMind) como agente de ingeniería y QA automatizado.</li>
+      <li><strong>Tareas delegadas:</strong> Generación de los casos de prueba <code>pytest</code>, diseño del auditor estático AST, ejecución del script de reproducibilidad cruzada y redacción estructurada de este reporte QA.</li>
+      <li><strong>Validación humana:</strong> Todos los resultados reportados corresponden a salidas empíricas reales ejecutadas sobre el repositorio versionado (<code>v0.9-beta</code> / <code>v1.0-release</code>), revisadas y asumidas íntegramente por el equipo responsable de la asignatura.</li>
+    </ul>
+  </div>
+</body>
+</html>
