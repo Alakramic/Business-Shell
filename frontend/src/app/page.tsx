@@ -1,9 +1,17 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AlertCircle, Loader2 } from "lucide-react";
+import {
+  AlertCircle,
+  BarChart3,
+  LayoutDashboard,
+  LayoutGrid,
+  Loader2,
+  Sliders,
+} from "lucide-react";
 import ChartsTabs from "@/components/ChartsTabs";
 import ControlPanel from "@/components/ControlPanel";
+import ExecutiveSummary from "@/components/ExecutiveSummary";
 import HorizonKPIs from "@/components/HorizonKPIs";
 import TopBar from "@/components/TopBar";
 import type {
@@ -44,6 +52,7 @@ export default function DashboardPage() {
   const [customCsvName, setCustomCsvName] = useState<string | null>(null);
 
   // Estado de respuesta y UI
+  const [activeView, setActiveView] = useState<"summary" | "charts" | "config" | "full">("summary");
   const [simulation, setSimulation] = useState<SimulationResponse | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -82,7 +91,35 @@ export default function DashboardPage() {
             : "Error al cargar perfiles del backend."
         );
       });
-    return () => {
+    const controlPanelNode = (
+    <ControlPanel
+      profile={selectedProfile}
+      capital={capital}
+      eta={eta}
+      confidence={confidence}
+      simpsonN={simpsonN}
+      polyDegree={polyDegree}
+      flags={flags}
+      weights={weights}
+      presetAlerts={presetAlerts}
+      activeAlert={activeAlert}
+      alertStatus={simulation?.alert_status}
+      onChangeCapital={setCapital}
+      onChangeEta={setEta}
+      onChangeConfidence={setConfidence}
+      onChangeSimpsonN={setSimpsonN}
+      onChangePolyDegree={setPolyDegree}
+      onToggleFlag={handleToggleFlag}
+      onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
+      onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
+      onChangeWeight={handleChangeWeight}
+      onResetProfileDefaults={handleResetProfileDefaults}
+      onSelectAlert={handleSelectAlert}
+      onUpdateAlertField={handleUpdateAlertField}
+    />
+  );
+
+  return () => {
       mounted = false;
     };
   }, []);
@@ -107,7 +144,35 @@ export default function DashboardPage() {
       }
     };
     const intervalId = setInterval(poll, 2500);
-    return () => {
+    const controlPanelNode = (
+    <ControlPanel
+      profile={selectedProfile}
+      capital={capital}
+      eta={eta}
+      confidence={confidence}
+      simpsonN={simpsonN}
+      polyDegree={polyDegree}
+      flags={flags}
+      weights={weights}
+      presetAlerts={presetAlerts}
+      activeAlert={activeAlert}
+      alertStatus={simulation?.alert_status}
+      onChangeCapital={setCapital}
+      onChangeEta={setEta}
+      onChangeConfidence={setConfidence}
+      onChangeSimpsonN={setSimpsonN}
+      onChangePolyDegree={setPolyDegree}
+      onToggleFlag={handleToggleFlag}
+      onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
+      onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
+      onChangeWeight={handleChangeWeight}
+      onResetProfileDefaults={handleResetProfileDefaults}
+      onSelectAlert={handleSelectAlert}
+      onUpdateAlertField={handleUpdateAlertField}
+    />
+  );
+
+  return () => {
       stopped = true;
       clearInterval(intervalId);
     };
@@ -160,7 +225,35 @@ export default function DashboardPage() {
         });
     }, 120);
 
-    return () => {
+    const controlPanelNode = (
+    <ControlPanel
+      profile={selectedProfile}
+      capital={capital}
+      eta={eta}
+      confidence={confidence}
+      simpsonN={simpsonN}
+      polyDegree={polyDegree}
+      flags={flags}
+      weights={weights}
+      presetAlerts={presetAlerts}
+      activeAlert={activeAlert}
+      alertStatus={simulation?.alert_status}
+      onChangeCapital={setCapital}
+      onChangeEta={setEta}
+      onChangeConfidence={setConfidence}
+      onChangeSimpsonN={setSimpsonN}
+      onChangePolyDegree={setPolyDegree}
+      onToggleFlag={handleToggleFlag}
+      onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
+      onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
+      onChangeWeight={handleChangeWeight}
+      onResetProfileDefaults={handleResetProfileDefaults}
+      onSelectAlert={handleSelectAlert}
+      onUpdateAlertField={handleUpdateAlertField}
+    />
+  );
+
+  return () => {
       cancelled = true;
       clearTimeout(timer);
     };
@@ -270,6 +363,34 @@ export default function DashboardPage() {
     }
   }, [currentRequest]);
 
+  const controlPanelNode = (
+    <ControlPanel
+      profile={selectedProfile}
+      capital={capital}
+      eta={eta}
+      confidence={confidence}
+      simpsonN={simpsonN}
+      polyDegree={polyDegree}
+      flags={flags}
+      weights={weights}
+      presetAlerts={presetAlerts}
+      activeAlert={activeAlert}
+      alertStatus={simulation?.alert_status}
+      onChangeCapital={setCapital}
+      onChangeEta={setEta}
+      onChangeConfidence={setConfidence}
+      onChangeSimpsonN={setSimpsonN}
+      onChangePolyDegree={setPolyDegree}
+      onToggleFlag={handleToggleFlag}
+      onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
+      onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
+      onChangeWeight={handleChangeWeight}
+      onResetProfileDefaults={handleResetProfileDefaults}
+      onSelectAlert={handleSelectAlert}
+      onUpdateAlertField={handleUpdateAlertField}
+    />
+  );
+
   return (
     <div className="min-h-screen bg-slate-50">
       <TopBar
@@ -290,7 +411,91 @@ export default function DashboardPage() {
         isLoading={isLoading}
       />
 
-      <main className="mx-auto max-w-[1600px] px-4 py-5 sm:px-6">
+      <main className="mx-auto max-w-[1600px] px-4 py-4 sm:px-6">
+        {/* Navegación por secciones */}
+        <nav
+          aria-label="Secciones del dashboard"
+          className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-1.5 shadow-sm"
+        >
+          <div className="flex flex-wrap items-center gap-1">
+            {(
+              [
+                {
+                  key: "summary",
+                  label: "Resumen Ejecutivo",
+                  icon: <LayoutDashboard className="h-3.5 w-3.5" />,
+                },
+                {
+                  key: "charts",
+                  label: "Gráficas y Tendencias",
+                  icon: <BarChart3 className="h-3.5 w-3.5" />,
+                },
+                {
+                  key: "config",
+                  label: "Configuración y Fuentes",
+                  icon: <Sliders className="h-3.5 w-3.5" />,
+                },
+                {
+                  key: "full",
+                  label: "Ver Dashboard Completo",
+                  icon: <LayoutGrid className="h-3.5 w-3.5" />,
+                },
+              ] as const
+            ).map((item) => {
+              const isActive = activeView === item.key;
+              const controlPanelNode = (
+    <ControlPanel
+      profile={selectedProfile}
+      capital={capital}
+      eta={eta}
+      confidence={confidence}
+      simpsonN={simpsonN}
+      polyDegree={polyDegree}
+      flags={flags}
+      weights={weights}
+      presetAlerts={presetAlerts}
+      activeAlert={activeAlert}
+      alertStatus={simulation?.alert_status}
+      onChangeCapital={setCapital}
+      onChangeEta={setEta}
+      onChangeConfidence={setConfidence}
+      onChangeSimpsonN={setSimpsonN}
+      onChangePolyDegree={setPolyDegree}
+      onToggleFlag={handleToggleFlag}
+      onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
+      onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
+      onChangeWeight={handleChangeWeight}
+      onResetProfileDefaults={handleResetProfileDefaults}
+      onSelectAlert={handleSelectAlert}
+      onUpdateAlertField={handleUpdateAlertField}
+    />
+  );
+
+  return (
+                <button
+                  key={item.key}
+                  type="button"
+                  onClick={() => setActiveView(item.key)}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    isActive
+                      ? "bg-navy-800 text-white shadow-sm"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-navy-900"
+                  }`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="hidden px-2 font-mono text-[11px] text-slate-400 md:inline">
+            {activeView === "summary" && "Vista rápida de decisión"}
+            {activeView === "charts" && "Análisis visual y auditoría"}
+            {activeView === "config" && "Parámetros, pesos y alertas"}
+            {activeView === "full" && "Todas las secciones desplegadas"}
+          </span>
+        </nav>
+
         {errorMsg && (
           <div className="mb-4 flex items-center gap-2 rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-xs text-rose-900">
             <AlertCircle className="h-4 w-4 shrink-0 text-rose-700" />
@@ -298,59 +503,56 @@ export default function DashboardPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Panel lateral izquierdo de controles */}
-          <div className="lg:col-span-4 xl:col-span-3">
-            <ControlPanel
-              profile={selectedProfile}
-              capital={capital}
-              eta={eta}
-              confidence={confidence}
-              simpsonN={simpsonN}
-              polyDegree={polyDegree}
-              flags={flags}
-              weights={weights}
-              presetAlerts={presetAlerts}
-              activeAlert={activeAlert}
-              alertStatus={simulation?.alert_status}
-              onChangeCapital={setCapital}
-              onChangeEta={setEta}
-              onChangeConfidence={setConfidence}
-              onChangeSimpsonN={setSimpsonN}
-              onChangePolyDegree={setPolyDegree}
-              onToggleFlag={handleToggleFlag}
-              onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
-              onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
-              onChangeWeight={handleChangeWeight}
-              onResetProfileDefaults={handleResetProfileDefaults}
-              onSelectAlert={handleSelectAlert}
-              onUpdateAlertField={handleUpdateAlertField}
-            />
+        {!simulation ? (
+          <div className="flex h-80 items-center justify-center rounded-lg border border-slate-200 bg-white">
+            <div className="flex items-center gap-2 text-sm text-slate-500">
+              <Loader2 className="h-5 w-5 animate-spin text-navy-700" />
+              <span>Calculando modelo numérico FinRisk-Num...</span>
+            </div>
           </div>
+        ) : activeView === "summary" ? (
+          <ExecutiveSummary
+            sim={simulation}
+            presetAlerts={presetAlerts}
+            activeAlert={activeAlert}
+            onSelectAlert={handleSelectAlert}
+            onNavigateView={setActiveView}
+          />
+        ) : activeView === "charts" ? (
+          <div className="space-y-4">
+            <ChartsTabs sim={simulation} />
+          </div>
+        ) : activeView === "config" ? (
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            <div className="lg:col-span-5 xl:col-span-4">{controlPanelNode}</div>
+            <div className="lg:col-span-7 xl:col-span-8">
+              <HorizonKPIs
+                horizons={simulation.horizons}
+                alertStatus={simulation.alert_status}
+                metadata={simulation.metadata}
+                currentCostValue={simulation.stage1.s0}
+                sampleSize={simulation.stage1.sample_size}
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {/* Panel lateral izquierdo de controles */}
+            <div className="lg:col-span-4 xl:col-span-3">{controlPanelNode}</div>
 
-          {/* Espacio analitico principal */}
-          <div className="space-y-5 lg:col-span-8 xl:col-span-9">
-            {simulation ? (
-              <>
-                <HorizonKPIs
-                  horizons={simulation.horizons}
-                  alertStatus={simulation.alert_status}
-                  metadata={simulation.metadata}
-                  currentCostValue={simulation.stage1.s0}
-                  sampleSize={simulation.stage1.sample_size}
-                />
-                <ChartsTabs sim={simulation} />
-              </>
-            ) : (
-              <div className="flex h-80 items-center justify-center rounded-lg border border-slate-200 bg-white">
-                <div className="flex items-center gap-2 text-sm text-slate-500">
-                  <Loader2 className="h-5 w-5 animate-spin text-navy-700" />
-                  <span>Calculando modelo numérico FinRisk-Num...</span>
-                </div>
-              </div>
-            )}
+            {/* Espacio analitico principal */}
+            <div className="space-y-5 lg:col-span-8 xl:col-span-9">
+              <HorizonKPIs
+                horizons={simulation.horizons}
+                alertStatus={simulation.alert_status}
+                metadata={simulation.metadata}
+                currentCostValue={simulation.stage1.s0}
+                sampleSize={simulation.stage1.sample_size}
+              />
+              <ChartsTabs sim={simulation} />
+            </div>
           </div>
-        </div>
+        )}
       </main>
     </div>
   );
