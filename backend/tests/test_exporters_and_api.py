@@ -14,9 +14,11 @@ import pytest
 
 from src.api.main import app
 from src.domain.profiles import PRESET_ALERTS
+from src.mock_spark import mock_app
 
 
 client = TestClient(app)
+mock_client = TestClient(mock_app)
 
 
 def test_ast_audit_zero_forbidden_libraries_and_docstrings() -> None:
@@ -60,8 +62,28 @@ def test_health_profiles_and_alert_injection() -> None:
     assert inj_body["applicability_by_profile"]["TECH_IMPORT"]["alert_applied"] is True
     assert inj_body["applicability_by_profile"]["CATERING_LOCAL"]["alert_applied"] is False
 
+    r_latest = client.get("/api/alerts/latest")
+    assert r_latest.status_code == 200
+    latest_body = r_latest.json()
+    assert latest_body["revision"] == inj_body["revision"]
+    assert latest_body["injected_alert"]["alert_id"] == PRESET_ALERTS[0]["alert_id"]
+
     r_clr = client.delete("/api/alerts/inject")
     assert r_clr.status_code == 200
+    assert client.get("/api/alerts/latest").json()["injected_alert"] is None
+
+
+def test_mock_spark_events_catalog_and_ui() -> None:
+    """Verifica que el API Mock de Spark expone su catalogo de eventos y UI."""
+    r_ui = mock_client.get("/")
+    assert r_ui.status_code == 200
+    assert "Spark Mock Monitor" in r_ui.text
+
+    r_ev = mock_client.get("/mock/events")
+    assert r_ev.status_code == 200
+    events = r_ev.json()
+    assert len(events) >= 6
+    assert any(e["sector"] == "GLOBAL_MACRO" for e in events)
 
 
 def test_simulate_validation_edge_cases() -> None:

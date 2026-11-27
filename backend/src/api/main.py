@@ -56,6 +56,7 @@ app.add_middleware(
 
 # Buffer en memoria para alertas inyectadas via POST /api/alerts/inject
 _LAST_INJECTED_ALERT: Optional[ExternalAlert] = None
+_ALERT_REVISION: int = 0
 
 
 @app.exception_handler(SingularMatrixError)
@@ -126,8 +127,9 @@ async def list_profiles() -> ProfilesCatalogResponse:
 @app.post("/api/alerts/inject")
 async def inject_external_alert(alert: ExternalAlert) -> Dict[str, object]:
     """Recibe una alerta JSON desacoplada y reporta su aplicabilidad por ambito."""
-    global _LAST_INJECTED_ALERT
+    global _LAST_INJECTED_ALERT, _ALERT_REVISION
     _LAST_INJECTED_ALERT = alert
+    _ALERT_REVISION += 1
 
     profile_effects: Dict[str, Dict[str, object]] = {}
     for pid, prof in PROFILES.items():
@@ -139,17 +141,30 @@ async def inject_external_alert(alert: ExternalAlert) -> Dict[str, object]:
 
     return {
         "status": "injected",
+        "revision": _ALERT_REVISION,
         "alert": alert.model_dump(),
         "applicability_by_profile": profile_effects,
     }
 
 
+@app.get("/api/alerts/latest")
+async def get_latest_injected_alert() -> Dict[str, object]:
+    """Retorna la ultima alerta inyectada y su numero de revision para sincronizacion en vivo."""
+    return {
+        "revision": _ALERT_REVISION,
+        "injected_alert": _LAST_INJECTED_ALERT.model_dump()
+        if _LAST_INJECTED_ALERT is not None
+        else None,
+    }
+
+
 @app.delete("/api/alerts/inject")
-async def clear_injected_alert() -> Dict[str, str]:
+async def clear_injected_alert() -> Dict[str, object]:
     """Limpia la alerta externa inyectada en memoria."""
-    global _LAST_INJECTED_ALERT
+    global _LAST_INJECTED_ALERT, _ALERT_REVISION
     _LAST_INJECTED_ALERT = None
-    return {"status": "cleared"}
+    _ALERT_REVISION += 1
+    return {"status": "cleared", "revision": _ALERT_REVISION}
 
 
 @app.post("/api/simulate", response_model=SimulationResponse)

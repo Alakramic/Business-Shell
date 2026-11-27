@@ -13,13 +13,17 @@ RUN_DIR="$ROOT_DIR/.run"
 
 BACKEND_PID_FILE="$RUN_DIR/backend.pid"
 FRONTEND_PID_FILE="$RUN_DIR/frontend.pid"
+MOCK_PID_FILE="$RUN_DIR/mock_spark.pid"
 BACKEND_LOG="$RUN_DIR/backend.log"
 FRONTEND_LOG="$RUN_DIR/frontend.log"
+MOCK_LOG="$RUN_DIR/mock_spark.log"
 
 BACKEND_HOST="${FINRISK_BACKEND_HOST:-127.0.0.1}"
 BACKEND_PORT="${FINRISK_BACKEND_PORT:-8000}"
 FRONTEND_HOST="${FINRISK_FRONTEND_HOST:-127.0.0.1}"
 FRONTEND_PORT="${FINRISK_FRONTEND_PORT:-3000}"
+MOCK_HOST="${FINRISK_MOCK_HOST:-127.0.0.1}"
+MOCK_PORT="${FINRISK_MOCK_PORT:-8001}"
 
 # Colores ANSI (desactivados si no hay TTY)
 if [ -t 1 ]; then
@@ -192,23 +196,60 @@ stop_service() {
   ok "$name detenido."
 }
 
+start_mock() {
+  if is_pid_alive "$MOCK_PID_FILE"; then
+    warn "Spark Mock ya está encendido (PID $(cat "$MOCK_PID_FILE"))."
+    return 0
+  fi
+  rm -f "$MOCK_PID_FILE"
+
+  info "Iniciando Spark Mock API en http://${MOCK_HOST}:${MOCK_PORT}..."
+  : > "$MOCK_LOG"
+  (
+    cd "$BACKEND_DIR"
+    FINRISK_API_URL="http://${BACKEND_HOST}:${BACKEND_PORT}" \
+      setsid "$BACKEND_DIR/.venv/bin/uvicorn" src.mock_spark:mock_app \
+      --host "$MOCK_HOST" --port "$MOCK_PORT" \
+      </dev/null >>"$MOCK_LOG" 2>&1 &
+    echo $! > "$MOCK_PID_FILE"
+  )
+
+  if wait_for_url "Spark Mock API" "http://${MOCK_HOST}:${MOCK_PORT}/mock/events" 20; then
+    ok "Spark Mock operativo -> http://${MOCK_HOST}:${MOCK_PORT} (PID $(cat "$MOCK_PID_FILE"))"
+  else
+    err "Revisa los logs en $MOCK_LOG"
+    return 1
+  fi
+}
+
 cmd_start() {
   local mode="dev"
-  if [ "${1:-}" = "--prod" ]; then
-    mode="prod"
-  fi
+  local with_mock=0
+  for arg in "$@"; do
+    case "$arg" in
+      --prod) mode="prod" ;;
+      --mock) with_mock=1 ;;
+    esac
+  done
   ensure_setup
   start_backend "$mode"
   start_frontend "$mode"
+  if [ "$with_mock" -eq 1 ]; then
+    start_mock
+  fi
   echo ""
   ok "FinRisk-Num listo:"
   echo "   Dashboard Web : http://${FRONTEND_HOST}:${FRONTEND_PORT}"
   echo "   API Swagger   : http://${BACKEND_HOST}:${BACKEND_PORT}/docs"
+  if [ "$with_mock" -eq 1 ]; then
+    echo "   Spark Mock    : http://${MOCK_HOST}:${MOCK_PORT}"
+  fi
   echo "   Logs          : ./finrisk.sh logs"
   echo "   Apagar todo   : ./finrisk.sh stop"
 }
 
 cmd_stop() {
+  stop_service "Spark Mock API" "$MOCK_PID_FILE"
   stop_service "Frontend Next.js" "$FRONTEND_PID_FILE"
   stop_service "Backend FastAPI" "$BACKEND_PID_FILE"
 }
@@ -219,24 +260,36 @@ cmd_status() {
     local bpid
     bpid="$(cat "$BACKEND_PID_FILE")"
     if curl -sf --max-time 2 "http://${BACKEND_HOST}:${BACKEND_PORT}/api/health" >/dev/null 2>&1; then
-      ok "Backend  : ACTIVO (PID $bpid) -> http://${BACKEND_HOST}:${BACKEND_PORT}"
+      ok "Backend    : ACTIVO (PID $bpid) -> http://${BACKEND_HOST}:${BACKEND_PORT}"
     else
-      warn "Backend  : PROCESO VIVO (PID $bpid), pero /api/health no responde"
+      warn "Backend    : PROCESO VIVO (PID $bpid), pero /api/health no responde"
     fi
   else
-    echo "   Backend  : APAGADO"
+    echo "   Backend    : APAGADO"
   fi
 
   if is_pid_alive "$FRONTEND_PID_FILE"; then
     local fpid
     fpid="$(cat "$FRONTEND_PID_FILE")"
     if curl -sf --max-time 2 "http://${FRONTEND_HOST}:${FRONTEND_PORT}/" >/dev/null 2>&1; then
-      ok "Frontend : ACTIVO (PID $fpid) -> http://${FRONTEND_HOST}:${FRONTEND_PORT}"
+      ok "Frontend   : ACTIVO (PID $fpid) -> http://${FRONTEND_HOST}:${FRONTEND_PORT}"
     else
-      warn "Frontend : PROCESO VIVO (PID $fpid), pero el puerto $FRONTEND_PORT no responde"
+      warn "Frontend   : PROCESO VIVO (PID $fpid), pero el puerto $FRONTEND_PORT no responde"
     fi
   else
-    echo "   Frontend : APAGADO"
+    echo "   Frontend   : APAGADO"
+  fi
+
+  if is_pid_alive "$MOCK_PID_FILE"; then
+    local mpid
+    mpid="$(cat "$MOCK_PID_FILE")"
+    if curl -sf --max-time 2 "http://${MOCK_HOST}:${MOCK_PORT}/mock/events" >/dev/null 2>&1; then
+      ok "Spark Mock : ACTIVO (PID $mpid) -> http://${MOCK_HOST}:${MOCK_PORT}"
+    else
+      warn "Spark Mock : PROCESO VIVO (PID $mpid), pero el puerto $MOCK_PORT no responde"
+    fi
+  else
+    echo "   Spark Mock : APAGADO"
   fi
 }
 
@@ -278,7 +331,8 @@ FinRisk-Num — Script de Gestión Automática
 Uso:
   ./finrisk.sh start            Enciende backend (:8000) y frontend (:3000) en modo desarrollo
   ./finrisk.sh start --prod     Enciende en modo producción (recomendado para la defensa oral)
-  ./finrisk.sh stop             Apaga ambos servicios limpiamente
+  ./finrisk.sh start --mock     Enciende también el Spark Mock API (:8001) para pruebas/demo
+  ./finrisk.sh stop             Apaga ambos servicios (y Spark Mock si está activo)
   ./finrisk.sh restart [--prod] Reinicia ambos servicios
   ./finrisk.sh status           Muestra estado, PID y salud HTTP de cada servicio
   ./finrisk.sh logs [servicio]  Muestra logs en vivo (all | backend | frontend)

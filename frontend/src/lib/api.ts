@@ -298,6 +298,19 @@ export async function injectAlertApi(alert: ExternalAlert): Promise<void> {
   if (!res.ok) throw new Error(await parseErrorDetail(res));
 }
 
+export interface LatestInjectedAlertResponse {
+  revision: number;
+  injected_alert: ExternalAlert | null;
+}
+
+export async function fetchLatestInjectedAlert(): Promise<LatestInjectedAlertResponse> {
+  const res = await fetch(`${API_BASE_URL}/api/alerts/latest`, {
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(await parseErrorDetail(res));
+  return (await res.json()) as LatestInjectedAlertResponse;
+}
+
 async function triggerBlobDownload(
   endpoint: string,
   payload: SimulationRequest,

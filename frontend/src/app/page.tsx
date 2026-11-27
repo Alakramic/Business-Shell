@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, Loader2 } from "lucide-react";
 import ChartsTabs from "@/components/ChartsTabs";
 import ControlPanel from "@/components/ControlPanel";
@@ -17,6 +17,7 @@ import type {
 import {
   downloadExcelApi,
   downloadMatlabApi,
+  fetchLatestInjectedAlert,
   fetchProfiles,
   injectAlertApi,
   runSimulationApi,
@@ -48,6 +49,7 @@ export default function DashboardPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isExportingMatlab, setIsExportingMatlab] = useState<boolean>(false);
   const [isExportingExcel, setIsExportingExcel] = useState<boolean>(false);
+  const lastAlertRevisionRef = useRef<number | null>(null);
 
   const selectedProfile = useMemo(
     () => profiles.find((p) => p.profile_id === profileId),
@@ -82,6 +84,32 @@ export default function DashboardPage() {
       });
     return () => {
       mounted = false;
+    };
+  }, []);
+
+  // Sincronizacion en vivo con alertas externas (ej. Mock Spark API -> POST /api/alerts/inject)
+  useEffect(() => {
+    let stopped = false;
+    const poll = async () => {
+      try {
+        const latest = await fetchLatestInjectedAlert();
+        if (stopped) return;
+        if (lastAlertRevisionRef.current === null) {
+          lastAlertRevisionRef.current = latest.revision;
+          return;
+        }
+        if (latest.revision !== lastAlertRevisionRef.current) {
+          lastAlertRevisionRef.current = latest.revision;
+          setActiveAlert(latest.injected_alert);
+        }
+      } catch {
+        // Ignorar errores transitorios de red durante polling
+      }
+    };
+    const intervalId = setInterval(poll, 2500);
+    return () => {
+      stopped = true;
+      clearInterval(intervalId);
     };
   }, []);
 
