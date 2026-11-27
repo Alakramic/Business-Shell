@@ -133,7 +133,7 @@ export default function ControlPanel({
           {/* Capital C0 */}
           <div>
             <label className="flex items-center justify-between text-xs font-medium text-slate-700">
-              <span>Capital en Riesgo</span>
+              <span>Capital Base Total</span>
               <span className="font-mono text-[11px] text-slate-500">PEN</span>
             </label>
             <input
