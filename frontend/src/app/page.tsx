@@ -335,6 +335,9 @@ export default function DashboardPage() {
                 <HorizonKPIs
                   horizons={simulation.horizons}
                   alertStatus={simulation.alert_status}
+                  metadata={simulation.metadata}
+                  currentCostValue={simulation.stage1.s0}
+                  sampleSize={simulation.stage1.sample_size}
                 />
                 <ChartsTabs sim={simulation} />
               </>

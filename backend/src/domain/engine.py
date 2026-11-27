@@ -452,6 +452,7 @@ def run_simulation(request: SimulationRequest) -> SimulationResponse:
         sector=profile.sector,
         accepted_alert_sectors=list(profile.accepted_alert_sectors),
         cost_driver_label=profile.cost_driver_label,
+        monitored_variables=list(profile.monitored_variables),
         currency_label=profile.currency_label,
         data_source=data_source,
         capital=capital,

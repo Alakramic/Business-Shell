@@ -288,6 +288,7 @@ class SimulationMetadata(BaseModel):
     sector: str
     accepted_alert_sectors: List[str]
     cost_driver_label: str
+    monitored_variables: List[str] = Field(default_factory=list)
     currency_label: str
     data_source: str
     capital: float
@@ -336,6 +337,7 @@ class ProfileInfoResponse(BaseModel):
     sector: str
     description: str
     cost_driver_label: str
+    monitored_variables: List[str] = Field(default_factory=list)
     currency_label: str
     accepted_alert_sectors: List[str]
     default_eta: float

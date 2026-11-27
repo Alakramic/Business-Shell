@@ -25,6 +25,7 @@ class BusinessProfile:
     sector: str
     description: str
     cost_driver_label: str
+    monitored_variables: Tuple[str, ...]
     currency_label: str
     accepted_alert_sectors: Tuple[str, ...]
     default_eta: float
@@ -44,7 +45,12 @@ PROFILES: Dict[str, BusinessProfile] = {
             "y comercializacion local en PEN. Alta sensibilidad a choques globales de "
             "semiconductores (TECH) y tipo de cambio (FX)."
         ),
-        cost_driver_label="Indice de Costo de Importacion (FOB Hardware x USD/PEN)",
+        cost_driver_label="Costo Unitario de Importación Hardware (FOB GPUs/RAM × USD/PEN)",
+        monitored_variables=(
+            "Precio FOB de GPUs, RAM y servidores (USD)",
+            "Tipo de cambio USD/PEN",
+            "Restricciones de exportación y flete internacional",
+        ),
         currency_label="PEN",
         accepted_alert_sectors=("TECH", "FX", "GLOBAL_MACRO"),
         default_eta=1.80000,
@@ -62,7 +68,12 @@ PROFILES: Dict[str, BusinessProfile] = {
             "en PEN bajo contratos de precio cerrado. Exposicion nula a alertas TECH "
             "globales; sensible solo a insumos perecibles y logistica local."
         ),
-        cost_driver_label="Indice de Costo Unitario por Plato/Comensal (PEN)",
+        cost_driver_label="Costo Unitario por Plato / Comensal (Canasta Local en PEN)",
+        monitored_variables=(
+            "Insumos perecibles (carnes, vegetales y abarrotes)",
+            "Transporte y logística urbana local",
+            "Menaje, gas y personal eventual de eventos",
+        ),
         currency_label="PEN",
         accepted_alert_sectors=("LOCAL_FOOD", "LOCAL_LOGISTICS", "MACRO_LOCAL"),
         default_eta=1.25000,

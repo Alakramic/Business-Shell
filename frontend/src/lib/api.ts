@@ -174,6 +174,7 @@ export interface SimulationMetadata {
   sector: string;
   accepted_alert_sectors: string[];
   cost_driver_label: string;
+  monitored_variables: string[];
   currency_label: string;
   data_source: string;
   capital: number;
@@ -205,6 +206,7 @@ export interface ProfileInfo {
   sector: string;
   description: string;
   cost_driver_label: string;
+  monitored_variables: string[];
   currency_label: string;
   accepted_alert_sectors: string[];
   default_eta: number;

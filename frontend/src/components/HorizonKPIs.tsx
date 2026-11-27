@@ -1,13 +1,20 @@
 "use client";
 
 import React from "react";
-import { AlertTriangle, ShieldCheck } from "lucide-react";
-import type { AlertEvaluationStatus, HorizonEvaluation } from "@/lib/api";
+import { AlertTriangle, Layers, ShieldCheck } from "lucide-react";
+import type {
+  AlertEvaluationStatus,
+  HorizonEvaluation,
+  SimulationMetadata,
+} from "@/lib/api";
 import { fmt5, fmtPct5 } from "@/lib/api";
 
 interface HorizonKPIsProps {
   horizons: Record<string, HorizonEvaluation>;
   alertStatus: AlertEvaluationStatus;
+  metadata: SimulationMetadata;
+  currentCostValue: number;
+  sampleSize: number;
 }
 
 const SEGMENT_COLORS = [
@@ -25,10 +32,10 @@ const SEGMENT_DOTS = [
 ];
 
 const SHORT_NAMES = [
-  "Tendencia base (Mín. Cuadr.)",
-  "Impacto lineal (Taylor O1)",
-  "Efecto no lineal (Taylor O2)",
-  "Alerta externa (Simpson 1/3)",
+  "Tendencia del costo (Mín. Cuadr.)",
+  "Erosión lineal (Taylor O1)",
+  "Aceleración (Taylor O2)",
+  "Alerta sectorial (Simpson 1/3)",
 ];
 
 function classifyRisk(rTotal: number): {
@@ -67,6 +74,9 @@ function classifyRisk(rTotal: number): {
 export default function HorizonKPIs({
   horizons,
   alertStatus,
+  metadata,
+  currentCostValue,
+  sampleSize,
 }: HorizonKPIsProps) {
   const orderedKeys = ["30", "90", "365"];
   const firstHorizon = horizons["30"];
@@ -74,6 +84,45 @@ export default function HorizonKPIs({
 
   return (
     <div className="space-y-3">
+      {/* Contexto de negocio: qué variable se está midiendo */}
+      <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Layers className="h-4 w-4 shrink-0 text-navy-700" />
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Variable Analizada ·{" "}
+              </span>
+              <span className="text-xs font-bold text-navy-900">
+                {metadata.cost_driver_label}
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 font-mono text-xs">
+            <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700">
+              Valor actual: <strong>{fmt5(currentCostValue)} {metadata.currency_label}</strong>
+            </span>
+            <span className="text-[11px] text-slate-500">
+              {sampleSize} días ({metadata.data_source})
+            </span>
+          </div>
+        </div>
+        {metadata.monitored_variables.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-medium text-slate-500">
+              Factores considerados:
+            </span>
+            {metadata.monitored_variables.map((item) => (
+              <span
+                key={item}
+                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] text-slate-700"
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
       {/* Banner de Estado NO_ACTIVE_SOURCES */}
       {noActiveSources && (
         <div className="flex items-center gap-2.5 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-xs text-amber-900">
@@ -217,7 +266,7 @@ export default function HorizonKPIs({
               {/* Pie de auditoria rapida */}
               <div className="mt-2.5 flex items-center justify-between border-t border-slate-100 pt-2 font-mono text-[10px] text-slate-500">
                 <span>
-                  Alza esperada: {fmtPct5(ev.taylor.delta_rel * 100)}
+                  Alza esperada en costo: {fmtPct5(ev.taylor.delta_rel * 100)}
                 </span>
                 <span>
                   Mejora O2: -{ev.taylor.error_reduction_pct.toFixed(2)}% error

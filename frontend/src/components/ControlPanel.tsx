@@ -46,10 +46,10 @@ interface ControlPanelProps {
 }
 
 const FLAG_META = [
-  { label: "Tendencia y Volatilidad", method: "Mínimos Cuadrados" },
-  { label: "Impacto Lineal en Margen", method: "Taylor Orden 1" },
-  { label: "Impacto por Aceleración", method: "Taylor Orden 2" },
-  { label: "Alerta Externa del Sector", method: "Simpson 1/3" },
+  { label: "Tendencia del costo unitario", method: "Mínimos Cuadrados" },
+  { label: "Erosión lineal del margen", method: "Taylor Orden 1" },
+  { label: "Aceleración de pérdida", method: "Taylor Orden 2" },
+  { label: "Riesgo por eventos del sector", method: "Simpson 1/3" },
 ];
 
 export default function ControlPanel({
@@ -105,8 +105,16 @@ export default function ControlPanel({
           <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
             {profile.description}
           </p>
-          <div className="mt-2.5 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
-            <span className="font-semibold text-slate-700">Sectores aceptados: </span>
+          <div className="mt-2.5 border-t border-slate-100 pt-2 text-[11px] text-slate-600">
+            <div className="font-semibold text-slate-700">Variables consideradas en el costo:</div>
+            <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-600">
+              {profile.monitored_variables.map((v) => (
+                <li key={v}>{v}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-2 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
+            <span className="font-semibold text-slate-700">Alertas aceptadas: </span>
             <span className="font-mono">{profile.accepted_alert_sectors.join(", ")}</span>
           </div>
         </section>

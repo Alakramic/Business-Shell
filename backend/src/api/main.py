@@ -107,6 +107,7 @@ async def list_profiles() -> ProfilesCatalogResponse:
             sector=p.sector,
             description=p.description,
             cost_driver_label=p.cost_driver_label,
+            monitored_variables=list(p.monitored_variables),
             currency_label=p.currency_label,
             accepted_alert_sectors=list(p.accepted_alert_sectors),
             default_eta=p.default_eta,
