@@ -46,10 +46,10 @@ interface ControlPanelProps {
 }
 
 const FLAG_META = [
-  { label: "f1 · Base Estructural", method: "Mínimos Cuadrados" },
-  { label: "f2 · Taylor Orden 1", method: "Aproximación Lineal" },
-  { label: "f3 · Taylor Orden 2", method: "Curvatura / Convexidad" },
-  { label: "f4 · Alerta Externa", method: "Simpson 1/3 Compuesto" },
+  { label: "Tendencia y Volatilidad", method: "Mínimos Cuadrados" },
+  { label: "Impacto Lineal en Margen", method: "Taylor Orden 1" },
+  { label: "Impacto por Aceleración", method: "Taylor Orden 2" },
+  { label: "Alerta Externa del Sector", method: "Simpson 1/3" },
 ];
 
 export default function ControlPanel({
@@ -112,12 +112,12 @@ export default function ControlPanel({
         </section>
       )}
 
-      {/* Parámetros Numéricos */}
+      {/* Parámetros de Análisis */}
       <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
         <div className="mb-3 flex items-center gap-2 border-b border-slate-100 pb-2">
           <Sliders className="h-4 w-4 text-navy-700" />
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-            Parámetros del Motor Numérico
+            Configuración del Análisis
           </h3>
         </div>
 
@@ -125,7 +125,7 @@ export default function ControlPanel({
           {/* Capital C0 */}
           <div>
             <label className="flex items-center justify-between text-xs font-medium text-slate-700">
-              <span>Capital Operativo (C₀)</span>
+              <span>Capital en Riesgo</span>
               <span className="font-mono text-[11px] text-slate-500">PEN</span>
             </label>
             <input
@@ -144,7 +144,7 @@ export default function ControlPanel({
           {/* Apalancamiento eta */}
           <div>
             <div className="flex items-center justify-between text-xs font-medium text-slate-700">
-              <span>Exponente No Lineal (η)</span>
+              <span>Sensibilidad de Margen (η)</span>
               <span className="font-mono font-semibold text-navy-800">
                 {fmt5(eta)}
               </span>
@@ -163,7 +163,7 @@ export default function ControlPanel({
           {/* Grado Polinomial */}
           <div>
             <span className="block text-xs font-medium text-slate-700">
-              Grado Polinomial Global (Mínimos Cuadrados)
+              Modelo de Tendencia (Mín. Cuadrados)
             </span>
             <div className="mt-1 grid grid-cols-2 gap-1.5">
               {([1, 2] as const).map((deg) => (
@@ -177,16 +177,16 @@ export default function ControlPanel({
                       : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                   }`}
                 >
-                  Grado d = {deg} {deg === 1 ? "(Lineal)" : "(Cuadrático)"}
+                  {deg === 1 ? "Lineal (d=1)" : "Curva (d=2)"}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Nivel de Confianza alpha */}
+          {/* Nivel de Confianza */}
           <div>
             <div className="flex items-center justify-between text-xs font-medium text-slate-700">
-              <span>Nivel de Confianza (α)</span>
+              <span>Nivel de Confianza</span>
               <span className="font-mono font-semibold text-navy-800">
                 {(confidence * 100).toFixed(1)}%
               </span>
@@ -203,7 +203,7 @@ export default function ControlPanel({
                       : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
                   }`}
                 >
-                  α = {alpha.toFixed(2)} ({alpha === 0.95 ? "z=1.64485" : "z=2.32635"})
+                  {(alpha * 100).toFixed(0)}% Confianza
                 </button>
               ))}
             </div>
@@ -212,7 +212,7 @@ export default function ControlPanel({
           {/* Subintervalos Simpson n (estrictamente par) */}
           <div>
             <div className="flex items-center justify-between text-xs font-medium text-slate-700">
-              <span>Subintervalos Simpson 1/3 (n par)</span>
+              <span>Resolución de Simulación (Simpson)</span>
               <span className="font-mono font-semibold text-navy-800">
                 n = {simpsonN}
               </span>
@@ -241,11 +241,11 @@ export default function ControlPanel({
         </div>
       </section>
 
-      {/* Feature Flags y Pesos Contextuales */}
+      {/* Fuentes de Riesgo y Pesos */}
       <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
         <div className="mb-2 flex items-center justify-between border-b border-slate-100 pb-2">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-            Feature Flags y Pesos (wᵢ)
+            Fuentes de Riesgo y Pesos
           </h3>
           <div className="flex gap-1">
             <button
@@ -312,7 +312,7 @@ export default function ControlPanel({
         </div>
 
         <div className="mt-2.5 flex items-center justify-between rounded bg-slate-100 px-2.5 py-1.5 text-xs">
-          <span className="font-medium text-slate-600">Suma de pesos activos (W_activo):</span>
+          <span className="font-medium text-slate-600">Peso activo total:</span>
           <span
             className={`font-mono font-bold ${
               activeWeightSum > 0 ? "text-navy-900" : "text-rose-700"
@@ -323,13 +323,13 @@ export default function ControlPanel({
         </div>
       </section>
 
-      {/* Inyector de Alertas Externas Desacopladas */}
+      {/* Alertas Externas */}
       <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
         <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2">
           <div className="flex items-center gap-1.5">
             <BellRing className="h-4 w-4 text-navy-700" />
             <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-              Inyector de Alerta Externa (JSON)
+              Alerta Externa de Mercado
             </h3>
           </div>
           {activeAlert && (
@@ -395,7 +395,7 @@ export default function ControlPanel({
               {alertStatus.alert_filter_reason}
             </p>
             <div className="mt-1.5 font-mono text-[11px]">
-              λ_σ efectivo = {fmt5(alertStatus.effective_volatility_multiplier)}
+              Factor de volatilidad: ×{fmt5(alertStatus.effective_volatility_multiplier)}
             </div>
           </div>
         )}
@@ -405,7 +405,7 @@ export default function ControlPanel({
           <div className="mt-3 space-y-2 border-t border-slate-100 pt-2.5 text-xs">
             <div className="grid grid-cols-2 gap-2">
               <div>
-                <label className="text-[11px] text-slate-600">Severidad I₀ [0..1]</label>
+                <label className="text-[11px] text-slate-600">Severidad [0..1]</label>
                 <input
                   type="number"
                   min={0}
@@ -421,7 +421,7 @@ export default function ControlPanel({
                 />
               </div>
               <div>
-                <label className="text-[11px] text-slate-600">Mult. Volatilidad λ_σ</label>
+                <label className="text-[11px] text-slate-600">Aumento Volatilidad</label>
                 <input
                   type="number"
                   min={1}
@@ -437,7 +437,7 @@ export default function ControlPanel({
                 />
               </div>
               <div>
-                <label className="text-[11px] text-slate-600">Choque s_shock</label>
+                <label className="text-[11px] text-slate-600">Choque Esperado</label>
                 <input
                   type="number"
                   min={0}
@@ -453,7 +453,7 @@ export default function ControlPanel({
                 />
               </div>
               <div>
-                <label className="text-[11px] text-slate-600">Vida media t½ (días)</label>
+                <label className="text-[11px] text-slate-600">Duración Media (días)</label>
                 <input
                   type="number"
                   min={1}

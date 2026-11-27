@@ -57,27 +57,27 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
   const tabs: { key: TabKey; label: string; icon: React.ReactNode }[] = [
     {
       key: "regression",
-      label: "1. Mínimos Cuadrados",
+      label: "1. Tendencia Histórica (Mín. Cuadrados)",
       icon: <TrendingUp className="h-3.5 w-3.5" />,
     },
     {
       key: "taylor",
-      label: "2. Taylor O1 vs O2",
+      label: "2. Impacto en Capital (Taylor)",
       icon: <LineIcon className="h-3.5 w-3.5" />,
     },
     {
       key: "simpson",
-      label: "3. Simpson 1/3 (VaR/CVaR)",
+      label: "3. Riesgo Extremo (Simpson 1/3)",
       icon: <BarChart3 className="h-3.5 w-3.5" />,
     },
     {
       key: "evolution",
-      label: "4. Evolución R(t)",
+      label: "4. Proyección Temporal",
       icon: <Sigma className="h-3.5 w-3.5" />,
     },
     {
       key: "validation",
-      label: "5. Validación Matemática",
+      label: "5. Auditoría Matemática",
       icon: <CheckSquare className="h-3.5 w-3.5" />,
     },
   ];
@@ -114,25 +114,24 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-bold text-navy-900">
-                  Regresión por Mínimos Cuadrados: Tendencia Estructural Global vs Ventana Local (21 días)
+                  Tendencia Histórica vs Comportamiento Reciente (21 días)
                 </h3>
                 <p className="text-xs text-slate-500">
-                  {sim.metadata.cost_driver_label} · Fuente: {sim.metadata.data_source} (m ={" "}
-                  {sim.stage1.sample_size})
+                  {sim.metadata.cost_driver_label} · Mínimos Cuadrados ({sim.stage1.sample_size} días)
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 font-mono text-[11px]">
                 <span className="rounded bg-slate-100 px-2 py-1 text-slate-700">
-                  R² = <strong>{fmt5(sim.stage1.r_squared)}</strong>
+                  Ajuste R² = <strong>{fmt5(sim.stage1.r_squared)}</strong>
                 </span>
                 <span className="rounded bg-navy-50 px-2 py-1 text-navy-800">
-                  m_struct = <strong>{fmt5(sim.stage1.m_struct)}</strong>
+                  Tend. global = <strong>{fmt5(sim.stage1.m_struct)}</strong>
                 </span>
                 <span className="rounded bg-rose-50 px-2 py-1 text-rose-800">
-                  m_local = <strong>{fmt5(sim.stage1.m_local)}</strong>
+                  Tend. 21d = <strong>{fmt5(sim.stage1.m_local)}</strong>
                 </span>
                 <span className="rounded bg-slate-100 px-2 py-1 text-slate-700">
-                  σ_d = <strong>{fmt5(sim.stage1.sigma_d)}</strong>
+                  Volatilidad = <strong>{fmt5(sim.stage1.sigma_d)}</strong>
                 </span>
               </div>
             </div>
@@ -203,20 +202,19 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-bold text-navy-900">
-                  Erosión No Lineal de Margen: Pérdida Exacta vs Serie de Taylor Orden 1 y Orden 2
+                  Impacto Estimado en Capital ante Alzas de Costos
                 </h3>
                 <p className="text-xs text-slate-500">
-                  V(S) = C₀(2 - exp(η·ΔS/S₀)) · Capital C₀ = {fmt5(sim.metadata.capital)} · η ={" "}
-                  {fmt5(sim.metadata.eta)}
+                  Comparación entre pérdida real y aproximaciones por Series de Taylor (Capital: {fmt5(sim.metadata.capital)} PEN)
                 </p>
               </div>
               <div className="flex gap-2 font-mono text-[11px]">
                 <span className="rounded bg-rose-50 px-2 py-1 text-rose-800">
-                  E_trunc,1 (90d) ={" "}
+                  Error Lineal O1 (90d) ={" "}
                   <strong>{fmt5(sim.horizons["90"].taylor.truncation_error_o1)}</strong>
                 </span>
                 <span className="rounded bg-emerald-50 px-2 py-1 text-emerald-800">
-                  E_trunc,2 (90d) ={" "}
+                  Error Taylor O2 (90d) ={" "}
                   <strong>{fmt5(sim.horizons["90"].taylor.truncation_error_o2)}</strong>
                 </span>
               </div>
@@ -296,11 +294,11 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-bold text-navy-900">
-                  Integración por Simpson 1/3 Compuesto: Densidad Normal, Umbral VaR y Cola CVaR
+                  Distribución de Escenarios y Riesgo Extremo (VaR / CVaR)
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Integración numérica pura sobre [x_α, μ_T + 6σ_eff] con n = {sim.metadata.simpson_n}{" "}
-                  subintervalos pares
+                  Área de cola calculada mediante Simpson 1/3 Compuesto (n = {sim.metadata.simpson_n}{" "}
+                  subintervalos)
                 </p>
               </div>
               <div className="flex items-center gap-1 rounded-md border border-slate-200 bg-slate-100 p-0.5 text-xs">
@@ -324,25 +322,25 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
             {currentSimpson && (
               <div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4 font-mono text-[11px]">
                 <div className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                  <div className="text-[10px] text-slate-500">Prob. Cola (P_cola)</div>
+                  <div className="text-[10px] text-slate-500">Prob. Escenario Extremo</div>
                   <div className="font-bold text-navy-900">
                     {fmt5(currentSimpson.tail_probability_eff)}
                   </div>
                 </div>
                 <div className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                  <div className="text-[10px] text-slate-500">Umbral VaR (x_α)</div>
+                  <div className="text-[10px] text-slate-500">Umbral Crítico (VaR)</div>
                   <div className="font-bold text-navy-900">
                     {fmtPct5(currentSimpson.x_alpha_eff * 100)}
                   </div>
                 </div>
                 <div className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                  <div className="text-[10px] text-slate-500">Expected Shortfall (CVaR)</div>
+                  <div className="text-[10px] text-slate-500">Pérdida Extrema (CVaR)</div>
                   <div className="font-bold text-rose-700">
                     {fmtPct5(currentSimpson.cvar_eff * 100)}
                   </div>
                 </div>
                 <div className="rounded border border-slate-200 bg-slate-50 px-2.5 py-1.5">
-                  <div className="text-[10px] text-slate-500">Paso de malla (h)</div>
+                  <div className="text-[10px] text-slate-500">Precisión de Paso (h)</div>
                   <div className="font-bold text-slate-800">
                     {fmt5(currentSimpson.step_h_eff)}
                   </div>
@@ -427,10 +425,10 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
           <div>
             <div className="mb-3">
               <h3 className="text-sm font-bold text-navy-900">
-                Curva Multi-Horizonte R(t): Decaimiento de Alerta vs Riesgo Estructural y Convexidad
+                Evolución del Riesgo de 1 a 365 Días
               </h3>
               <p className="text-xs text-slate-500">
-                Evolución continua desde T = 1 día hasta T = 365 días (escala normalizada [0%, 100%])
+                Proyección multi-horizonte y disipación temporal de alertas externas (escala 0%–100%)
               </p>
             </div>
 
@@ -467,7 +465,7 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
                   <Line
                     type="monotone"
                     dataKey="r_total"
-                    name="Índice Total R_Total(T)"
+                    name="Riesgo Total"
                     stroke="#0f2942"
                     strokeWidth={2.8}
                     dot={{ r: 2.5 }}
@@ -475,7 +473,7 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
                   <Line
                     type="monotone"
                     dataKey="r1_structural"
-                    name="R₁ Base Estructural (LSQ)"
+                    name="Tendencia Base (Mín. Cuadrados)"
                     stroke="#475569"
                     strokeWidth={1.6}
                     dot={false}
@@ -483,7 +481,7 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
                   <Line
                     type="monotone"
                     dataKey="r2_taylor_o1"
-                    name="R₂ Taylor O1"
+                    name="Impacto Lineal (Taylor O1)"
                     stroke="#2563eb"
                     strokeWidth={1.6}
                     dot={false}
@@ -491,7 +489,7 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
                   <Line
                     type="monotone"
                     dataKey="r3_taylor_o2"
-                    name="R₃ Taylor O2 (Convexidad)"
+                    name="Efecto No Lineal (Taylor O2)"
                     stroke="#7c3aed"
                     strokeWidth={1.6}
                     dot={false}
@@ -499,7 +497,7 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
                   <Line
                     type="monotone"
                     dataKey="r4_alert"
-                    name="R₄ Alerta Externa (Simpson)"
+                    name="Alerta Externa (Simpson 1/3)"
                     stroke="#dc2626"
                     strokeWidth={2.0}
                     strokeDasharray="5 3"

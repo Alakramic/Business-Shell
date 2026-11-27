@@ -63,11 +63,11 @@ export default function TopBar({
                 FinRisk-Num
               </h1>
               <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
-                v1.0 · float64 · 5 dec
+                v1.0 · 5 dec
               </span>
             </div>
             <p className="text-xs text-slate-500">
-              Motor Cuantitativo Multi-Ámbito y Multi-Horizonte · Métodos Numéricos UNSA
+              Monitor de Riesgo Financiero Multi-Horizonte · Métodos Numéricos UNSA
             </p>
           </div>
         </div>

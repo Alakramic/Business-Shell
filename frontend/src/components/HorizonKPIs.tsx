@@ -25,10 +25,10 @@ const SEGMENT_DOTS = [
 ];
 
 const SHORT_NAMES = [
-  "Base Estructural (LSQ)",
-  "Taylor O1 (Lineal)",
-  "Taylor O2 (Convexidad)",
-  "Alerta Externa (Simpson)",
+  "Tendencia base (Mín. Cuadr.)",
+  "Impacto lineal (Taylor O1)",
+  "Efecto no lineal (Taylor O2)",
+  "Alerta externa (Simpson 1/3)",
 ];
 
 function classifyRisk(rTotal: number): {
@@ -80,8 +80,7 @@ export default function HorizonKPIs({
           <AlertTriangle className="h-4 w-4 shrink-0 text-amber-700" />
           <div>
             <span className="font-mono font-bold">NO_ACTIVE_SOURCES: </span>
-            Todos los feature flags o pesos activos están en cero (W_activo = 0.00000).
-            El motor retorna 0.00000% de forma segura sin división por cero.
+            Todas las fuentes de riesgo están desactivadas. El índice se mantiene en 0.00000% de forma segura.
           </div>
         </div>
       )}
@@ -110,8 +109,8 @@ export default function HorizonKPIs({
           </div>
           <span className="font-mono text-[11px] font-semibold">
             {alertStatus.alert_applied
-              ? `APLICADA · λ_σ = ${fmt5(alertStatus.effective_volatility_multiplier)}`
-              : `FILTRADA · ${alertStatus.alert_filter_reason} (R₄ = 0.00000%)`}
+              ? `APLICADA · Volatilidad ×${fmt5(alertStatus.effective_volatility_multiplier)}`
+              : `FILTRADA · ${alertStatus.alert_filter_reason} (0.00000% impacto)`}
           </span>
         </div>
       )}
@@ -159,16 +158,16 @@ export default function HorizonKPIs({
                     {fmtPct5(ev.r_total)}
                   </div>
                   <span className="font-mono text-[11px] text-slate-500">
-                    R_Total({ev.horizon_days}d)
+                    Índice de Riesgo
                   </span>
                 </div>
 
                 {/* Barra apilada de atribucion */}
                 <div className="mt-3">
                   <div className="mb-1 flex items-center justify-between text-[10px] text-slate-500">
-                    <span>Barra de Atribución (Σ Aᵢ = R_Total)</span>
+                    <span>Composición del riesgo</span>
                     <span className="font-mono">
-                      CVaR: {fmtPct5(ev.simpson.cvar_eff * 100)}
+                      Pérdida extrema (CVaR): {fmtPct5(ev.simpson.cvar_eff * 100)}
                     </span>
                   </div>
                   <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
@@ -218,10 +217,10 @@ export default function HorizonKPIs({
               {/* Pie de auditoria rapida */}
               <div className="mt-2.5 flex items-center justify-between border-t border-slate-100 pt-2 font-mono text-[10px] text-slate-500">
                 <span>
-                  ΔS/S₀: {fmtPct5(ev.taylor.delta_rel * 100)}
+                  Alza esperada: {fmtPct5(ev.taylor.delta_rel * 100)}
                 </span>
                 <span>
-                  Taylor O2: -{ev.taylor.error_reduction_pct.toFixed(2)}% err
+                  Mejora O2: -{ev.taylor.error_reduction_pct.toFixed(2)}% error
                 </span>
               </div>
             </article>
