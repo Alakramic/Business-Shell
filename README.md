@@ -36,7 +36,8 @@ Sin uso de cajas negra (`scipy`, `numpy`, `sklearn`, `statsmodels` prohibidos y 
     ├── ANTIGRAVITY_CONTROL_TRACKER.md
     ├── DELIVERABLE_1_SRS.html
     ├── DELIVERABLE_2_QA_REPORT.html
-    └── DELIVERABLE_3_IEEE_PAPER.html
+    ├── DELIVERABLE_3_IEEE_PAPER.html
+    └── DELIVERABLE_4_PRESENTACION.html
 ```
 
 ---
@@ -45,9 +46,10 @@ Sin uso de cajas negra (`scipy`, `numpy`, `sklearn`, `statsmodels` prohibidos y 
 
 ### Opción recomendada: Script de gestión automática (`finrisk.sh`)
 ```bash
-./finrisk.sh start          # Enciende backend (:8000) y frontend (:3000) en modo dev
-./finrisk.sh start --prod   # Modo producción (más rápido, ideal para la defensa)
-./finrisk.sh status         # Verifica PID y estado HTTP de ambos servicios
+./finrisk.sh start            # Enciende backend (:8000) y frontend (:3000) en modo dev
+./finrisk.sh start --prod     # Modo producción (más rápido, ideal para la defensa)
+./finrisk.sh start --prod --mock  # Incluye Spark Mock API (:8001) para alertas en vivo
+./finrisk.sh status           # Verifica PID y estado HTTP de los servicios
 ./finrisk.sh logs           # Muestra logs en tiempo real (o: logs backend / logs frontend)
 ./finrisk.sh test           # Ejecuta pytest + verificación TypeScript
 ./finrisk.sh stop           # Apaga ambos servicios limpiamente
@@ -82,4 +84,4 @@ Abrir `http://127.0.0.1:3000` en el navegador.
 
 - **MATLAB / GNU Octave (`.m`):** Descargable desde la barra superior (`POST /api/export/matlab`). Script 100% autocontenido con funciones numéricas puras, salida `fprintf('%.5f')` y figura `subplot(2,2,...)`.
 - **Excel (`.xlsx`):** Descargable desde la barra superior (`POST /api/export/excel`). 4 hojas (`1_Resumen_Ejecutivo`, `2_Datos_y_Regresion`, `3_Taylor_Sensibilidad`, `4_Simpson_Convergencia`) con fórmulas vivas (`=SUMPRODUCT`, `=IF`, `=EXP`) y formato `0.00000`.
-- **Entregables Académicos listos para imprimir a PDF:** Abrir los archivos `docs/DELIVERABLE_1_SRS.html`, `docs/DELIVERABLE_2_QA_REPORT.html` y `docs/DELIVERABLE_3_IEEE_PAPER.html` en cualquier navegador y elegir *Imprimir -> Guardar como PDF*.
+- **Entregables Académicos listos para imprimir a PDF:** Abrir los archivos `docs/DELIVERABLE_1_SRS.html`, `docs/DELIVERABLE_2_QA_REPORT.html`, `docs/DELIVERABLE_3_IEEE_PAPER.html` y `docs/DELIVERABLE_4_PRESENTACION.html` (tecla `G` muestra el guion oral) en cualquier navegador y elegir *Imprimir -> Guardar como PDF*.

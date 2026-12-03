@@ -47,9 +47,10 @@
 - [x] COMPLETADO — Verificación de paridad exacta a 5 decimales: Python API vs Excel (fórmulas vivas evaluadas) vs Script MATLAB (`.m`) aprobada en los **7 escenarios experimentales**
 
 ### Fase 7: Entregables Académicos (`docs/`), `README.md` y Tag `v1.0-release`
-- [x] COMPLETADO — `docs/DELIVERABLE_1_SRS.html` (Perfil de proyecto / SRS + declaración GAIDeT)
-- [x] COMPLETADO — `docs/DELIVERABLE_2_QA_REPORT.html` (Reporte QA con resultados reales + convergencia + GAIDeT)
-- [x] COMPLETADO — `docs/DELIVERABLE_3_IEEE_PAPER.html` (Paper IEEE 2 columnas + tablas reproducibles + figuras SVG + GAIDeT)
+- [x] COMPLETADO — `docs/DELIVERABLE_1_SRS.html` (Perfil de proyecto / SRS individual — Emil Keyser Vizcarra Arana + declaración GAIDeT)
+- [x] COMPLETADO — `docs/DELIVERABLE_2_QA_REPORT.html` (Reporte QA con 31 pruebas pytest + Spark Mock + convergencia + GAIDeT)
+- [x] COMPLETADO — `docs/DELIVERABLE_3_IEEE_PAPER.html` (Paper IEEE 2 columnas ampliado a 6–8 págs + 5 tablas + 4 figuras SVG + GAIDeT)
+- [x] COMPLETADO — `docs/DELIVERABLE_4_PRESENTACION.html` (Anexo C: 10 diapositivas 16:9 imprimibles a PDF + guion oral interactivo)
 - [x] COMPLETADO — `README.md` completo
 - [x] COMPLETADO — Commit final y tag Git `v1.0-release`
 

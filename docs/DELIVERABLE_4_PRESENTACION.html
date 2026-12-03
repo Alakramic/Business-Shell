@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Oral — FinRisk-Num | Emil Keyser Vizcarra Arana</title>
+  <style>
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background: #0f172a;
+      color: #0f172a;
+      overflow: hidden;
+    }
+    .deck-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px 64px;
+    }
+    .slide {
+      display: none;
+      width: min(1200px, 95vw);
+      height: min(675px, calc(100vh - 88px));
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      flex-direction: column;
+      position: relative;
+    }
+    .slide.active { display: flex; }
+    .slide-header {
+      background: #0f2942;
+      color: #ffffff;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid #059669;
+    }
+    .slide-header .tag {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+    }
+    .slide-header h2 {
+      margin: 2px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .slide-header .time-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .slide-body {
+      flex: 1;
+      padding: 24px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .slide-footer {
+      padding: 8px 32px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+    }
+    /* Portada */
+    .cover-slide {
+      background: linear-gradient(135deg, #091b2e 0%, #0f2942 58%, #1e4266 100%);
+      color: #ffffff;
+      justify-content: space-between;
+      padding: 44px 52px;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid #34d399;
+      color: #a7f3d0;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .cover-title { font-size: 38px; line-height: 1.15; margin: 0 0 12px; font-weight: 800; }
+    .cover-sub { font-size: 18px; color: #cbd5e1; margin: 0 0 28px; max-width: 820px; line-height: 1.4; }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 18px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+    .cover-meta strong { display: block; color: #93c5fd; font-size: 11px; text-transform: uppercase; margin-bottom: 3px; }
+    /* Grids y tarjetas */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .card.navy { border-top: 4px solid #0f2942; }
+    .card.blue { border-top: 4px solid #2563eb; }
+    .card.emerald { border-top: 4px solid #059669; }
+    .card.red { border-top: 4px solid #dc2626; }
+    .card h3 { margin: 0 0 8px; font-size: 15px; color: #0f2942; }
+    .card p, .card li { font-size: 13.2px; color: #334155; line-height: 1.45; margin: 0 0 6px; }
+    .card ul { margin: 4px 0 0; padding-left: 18px; }
+    .kpi-big { font-family: "JetBrains Mono", Consolas, monospace; font-size: 28px; font-weight: 800; color: #0f2942; margin: 4px 0; }
+    .kpi-big.green { color: #047857; }
+    .kpi-big.red { color: #b91c1c; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; }
+    th { background: #0f2942; color: #ffffff; }
+    td.num, th.num { text-align: right; font-family: "JetBrains Mono", Consolas, monospace; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .highlight-box {
+      background: #eff6ff;
+      border-left: 4px solid #1e4266;
+      padding: 12px 16px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      color: #1e293b;
+    }
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .step-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #0f2942; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px; flex-shrink: 0;
+    }
+    /* Barra de controles */
+    .controls {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      z-index: 50;
+    }
+    .controls button {
+      background: #1e4266;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .controls button:hover { background: #2563eb; }
+    .controls button.secondary { background: #334155; }
+    /* Panel de guion del expositor */
+    .notes-drawer {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 62px;
+      width: 390px;
+      max-height: 260px;
+      overflow-y: auto;
+      background: #fffbeb;
+      border: 2px solid #d97706;
+      border-radius: 8px;
+      padding: 12px 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      z-index: 60;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #451a03;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-drawer h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; color: #92400e; }
+    .speaker-note { display: none; }
+    @media print {
+      body { background: #fff; overflow: visible; }
+      .deck-viewport { display: block; width: auto; height: auto; padding: 0; }
+      .controls, .notes-drawer { display: none !important; }
+      .slide {
+        display: flex !important;
+        width: 13.333in;
+        height: 7.5in;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+      }
+      .slide:last-of-type { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-viewport">
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="slide cover-slide active" data-note="Saludo y presentación (30s): Presento FinRisk-Num, proyecto final individual de Métodos Numéricos correspondiente a la Versión D: Análisis de Riesgo Financiero integrando Mínimos Cuadrados, Series de Taylor y Simpson 1/3 programados 100% desde cero.">
+      <div>
+        <div class="cover-badge">PRÁCTICA FINAL N° 11 · VERSIÓN D · GUIA-PRLD-011</div>
+        <h1 class="cover-title">FinRisk-Num</h1>
+        <p class="cover-sub">
+          Motor Cuantitativo de Análisis de Riesgo Financiero Multi-Ámbito y Multi-Horizonte mediante Métodos Numéricos Implementados desde Cero
+        </p>
+      </div>
+      <div class="cover-meta">
+        <div><strong>Estudiante (Individual)</strong>Emil Keyser Vizcarra Arana</div>
+        <div><strong>Escuela / Asignatura</strong>Ingeniería de Sistemas · UNSA<br/>Métodos Numéricos (VI Semestre)</div>
+        <div><strong>Fecha de Defensa</strong>03 de diciembre de 2026<br/>Release v1.0 · Precisión 5 decimales</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: GANCHO Y PROBLEMA -->
+    <section class="slide" data-note="Gancho y Problema (2 min): Explicar por qué los promedios simples y las reglas lineales fallan cuando una empresa enfrenta choques de costos. Enfatizar los 3 límites concretos de la matemática analítica elemental que justifican cada uno de nuestros tres métodos numéricos.">
+      <div class="slide-header">
+        <div>
+          <div class="tag">01 · Planteamiento del Problema</div>
+          <h2>¿Por qué fallan los cálculos elementales en riesgo financiero?</h2>
+        </div>
+        <div class="time-pill">~ 2 min</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card navy">
+            <h3>1. Series discretas y ruidosas</h3>
+            <p>Un promedio histórico mezcla la tendencia de largo plazo con picos abruptos del último mes.</p>
+            <p><strong>Solución:</strong> Regresión por <em>Mínimos Cuadrados</em> (global + local 21d) con <em>Pivoteo Parcial</em>.</p>
+          </div>
+          <div class="card blue">
+            <h3>2. Pérdidas no lineales</h3>
+            <p>Ante alzas severas de costos, la erosión del margen crece exponencialmente; asumir linealidad subestima la pérdida.</p>
+            <p><strong>Solución:</strong> <em>Series de Taylor de 2do Orden</em> midiendo el error de truncamiento.</p>
+          </div>
+          <div class="card red">
+            <h3>3. Integrales sin fórmula cerrada</h3>
+            <p>La densidad normal y el decaimiento temporal de noticias carecen de antiderivada elemental simple.</p>
+            <p><strong>Solución:</strong> <em>Simpson 1/3 Compuesto</em> para VaR, CVaR y alertas con decaimiento.</p>
+          </div>
+        </div>
+        <div class="highlight-box">
+          <strong>Tesis del proyecto:</strong> Demostrar empíricamente con algoritmos puros desde cero (cero cajas negra: sin <code>scipy</code>, <code>numpy</code> ni <code>sklearn</code>) cómo los métodos numéricos producen diagnósticos precisos a 5 decimales y auditables para decisiones reales.
+        </div>
+      </div>
+      <div class="slide-footer"><span>FinRisk-Num · UNSA Métodos Numéricos</span><span>Diapositiva 2 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 3: CASUÍSTICA DUAL -->
+    <section class="slide" data-note="Casuística Dual (1.5 min): Resaltar que NO duplicamos código por negocio. Es un único motor matemático parametrizado por Perfil de Ámbito. Mostrar el contraste: una noticia de NVIDIA dispara el riesgo del importador de hardware, pero produce exactamente 0.00000% de impacto en el negocio de catering local.">
+      <div class="slide-header">
+        <div>
+          <div class="tag">02 · Diseño Multi-Ámbito</div>
+          <h2>Un solo motor matemático, dos negocios opuestos</h2>
+        </div>
+        <div class="time-pill">~ 1.5 min</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card navy">
+            <h3>Caso A · Importador Hardware (<code>TECH_IMPORT</code>)</h3>
+            <ul>
+              <li><strong>Variable analizada:</strong> Costo unitario de importación (FOB GPUs/RAM &times; USD/PEN).</li>
+              <li><strong>Serie (240 días):</strong> S<sub>0</sub> = <code>5316.59263 PEN</code>, R<sup>2</sup> = <code>0.85613</code>.</li>
+              <li><strong>Ruptura local:</strong> Pendiente 21d es <strong>4.86&times;</strong> la tendencia estructural.</li>
+              <li><strong>Parámetros:</strong> &eta; = <code>1.80000</code> · Acepta alertas <code>TECH, FX, GLOBAL_MACRO</code>.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Caso B · Catering Local (<code>CATERING_LOCAL</code>)</h3>
+            <ul>
+              <li><strong>Variable analizada:</strong> Costo unitario por plato/comensal en PEN (insumos perecibles + logística).</li>
+              <li><strong>Serie (240 días):</strong> S<sub>0</sub> = <code>47.91562 PEN</code>, pico mid-year revertido a la media.</li>
+              <li><strong>Aislamiento:</strong> Exposición <strong>0.00000%</strong> ante alertas globales <code>TECH</code>.</li>
+              <li><strong>Parámetros:</strong> &eta; = <code>1.25000</code> · Acepta alertas <code>LOCAL_FOOD, LOCAL_LOGISTICS</code>.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="highlight-box">
+          <strong>Resultado clave ante la misma alerta (CEO NVIDIA · <code>TECH</code>):</strong> en <code>TECH_IMPORT</code> el riesgo a 30 días salta de <code>12.33718%</code> a <code>27.84442%</code>; en <code>CATERING_LOCAL</code> permanece idéntico en <code>7.30018%</code>.
+        </div>
+      </div>
+      <div class="slide-footer"><span>FinRisk-Num · UNSA Métodos Numéricos</span><span>Diapositiva 3 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 4: PIPELINE MATEMÁTICO -->
+    <section class="slide" data-note="Pipeline Matemático (2 min): Explicar visualmente cómo la salida de una etapa alimenta a la siguiente, sin saturar de álgebra: Etapa 1 extrae tendencias y volatilidad -> Etapa 2 calcula erosión lineal vs convexa -> Etapa 3 integra cola CVaR y decaimiento de alertas -> Etapa 4 normaliza a [0,100%] con feature flags.">
+      <div class="slide-header">
+        <div>
+          <div class="tag">03 · Solución Matemática (Pipeline)</div>
+          <h2>Flujo secuencial de las 4 etapas numéricas (float64)</h2>
+        </div>
+        <div class="time-pill">~ 2 min</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card navy">
+            <h3>Etapa 1 · LSQ</h3>
+            <p><strong>Mínimos Cuadrados</strong></p>
+            <p>Ecuaciones normales + <em>Eliminación Gaussiana con Pivoteo Parcial</em> (|piv| &gt; 10<sup>&minus;12</sup>).</p>
+            <p style="font-family:monospace;font-size:11.5px;color:#0f2942;">&rarr; &mu;<sub>d</sub>, &sigma;<sub>d</sub>, m<sub>struct</sub>, m<sub>local</sub>, u<sub>1</sub>(T)</p>
+          </div>
+          <div class="card blue">
+            <h3>Etapa 2 · Taylor</h3>
+            <p><strong>Taylor Orden 1 vs 2</strong></p>
+            <p>Expansión de erosión no lineal V(S) = C<sub>0</sub>(2 &minus; e<sup>&eta;&delta;</sup>) y errores de truncamiento.</p>
+            <p style="font-family:monospace;font-size:11.5px;color:#1d4ed8;">&rarr; u<sub>2</sub>(T), u<sub>3</sub>(T), E<sub>trunc,1/2</sub></p>
+          </div>
+          <div class="card red">
+            <h3>Etapa 3 · Simpson</h3>
+            <p><strong>Simpson 1/3 Compuesto</strong></p>
+            <p>Cuadratura par O(h<sup>4</sup>) sobre cola normal [x<sub>&alpha;</sub>, 6&sigma;] y decaimiento g(t).</p>
+            <p style="font-family:monospace;font-size:11.5px;color:#b91c1c;">&rarr; P<sub>cola</sub>, CVaR, u<sub>4</sub>(T)</p>
+          </div>
+          <div class="card emerald">
+            <h3>Etapa 4 · Índice</h3>
+            <p><strong>Atribución Exacta</strong></p>
+            <p>Normalización exponencial [0,100%), feature flags f<sub>i</sub> y pesos w<sub>i</sub>.</p>
+            <p style="font-family:monospace;font-size:11.5px;color:#047857;">&rarr; R<sub>Total</sub>(T) = &Sigma; A<sub>i</sub><sup>pts</sup></p>
+          </div>
+        </div>
+        <div class="highlight-box">
+          <strong>Horizontes simultáneos:</strong> Cada simulación evalúa <strong>1 Mes (30d)</strong>, <strong>3 Meses (90d)</strong> y <strong>1 Año (365d)</strong> más una curva continua R(t), permitiendo ver cómo las alertas se disipan mientras crece la convexidad estructural.
+        </div>
+      </div>
+      <div class="slide-footer"><span>FinRisk-Num · UNSA Métodos Numéricos</span><span>Diapositiva 4 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 5: ARQUITECTURA FULL-STACK -->
+    <section class="slide" data-note="Arquitectura (1 min): Destacar la limpieza ingenieril: backend FastAPI modular con numerics/ puro, dashboard Next.js responsivo organizado en 4 vistas (Resumen, Gráficas, Configuración, Completo), simulador Spark Mock en puerto 8001 con polling en vivo, y script finrisk.sh para operar todo con un comando.">
+      <div class="slide-header">
+        <div>
+          <div class="tag">04 · Ingeniería de Software</div>
+          <h2>Arquitectura desacoplada, Spark Mock y Exportadores</h2>
+        </div>
+        <div class="time-pill">~ 1 min</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card navy">
+            <h3>Backend Python / FastAPI (:8000)</h3>
+            <ul>
+              <li><code>src/numerics/</code>: 100% Python estándar + <code>math</code> (auditado por AST).</li>
+              <li>Pydantic v2: validación estricta (HTTP 422 ante errores).</li>
+              <li>Carga CSV personalizada con chequeo fila por fila.</li>
+            </ul>
+          </div>
+          <div class="card blue">
+            <h3>Frontend Next.js + TS (:3000)</h3>
+            <ul>
+              <li>Vista inicial ejecutiva con <strong>Semáforo de Riesgo</strong> sin sobrecarga.</li>
+              <li>4 secciones: Resumen, Gráficas, Configuración y Dashboard Completo.</li>
+              <li>Sincronización automática con alertas externas cada 2.5 s.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Ecosistema Auditable</h3>
+            <ul>
+              <li><strong>Spark Mock API (:8001):</strong> Simula noticias externas enviando JSON por HTTP POST.</li>
+              <li><strong>Excel (<code>.xlsx</code>):</strong> 4 hojas con fórmulas vivas <code>=SUMPRODUCT</code> / <code>=IF</code>.</li>
+              <li><strong>MATLAB (<code>.m</code>):</strong> Autocontenido sin toolboxes + <code>subplot(2,2)</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>FinRisk-Num · UNSA Métodos Numéricos</span><span>Diapositiva 5 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 6: HOJA DE RUTA DEMO EN VIVO -->
+    <section class="slide" data-note="Demo en Vivo (4–5 min): Cambiar al navegador con ./finrisk.sh start --prod --mock ya encendido. Seguir exactamente estos 5 pasos: (1) Mostrar Resumen Ejecutivo en TECH_IMPORT, (2) Disparar alerta TECH desde Spark Mock :8001 y ver salto en vivo, (3) Cambiar a CATERING_LOCAL y demostrar filtro 0.00000%, (4) Mostrar pestaña Gráficas + Auditoría Matemática + caso NO_ACTIVE_SOURCES, (5) Exportar .xlsx y .m.">
+      <div class="slide-header">
+        <div>
+          <div class="tag">05 · Demostración en Vivo</div>
+          <h2>Guion de Demostración Operativa en Tiempo Real</h2>
+        </div>
+        <div class="time-pill">~ 4.5 min</div>
+      </div>
+      <div class="slide-body">
+        <div class="step-row">
+          <div class="step-num">1</div>
+          <div><strong>Resumen Ejecutivo (<code>TECH_IMPORT</code>):</strong> Ver semáforo inmediato, variable analizada (<code>5316.59263 PEN</code>) y riesgo base a 1M / 3M / 1A.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">2</div>
+          <div><strong>Alerta Externa en Vivo (<code>Spark Mock :8001</code>):</strong> Disparar alerta <code>TECH</code> (NVIDIA) y ver subir el riesgo mensual a <code>27.84442%</code> automáticamente.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">3</div>
+          <div><strong>Aislamiento Sectorial (<code>CATERING_LOCAL</code>):</strong> Cambiar al perfil Catering con la misma alerta activa &rarr; filtrada (<code>0.00000%</code> impacto). Probar luego alerta <code>LOCAL_FOOD</code>.</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">4</div>
+          <div><strong>Gráficas, Auditoría y Casos Borde:</strong> Recorrer Mínimos Cuadrados, Taylor O1 vs O2, Simpson VaR/CVaR, tabla de convergencia y activar <em>Todos OFF</em> (<code>NO_ACTIVE_SOURCES</code>).</div>
+        </div>
+        <div class="step-row">
+          <div class="step-num">5</div>
+          <div><strong>Exportadores Auditables:</strong> Descargar Excel (<code>.xlsx</code>) mostrando fórmulas vivas y script MATLAB (<code>.m</code>) verificando paridad a 5 decimales.</div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>FinRisk-Num · UNSA Métodos Numéricos</span><span>Diapositiva 6 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 7: VALIDACIÓN TAYLOR -->
+    <section class="slide" data-note="Validación Taylor (1.5 min): Demostrar con cifras reales de C0 = 100,000 PEN cuánto dinero se oculta si solo se usa una aproximación lineal (Taylor O1). En TECH a 90 días, el error cae de 7,909.92 PEN a 952.24 PEN (-87.96%); en Catering a 30 días, -97.27%.">
+      <div class="slide-header">
+        <div>
+          <div class="tag">06 · Validación Numérica (Etapa 2)</div>
+          <h2>Error de Truncamiento: Por qué Taylor O2 supera al modelo lineal</h2>
+        </div>
+        <div class="time-pill">~ 1.5 min</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card emerald">
+            <h3>Reducción Error · TECH 30d</h3>
+            <div class="kpi-big green">94.18315%</div>
+            <p>De 1,666.04 PEN a 96.91 PEN</p>
+          </div>
+          <div class="card emerald">
+            <h3>Reducción Error · TECH 90d</h3>
+            <div class="kpi-big green">87.96140%</div>
+            <p>De 7,909.92 PEN a 952.24 PEN</p>
+          </div>
+          <div class="card emerald">
+            <h3>Reducción Error · CAT 30d</h3>
+            <div class="kpi-big green">97.27462%</div>
+            <p>De 348.40 PEN a 9.50 PEN</p>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Perfil / Horizonte (&alpha;=0.95)</th>
+              <th class="num">&Delta;S / S<sub>0</sub></th>
+              <th class="num">Pérdida Exacta</th>
+              <th class="num">Taylor O1</th>
+              <th class="num">Taylor O2</th>
+              <th class="num">E<sub>trunc,1</sub></th>
+              <th class="num">E<sub>trunc,2</sub></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>TECH_IMPORT · 30 días</td><td class="num">9.84173%</td><td class="num">19381.15365</td><td class="num">17715.11604</td><td class="num">19284.24272</td><td class="num">1666.03761</td><td class="num">96.91093</td></tr>
+            <tr><td>TECH_IMPORT · 90 días</td><td class="num">20.72405%</td><td class="num">45213.20581</td><td class="num">37303.28614</td><td class="num">44260.96192</td><td class="num">7909.91967</td><td class="num">952.24389</td></tr>
+            <tr><td>TECH_IMPORT · 365 días</td><td class="num">59.50083%</td><td class="num">191834.01287</td><td class="num">107101.50056</td><td class="num">164455.15766</td><td class="num">84732.51231</td><td class="num">27378.85520</td></tr>
+            <tr><td>CATERING_LOCAL · 90 días</td><td class="num">11.73013%</td><td class="num">15792.15025</td><td class="num">14662.65897</td><td class="num">15737.62681</td><td class="num">1129.49128</td><td class="num">54.52344</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span>FinRisk-Num · UNSA Métodos Numéricos</span><span>Diapositiva 7 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 8: VALIDACIÓN SIMPSON -->
+    <section class="slide" data-note="Validación Simpson 1/3 (1 min): Destacar la verificación empírica del orden O(h^4). Al pasar de n=50 a n=100, el error relativo cae 15.82 veces (teórico 2^4 = 16). Con n=100 ya se superan sobradamente los 5 decimales exactos.">
+      <div class="slide-header">
+        <div>
+          <div class="tag">07 · Validación Numérica (Etapa 3)</div>
+          <h2>Convergencia O(h⁴) de Simpson 1/3 Compuesto (VaR / CVaR)</h2>
+        </div>
+        <div class="time-pill">~ 1 min</div>
+      </div>
+      <div class="slide-body">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">Subintervalos n</th>
+              <th class="num">Paso h</th>
+              <th class="num">P<sub>cola</sub> (&alpha;=0.95)</th>
+              <th class="num">CVaR Relativo</th>
+              <th class="num">Error Rel. P<sub>cola</sub> (vs n=2000)</th>
+              <th class="num">Error Rel. CVaR (vs n=2000)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">10</td><td class="num">0.05730</td><td class="num">0.04999</td><td class="num">0.35809</td><td class="num">1.10991e-04</td><td class="num">8.65939e-04</td></tr>
+            <tr><td class="num">50</td><td class="num">0.01146</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">3.14826e-07</td><td class="num">1.19717e-06</td></tr>
+            <tr><td class="num">100</td><td class="num">0.00573</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">1.98961e-08</td><td class="num">7.44846e-08</td></tr>
+            <tr><td class="num">500</td><td class="num">0.00115</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">3.18200e-11</td><td class="num">1.18540e-10</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-2">
+          <div class="card navy">
+            <h3>Verificación de orden teórico</h3>
+            <p>Al duplicar malla de <code>n = 50</code> a <code>n = 100</code>, el error cae por factor <strong>15.82&times;</strong> (teórico 2<sup>4</sup> = 16&times;), demostrando implementación pura O(h<sup>4</sup>).</p>
+          </div>
+          <div class="card emerald">
+            <h3>Eficiencia computacional</h3>
+            <p>Con <code>n = 100</code> se obtiene error relativo de <strong>1.99&times;10<sup>&minus;8</sup></strong> (3 órdenes más preciso que el requisito de 5 decimales) en tiempo O(n).</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span>FinRisk-Num · UNSA Métodos Numéricos</span><span>Diapositiva 8 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 9: QA Y REPRODUCIBILIDAD -->
+    <section class="slide" data-note="QA y Reproducibilidad (1 min): Cerrar la evidencia técnica con nuestros 4 pilares de calidad: 31/31 pruebas pytest, auditoría AST sin librerías prohibidas, compilación estricta sin errores y paridad exacta a 5 decimales entre Python, Excel y MATLAB en los 7 escenarios.">
+      <div class="slide-header">
+        <div>
+          <div class="tag">08 · Aseguramiento de Calidad (QA)</div>
+          <h2>Pruebas Automatizadas y Reproducibilidad Cruzada a 5 Decimales</h2>
+        </div>
+        <div class="time-pill">~ 1 min</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-4">
+          <div class="card emerald"><h3>Suite pytest</h3><div class="kpi-big green">31 / 31</div><p>0.59 s · 0 fallos</p></div>
+          <div class="card navy"><h3>Auditoría AST</h3><div class="kpi-big">0</div><p>Cajas negra en <code>numerics/</code></p></div>
+          <div class="card blue"><h3>Paridad 5 dec</h3><div class="kpi-big">7 / 7</div><p>Python = Excel = MATLAB</p></div>
+          <div class="card emerald"><h3>Next.js + TS</h3><div class="kpi-big green">0 err</div><p>Strict build verificado</p></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Escenario Auditado</th>
+              <th class="num">30 días (1M)</th>
+              <th class="num">90 días (3M)</th>
+              <th class="num">365 días (1A)</th>
+              <th>Verificación Cruzada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>TECH_BASE</code></td><td class="num">12.33718%</td><td class="num">24.31313%</td><td class="num">54.81757%</td><td>Python = .xlsx = .m</td></tr>
+            <tr><td><code>TECH_NVIDIA_ALERT</code> (TECH)</td><td class="num">27.84442%</td><td class="num">35.40024%</td><td class="num">64.15180%</td><td>Python = .xlsx = .m</td></tr>
+            <tr><td><code>CATERING_NVIDIA_FILTERED</code></td><td class="num">7.30018%</td><td class="num">13.00508%</td><td class="num">27.54555%</td><td>Python = .xlsx = .m</td></tr>
+            <tr><td><code>CATERING_LOCAL_STRIKE</code></td><td class="num">9.92853%</td><td class="num">14.71578%</td><td class="num">28.99052%</td><td>Python = .xlsx = .m</td></tr>
+            <tr><td><code>ZERO_FLAGS_EDGE</code></td><td class="num">0.00000%</td><td class="num">0.00000%</td><td class="num">0.00000%</td><td><code>NO_ACTIVE_SOURCES</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span>FinRisk-Num · UNSA Métodos Numéricos</span><span>Diapositiva 9 / 10</span></div>
+    </section>
+
+    <!-- SLIDE 10: CONCLUSIONES Y PREGUNTAS -->
+    <section class="slide" data-note="Conclusiones y Preguntas (1.5 min): Sintetizar los 3 logros principales, declarar con transparencia el uso de IA bajo la taxonomía GAIDeT y quedar abierto a preguntas del jurado.">
+      <div class="slide-header">
+        <div>
+          <div class="tag">09 · Cierre</div>
+          <h2>Conclusiones, Integridad Académica (GAIDeT) y Preguntas</h2>
+        </div>
+        <div class="time-pill">~ 1.5 min</div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2">
+          <div class="card navy">
+            <h3>Conclusiones Principales</h3>
+            <ul>
+              <li>Implementar <strong>Mínimos Cuadrados, Taylor O2 y Simpson 1/3</strong> desde cero resuelve problemas reales de riesgo que los cálculos lineales no capturan.</li>
+              <li>Un solo motor parametrizado por <strong>Ámbito Sectorial</strong> separa con exactitud el riesgo tecnológico/cambiario del riesgo local.</li>
+              <li>La trazabilidad a 5 decimales entre <strong>Web, Excel vivo y MATLAB</strong> garantiza auditabilidad completa para decisiones financieras.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <h3>Trabajo Futuro e Integridad (GAIDeT)</h3>
+            <ul>
+              <li><strong>Extensiones:</strong> Colas pesadas (<em>t</em> de Student), Taylor O3/Padé para choques extremos y conexión productiva a feeds RSS/n8n.</li>
+              <li><strong>Declaración GAIDeT:</strong> Se empleó <em>Antigravity</em> como soporte en codificación modular, pruebas y maquetación; la formulación, auditoría de pureza numérica, verificación a 5 decimales y defensa son responsabilidad exclusiva del autor.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="highlight-box" style="text-align:center;font-weight:700;font-size:15px;">
+          Gracias por su atención · ¿Preguntas del jurado? &nbsp;|&nbsp; Emil Keyser Vizcarra Arana — UNSA 2026
+        </div>
+      </div>
+      <div class="slide-footer"><span>FinRisk-Num · Release v1.0</span><span>Diapositiva 10 / 10</span></div>
+    </section>
+
+  </div>
+
+  <div id="notesDrawer" class="notes-drawer">
+    <h4>Guion del Expositor (Tecla G)</h4>
+    <div id="notesText"></div>
+  </div>
+
+  <div class="controls">
+    <button type="button" onclick="prevSlide()">← Anterior</button>
+    <span id="counter" style="font-family:monospace;min-width:58px;text-align:center;">1 / 10</span>
+    <button type="button" onclick="nextSlide()">Siguiente →</button>
+    <button type="button" class="secondary" onclick="toggleNotes()">Guion (G)</button>
+    <button type="button" class="secondary" onclick="window.print()">Imprimir PDF</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+
+    function renderSlide(nextIdx) {
+      idx = Math.max(0, Math.min(slides.length - 1, nextIdx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('counter').textContent = (idx + 1) + ' / ' + slides.length;
+      document.getElementById('notesText').textContent = slides[idx].dataset.note || '';
+    }
+    function nextSlide() { renderSlide(idx + 1); }
+    function prevSlide() { renderSlide(idx - 1); }
+    function toggleNotes() {
+      document.getElementById('notesDrawer').classList.toggle('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 'g') {
+        toggleNotes();
+      }
+    });
+    renderSlide(0);
+  </script>
+</body>
+</html>
