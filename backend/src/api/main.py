@@ -52,6 +52,7 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["Content-Disposition"],
 )
 
 # Buffer en memoria para alertas inyectadas via POST /api/alerts/inject
@@ -276,7 +277,7 @@ async def export_matlab(payload: SimulationRequest) -> Response:
     """Genera y devuelve el script MATLAB/Octave (.m) auditable."""
     sim = run_simulation(payload)
     script_text = generate_matlab_script(sim)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     filename = f"business_shell_{sim.metadata.profile_id.lower()}_{stamp}.m"
     return Response(
         content=script_text.encode("utf-8"),
@@ -290,7 +291,7 @@ async def export_excel(payload: SimulationRequest) -> Response:
     """Genera y devuelve el libro Excel (.xlsx) de 4 hojas con formulas vivas."""
     sim = run_simulation(payload)
     xlsx_bytes = generate_excel_workbook_bytes(sim)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
     filename = f"business_shell_{sim.metadata.profile_id.lower()}_{stamp}.xlsx"
     return Response(
         content=xlsx_bytes,

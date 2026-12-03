@@ -341,10 +341,20 @@ async function triggerBlobDownload(
 }
 
 export async function downloadMatlabApi(payload: SimulationRequest): Promise<void> {
+  const now = new Date();
+  const stamp = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0"),
+    "_",
+    String(now.getHours()).padStart(2, "0"),
+    String(now.getMinutes()).padStart(2, "0"),
+    String(now.getSeconds()).padStart(2, "0"),
+  ].join("");
   await triggerBlobDownload(
     "/api/export/matlab",
     payload,
-    `business_shell_${payload.profile_id.toLowerCase()}.m`
+    `business_shell_${payload.profile_id.toLowerCase()}_${stamp}.m`
   );
 }
 
