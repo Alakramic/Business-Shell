@@ -1,1 +1,1 @@
-"""Paquete raiz del backend FinRisk-Num."""
+"""Paquete raiz del backend Business Shell."""

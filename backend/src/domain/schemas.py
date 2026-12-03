@@ -41,7 +41,7 @@ class ExternalAlert(BaseModel):
 
 
 class SimulationRequest(BaseModel):
-    """Payload de entrada para ejecucion del motor FinRisk-Num y exportadores."""
+    """Payload de entrada para ejecucion del motor Business Shell y exportadores."""
 
     profile_id: Literal["TECH_IMPORT", "CATERING_LOCAL"] = "TECH_IMPORT"
     capital: float = Field(default=100000.0, gt=0.0, description="Capital operativo C_0 > 0")

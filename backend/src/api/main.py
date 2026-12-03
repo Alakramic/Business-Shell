@@ -1,4 +1,4 @@
-"""Aplicacion FastAPI principal de FinRisk-Num.
+"""Aplicacion FastAPI principal de Business Shell.
 
 Expone endpoints REST deterministas para consulta de perfiles, inyeccion de alertas
 desacopladas, simulacion multi-horizonte, carga de CSV validada y exportaciones
@@ -65,7 +65,7 @@ async def singular_matrix_handler(
 ) -> JSONResponse:
     return JSONResponse(
         status_code=422,
-        content={"detail": f"Error numerico (matriz singular): {exc}"},
+        content={"detail": f"Error numerico en regresion (datos degenerados): {exc}"},
     )
 
 
@@ -87,7 +87,7 @@ async def key_error_handler(_request: Request, exc: KeyError) -> JSONResponse:
 
 @app.get("/api/health")
 async def health_check() -> Dict[str, str]:
-    """Verificacion de salud del motor FinRisk-Num."""
+    """Verificacion de salud del motor Business Shell."""
     return {
         "status": "ok",
         "service": "Business Shell",

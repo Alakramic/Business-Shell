@@ -1,4 +1,4 @@
-"""Etapa 1: Regresion por Minimos Cuadrados y Eliminacion Gaussiana con Pivoteo Parcial.
+"""Etapa 1: Regresion por Minimos Cuadrados (ajuste global y ventana local de 21 dias).
 
 Implementacion pura en Python utilizando exclusivamente `math` y estructuras estandar.
 Prohibido el uso de librerias numericas de caja negra.

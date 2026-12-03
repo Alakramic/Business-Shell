@@ -91,40 +91,13 @@ export default function DashboardPage() {
             : "Error al cargar perfiles del backend."
         );
       });
-    const controlPanelNode = (
-    <ControlPanel
-      profile={selectedProfile}
-      capital={capital}
-      eta={eta}
-      confidence={confidence}
-      simpsonN={simpsonN}
-      polyDegree={polyDegree}
-      flags={flags}
-      weights={weights}
-      presetAlerts={presetAlerts}
-      activeAlert={activeAlert}
-      alertStatus={simulation?.alert_status}
-      onChangeCapital={setCapital}
-      onChangeEta={setEta}
-      onChangeConfidence={setConfidence}
-      onChangeSimpsonN={setSimpsonN}
-      onChangePolyDegree={setPolyDegree}
-      onToggleFlag={handleToggleFlag}
-      onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
-      onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
-      onChangeWeight={handleChangeWeight}
-      onResetProfileDefaults={handleResetProfileDefaults}
-      onSelectAlert={handleSelectAlert}
-      onUpdateAlertField={handleUpdateAlertField}
-    />
-  );
 
-  return () => {
+    return () => {
       mounted = false;
     };
   }, []);
 
-  // Sincronizacion en vivo con alertas externas (ej. Mock Spark API -> POST /api/alerts/inject)
+  // Sincronizacion en vivo con alertas externas (Simulador de Alertas :8001 -> POST /api/alerts/inject)
   useEffect(() => {
     let stopped = false;
     const poll = async () => {
@@ -144,35 +117,8 @@ export default function DashboardPage() {
       }
     };
     const intervalId = setInterval(poll, 2500);
-    const controlPanelNode = (
-    <ControlPanel
-      profile={selectedProfile}
-      capital={capital}
-      eta={eta}
-      confidence={confidence}
-      simpsonN={simpsonN}
-      polyDegree={polyDegree}
-      flags={flags}
-      weights={weights}
-      presetAlerts={presetAlerts}
-      activeAlert={activeAlert}
-      alertStatus={simulation?.alert_status}
-      onChangeCapital={setCapital}
-      onChangeEta={setEta}
-      onChangeConfidence={setConfidence}
-      onChangeSimpsonN={setSimpsonN}
-      onChangePolyDegree={setPolyDegree}
-      onToggleFlag={handleToggleFlag}
-      onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
-      onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
-      onChangeWeight={handleChangeWeight}
-      onResetProfileDefaults={handleResetProfileDefaults}
-      onSelectAlert={handleSelectAlert}
-      onUpdateAlertField={handleUpdateAlertField}
-    />
-  );
 
-  return () => {
+    return () => {
       stopped = true;
       clearInterval(intervalId);
     };
@@ -225,35 +171,7 @@ export default function DashboardPage() {
         });
     }, 120);
 
-    const controlPanelNode = (
-    <ControlPanel
-      profile={selectedProfile}
-      capital={capital}
-      eta={eta}
-      confidence={confidence}
-      simpsonN={simpsonN}
-      polyDegree={polyDegree}
-      flags={flags}
-      weights={weights}
-      presetAlerts={presetAlerts}
-      activeAlert={activeAlert}
-      alertStatus={simulation?.alert_status}
-      onChangeCapital={setCapital}
-      onChangeEta={setEta}
-      onChangeConfidence={setConfidence}
-      onChangeSimpsonN={setSimpsonN}
-      onChangePolyDegree={setPolyDegree}
-      onToggleFlag={handleToggleFlag}
-      onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
-      onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
-      onChangeWeight={handleChangeWeight}
-      onResetProfileDefaults={handleResetProfileDefaults}
-      onSelectAlert={handleSelectAlert}
-      onUpdateAlertField={handleUpdateAlertField}
-    />
-  );
-
-  return () => {
+    return () => {
       cancelled = true;
       clearTimeout(timer);
     };
@@ -443,35 +361,7 @@ export default function DashboardPage() {
               ] as const
             ).map((item) => {
               const isActive = activeView === item.key;
-              const controlPanelNode = (
-    <ControlPanel
-      profile={selectedProfile}
-      capital={capital}
-      eta={eta}
-      confidence={confidence}
-      simpsonN={simpsonN}
-      polyDegree={polyDegree}
-      flags={flags}
-      weights={weights}
-      presetAlerts={presetAlerts}
-      activeAlert={activeAlert}
-      alertStatus={simulation?.alert_status}
-      onChangeCapital={setCapital}
-      onChangeEta={setEta}
-      onChangeConfidence={setConfidence}
-      onChangeSimpsonN={setSimpsonN}
-      onChangePolyDegree={setPolyDegree}
-      onToggleFlag={handleToggleFlag}
-      onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
-      onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
-      onChangeWeight={handleChangeWeight}
-      onResetProfileDefaults={handleResetProfileDefaults}
-      onSelectAlert={handleSelectAlert}
-      onUpdateAlertField={handleUpdateAlertField}
-    />
-  );
-
-  return (
+              return (
                 <button
                   key={item.key}
                   type="button"

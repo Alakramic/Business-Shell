@@ -1,4 +1,4 @@
-"""Nucleo numerico puro desde cero para FinRisk-Num.
+"""Nucleo numerico puro desde cero para Business Shell.
 
 Contiene unicamente implementaciones propias usando la biblioteca estandar `math`
 de Python, sin dependencias de caja negra (scipy, numpy, sklearn, statsmodels).

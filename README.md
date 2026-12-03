@@ -12,7 +12,7 @@
 
 Sin uso de cajas negra (`scipy`, `numpy`, `sklearn`, `statsmodels` prohibidos y auditados por AST):
 
-1. **Etapa 1 — Regresión por Mínimos Cuadrados (`least_squares.py`):** Ecuaciones normales resueltas mediante Eliminación Gaussiana con Pivoteo Parcial (`|pivote| > 1e-12`), ajuste estructural global ($d \in \{1, 2\}$) y ventana local de 21 días ($d=1$) para detectar aceleraciones de corto plazo.
+1. **Etapa 1 — Regresión por Mínimos Cuadrados (`least_squares.py`):** Ajuste estructural global ($d \in \{1, 2\}$) y ventana local de 21 días ($d=1$) para detectar aceleraciones recientes y medir $R^2$ y RMSE.
 2. **Etapa 2 — Series de Taylor O1 y O2 (`taylor.py`):** Expansión de la función no lineal de erosión de margen $V(S) = C_0(2 - \exp(\eta\Delta S/S_0))$ con cuantificación auditable de errores de truncamiento $E_{\text{trunc},1}$ y $E_{\text{trunc},2}$.
 3. **Etapa 3 — Integración por Simpson 1/3 Compuesto (`simpson.py`):** Cálculo de probabilidad de cola normal $P_{\text{cola}}$, *Expected Shortfall* (CVaR), estudio de convergencia ($n \in \{10, 50, 100, 500\}$ vs $n_{\text{ref}} = 2000$) e integral de decaimiento exponencial de alertas sectoriales $g(t)$.
 4. **Etapa 4 — Normalización, Feature Flags y Atribución (`attribution.py`):** Escala homogénea $[0\%, 100\%)$, manejo seguro de `NO_ACTIVE_SOURCES` ($W_{\text{activo}} = 0$) y desglose exacto $\sum A_i^{\text{pts}} = R_{\text{Total}}$.
@@ -30,7 +30,7 @@ Sin uso de cajas negra (`scipy`, `numpy`, `sklearn`, `statsmodels` prohibidos y 
 │   │   ├── domain/             # Perfiles TECH_IMPORT / CATERING_LOCAL, schemas y motor
 │   │   ├── exporters/          # Exportador MATLAB/Octave (.m) y Excel (.xlsx vivo)
 │   │   └── api/main.py         # API REST FastAPI
-│   └── tests/                  # Suite QA (30 pruebas unitarias, API, AST y casos borde)
+│   └── tests/                  # Suite QA (31 pruebas unitarias, API, AST y casos borde)
 ├── frontend/                   # Dashboard interactivo Next.js 14 + TS + Tailwind + Recharts
 └── docs/
     ├── FINRISK_NUM_MASTER_DIRECTIVE.md
@@ -49,7 +49,7 @@ Sin uso de cajas negra (`scipy`, `numpy`, `sklearn`, `statsmodels` prohibidos y 
 ```bash
 ./finrisk.sh start            # Enciende backend (:8000) y frontend (:3000) en modo dev
 ./finrisk.sh start --prod     # Modo producción (más rápido, ideal para la defensa)
-./finrisk.sh start --prod --mock  # Incluye Spark Mock API (:8001) para alertas en vivo
+./finrisk.sh start --prod --mock  # Incluye Simulador de Alertas Externas (:8001) en vivo
 ./finrisk.sh status           # Verifica PID y estado HTTP de los servicios
 ./finrisk.sh logs           # Muestra logs en tiempo real (o: logs backend / logs frontend)
 ./finrisk.sh test           # Ejecuta pytest + verificación TypeScript

@@ -1,4 +1,4 @@
-"""Orquestador del pipeline numerico completo FinRisk-Num (Etapas 1 a 4).
+"""Orquestador del pipeline numerico completo Business Shell (Etapas 1 a 4).
 
 Integra Minimos Cuadrados, Series de Taylor O1/O2, Simpson 1/3 Compuesto y
 Atribucion Ponderada Contextual bajo un unico motor parametrizado por ambito.
@@ -125,7 +125,7 @@ def _build_normal_bell_points(
 
 
 def run_simulation(request: SimulationRequest) -> SimulationResponse:
-    """Ejecuta el pipeline completo FinRisk-Num para todos los horizontes y vistas."""
+    """Ejecuta el pipeline completo Business Shell para todos los horizontes y vistas."""
     profile = get_profile(request.profile_id)
 
     eta = float(request.eta) if request.eta is not None else float(profile.default_eta)

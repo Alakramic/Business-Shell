@@ -85,8 +85,8 @@ def generate_matlab_script(sim: SimulationResponse) -> str:
 % Estado Filtrado Alerta   : {filter_reason_str}
 % =========================================================================
 % Ejecutable sin toolboxes pagos. Todos los metodos numericos estan
-% implementados desde cero (Minimos Cuadrados + Pivoteo Parcial,
-% Series de Taylor O1/O2 y Simpson 1/3 Compuesto).
+% implementados desde cero (Regresion por Minimos Cuadrados,
+% Series de Taylor O1/O2 e Integracion por Simpson 1/3 Compuesto).
 % =========================================================================
 
 clc;

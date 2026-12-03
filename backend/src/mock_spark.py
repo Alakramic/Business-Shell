@@ -1,7 +1,7 @@
-"""API Mock controlable de Spark (Monitor Externo de Riesgos y Noticias).
+"""Simulador de Alertas Externas (Monitor de Noticias de Prueba — Puerto 8001).
 
 Simula un servicio externo en puerto 8001 que detecta eventos de mercado/noticias
-y envia alertas JSON estructuradas via HTTP POST a FinRisk-Num (:8000/api/alerts/inject).
+y envia alertas JSON estructuradas via HTTP POST a Business Shell (:8000/api/alerts/inject).
 Incluye un panel web minimo en GET / y endpoints REST en /docs para pruebas y demos.
 """
 
@@ -57,7 +57,7 @@ def get_all_mock_events() -> List[ExternalAlert]:
 
 
 async def _dispatch_to_finrisk(alert: ExternalAlert) -> Dict[str, object]:
-    """Envia la alerta al backend principal de FinRisk-Num."""
+    """Envia la alerta al backend principal de Business Shell."""
     payload = alert.model_dump()
     payload["timestamp"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
@@ -68,7 +68,7 @@ async def _dispatch_to_finrisk(alert: ExternalAlert) -> Dict[str, object]:
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=502,
-            detail=f"No se pudo entregar la alerta a FinRisk-Num ({FINRISK_API_URL}): {exc}",
+            detail=f"No se pudo entregar la alerta a Business Shell ({FINRISK_API_URL}): {exc}",
         ) from exc
 
 
@@ -80,7 +80,7 @@ async def list_mock_events() -> List[ExternalAlert]:
 
 @mock_app.post("/mock/trigger/{alert_id}")
 async def trigger_preset_event(alert_id: str) -> Dict[str, object]:
-    """Dispara un evento preset hacia FinRisk-Num POST /api/alerts/inject."""
+    """Dispara un evento preset hacia Business Shell POST /api/alerts/inject."""
     events = {e.alert_id: e for e in get_all_mock_events()}
     if alert_id not in events:
         raise HTTPException(status_code=404, detail=f"Evento '{alert_id}' no existe en el mock.")
@@ -90,14 +90,14 @@ async def trigger_preset_event(alert_id: str) -> Dict[str, object]:
 
 @mock_app.post("/mock/dispatch")
 async def dispatch_custom_event(alert: ExternalAlert) -> Dict[str, object]:
-    """Dispara una alerta personalizada hacia FinRisk-Num POST /api/alerts/inject."""
+    """Dispara una alerta personalizada hacia Business Shell POST /api/alerts/inject."""
     result = await _dispatch_to_finrisk(alert)
     return {"mock_status": "dispatched", "finrisk_response": result}
 
 
 @mock_app.post("/mock/clear")
 async def clear_finrisk_alert() -> Dict[str, object]:
-    """Limpia la alerta activa en FinRisk-Num via DELETE /api/alerts/inject."""
+    """Limpia la alerta activa en Business Shell via DELETE /api/alerts/inject."""
     try:
         async with httpx.AsyncClient(timeout=5.0) as client:
             resp = await client.delete(f"{FINRISK_API_URL}/api/alerts/inject")
@@ -106,7 +106,7 @@ async def clear_finrisk_alert() -> Dict[str, object]:
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=502,
-            detail=f"No se pudo limpiar la alerta en FinRisk-Num ({FINRISK_API_URL}): {exc}",
+            detail=f"No se pudo limpiar la alerta en Business Shell ({FINRISK_API_URL}): {exc}",
         ) from exc
 
 
@@ -167,7 +167,7 @@ async def mock_control_ui() -> str:
         </div>
         <div>
           <label>Titular / Descripcion</label>
-          <input id="c_label" value="Noticia de prueba enviada desde Spark Mock" required />
+          <input id="c_label" value="Noticia de prueba enviada desde el Simulador de Alertas" required />
         </div>
         <div>
           <label>Severidad I0 [0..1]</label>
@@ -186,12 +186,12 @@ async def mock_control_ui() -> str:
           <input id="c_half" type="number" step="1" min="1" max="365" value="15" required />
         </div>
       </div>
-      <button type="submit">Enviar Alerta Personalizada a FinRisk-Num</button>
+      <button type="submit">Enviar Alerta Personalizada a Business Shell</button>
     </form>
   </div>
 
   <div class="card">
-    <h2 style="font-size:0.95rem; margin-top:0;">Respuesta de FinRisk-Num</h2>
+    <h2 style="font-size:0.95rem; margin-top:0;">Respuesta de Business Shell</h2>
     <pre id="out">Listo. Haz clic en cualquier evento para inyectarlo en vivo.</pre>
   </div>
 

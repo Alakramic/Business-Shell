@@ -17,7 +17,7 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 @dataclass(frozen=True)
 class BusinessProfile:
-    """Perfil de ambito sectorial que parametriza el motor FinRisk-Num."""
+    """Perfil de ambito sectorial que parametriza el motor Business Shell."""
 
     profile_id: str
     name: str

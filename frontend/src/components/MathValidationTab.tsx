@@ -23,11 +23,11 @@ export default function MathValidationTab({ sim }: MathValidationTabProps) {
           <div className="flex items-center gap-2">
             <Sigma className="h-4 w-4 text-navy-800" />
             <h4 className="text-xs font-bold uppercase tracking-wider text-navy-900">
-              Etapa 1 · Auditoría de Mínimos Cuadrados y Eliminación Gaussiana (Pivoteo Parcial)
+              Etapa 1 · Auditoría de Regresión por Mínimos Cuadrados
             </h4>
           </div>
           <span className="rounded bg-emerald-50 px-2 py-0.5 font-mono text-[11px] font-semibold text-emerald-800">
-            Complejidad O(d³ + m·d²) · |pivote| &gt; 1e-12
+            Complejidad O(m·d²) · Global (d={st1.poly_degree}) + Local (21d)
           </span>
         </div>
 

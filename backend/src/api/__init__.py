@@ -1,1 +1,1 @@
-"""Capa de API REST FastAPI para FinRisk-Num."""
+"""Capa de API REST FastAPI para Business Shell."""
