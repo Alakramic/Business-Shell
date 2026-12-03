@@ -130,8 +130,8 @@
 
   <h2>2. Resumen Ejecutivo</h2>
   <p>
-    En este trabajo final diseñé y desarrollé <strong>Business Shell</strong>, un simulador web de riesgo financiero que aplica tres
-    métodos numéricos vistos en clase —<strong>Regresión por Mínimos Cuadrados</strong> (con Eliminación Gaussiana y pivoteo parcial),
+    En este trabajo final diseñé y desarrollé <strong>Business Shell</strong>, un simulador web de riesgo financiero que aplica exactamente los tres
+    métodos numéricos asignados a la <strong>Versión D</strong> —<strong>Regresión por Mínimos Cuadrados</strong>,
     <strong>Series de Taylor de 1er y 2do orden</strong> e <strong>Integración por Simpson 1/3 Compuesto</strong>— programados desde cero sin
     recurrir a librerías matemáticas de caja negra.
   </p>
@@ -150,14 +150,14 @@
     cambian bruscamente, esos cálculos básicos fallan por tres razones concretas que justifican el uso de métodos numéricos:
   </p>
   <ol>
-    <li><strong>Datos históricos con ruido y cambios bruscos:</strong> Un promedio no distingue entre una subida lenta y constante a lo largo del año y una disparada repentina en las últimas tres semanas. Por eso aplico <em>Mínimos Cuadrados</em> tanto a toda la serie (240 días) como a una ventana reciente de 21 días, resolviendo las ecuaciones normales con <em>Eliminación Gaussiana con Pivoteo Parcial</em>.</li>
+    <li><strong>Datos históricos con ruido y cambios bruscos:</strong> Un promedio no distingue entre una subida lenta y constante a lo largo del año y una disparada repentina en las últimas tres semanas. Por eso aplico las fórmulas de <em>Regresión por Mínimos Cuadrados</em> tanto a toda la serie (240 días) como a una ventana reciente de 21 días.</li>
     <li><strong>Las pérdidas crecen más rápido que una línea recta:</strong> Cuando el costo de un insumo sube fuerte y el negocio no puede trasladar todo el aumento al cliente, la pérdida sobre el capital crece de forma curva (no lineal). Usar una regla lineal (<em>Taylor de Orden 1</em>) oculta parte de la pérdida real; al sumar el término de <em>Taylor de Orden 2</em>, se cuantifica y corrige ese error de truncamiento.</li>
     <li><strong>Probabilidades y alertas sin integral elemental cerrada:</strong> Calcular el área del 5% de peores escenarios (<em>VaR</em> y <em>CVaR</em>) bajo la campana normal y promediar cuánto dura una noticia adversa que se disipa con los días requiere integración numérica mediante <em>Simpson 1/3 Compuesto</em>.</li>
   </ol>
   <div class="callout">
     <strong>Por qué implementé los algoritmos desde cero:</strong> Al escribir todo el núcleo en Python estándar usando únicamente la librería
-    <code>math</code> (sin <code>scipy</code>, <code>numpy</code> ni <code>sklearn</code>), puedo demostrar paso a paso cómo funciona cada método,
-    verificar el control de matrices singulares, medir el error de truncamiento y comprobar la convergencia de la integración.
+    <code>math</code> (sin <code>scipy</code>, <code>numpy</code> ni <code>sklearn</code>), puedo demostrar paso a paso cómo aplica la máquina cada fórmula,
+    medir el error de truncamiento de Taylor y comprobar la convergencia de la integración.
   </div>
 
   <h2>4. Objetivos</h2>
@@ -169,7 +169,7 @@
   </p>
   <h3>4.2. Objetivos Específicos</h3>
   <ol>
-    <li><strong>Regresión (Etapa 1):</strong> Programar el armado de ecuaciones normales y Eliminación Gaussiana con pivoteo parcial para obtener la tendencia global (d &isin; {1, 2}), la aceleración reciente de 21 días, R<sup>2</sup> y la volatilidad diaria &sigma;<sub>d</sub>.</li>
+    <li><strong>Regresión (Etapa 1):</strong> Programar el ajuste por Mínimos Cuadrados para obtener la tendencia global (d &isin; {1, 2}), la aceleración reciente de 21 días, R<sup>2</sup> y la volatilidad diaria &sigma;<sub>d</sub>.</li>
     <li><strong>Sensibilidad no lineal (Etapa 2):</strong> Aplicar Series de Taylor de 1er y 2do orden sobre la función de erosión del capital para mostrar cuánto error de truncamiento corrige el término cuadrático.</li>
     <li><strong>Integración numérica (Etapa 3):</strong> Implementar Simpson 1/3 Compuesto para calcular probabilidad de cola, CVaR, su convergencia (n &isin; {10, 50, 100, 500}) y el decaimiento temporal de alertas externas filtradas por sector.</li>
     <li><strong>Interfaz práctica y verificable:</strong> Construir un panel claro por secciones con carga de CSV, un simulador controlable de alertas externas y exportación reproducible a Excel (<code>.xlsx</code>) y MATLAB (<code>.m</code>).</li>
@@ -217,7 +217,7 @@
 
   <h3>5.2. Cómo Encadena la Máquina los 4 Cálculos</h3>
   <div class="formula-box">
-    <strong>Etapa 1 — Mínimos Cuadrados:</strong> Resuelve A c = b con A<sub>ij</sub> = &Sigma; t<sub>k</sub><sup>i+j</sup> y b<sub>i</sub> = &Sigma; S<sub>k</sub>t<sub>k</sub><sup>i</sup> mediante pivoteo parcial (|piv| &gt; 10<sup>&minus;12</sup>) para hallar m<sub>struct</sub> (global) y m<sub>local</sub> (21 días):<br/>
+    <strong>Etapa 1 — Regresión por Mínimos Cuadrados:</strong> Ajusta el polinomio P<sub>d</sub>(t) = &Sigma; c<sub>j</sub>t<sup>j</sup> (d &isin; {1, 2}) minimizando el error cuadrático para hallar la tendencia anual m<sub>struct</sub> y la aceleración reciente de 21 días m<sub>local</sub>:<br/>
     u<sub>1</sub>(T) = &sigma;<sub>d</sub>&radic;T + max(0, m<sub>struct</sub>)T + max(0, m<sub>local</sub> &minus; m<sub>struct</sub>)&middot;(30T / (T + 30))
   </div>
   <div class="formula-box">
