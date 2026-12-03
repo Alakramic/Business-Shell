@@ -87,7 +87,7 @@ def _build_sheet1_executive(wb: Workbook, sim: SimulationResponse) -> None:
     _style_banner(
         ws,
         "A1:K1",
-        f"FINRISK-NUM | RESUMEN EJECUTIVO Y FORMULAS AUDITABLES — {meta.profile_id}",
+        f"BUSINESS SHELL | RESUMEN EJECUTIVO Y FORMULAS AUDITABLES — {meta.profile_id}",
     )
 
     # Bloque de metadatos (Filas 3..11)

@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Entregable 2 — Reporte de Aseguramiento de Calidad (QA) | FinRisk-Num</title>
+  <title>Entregable 2 — Reporte de Aseguramiento de Calidad (QA) | Business Shell</title>
   <style>
-    @page {
-      size: A4;
-      margin: 18mm 16mm 18mm 16mm;
-    }
+    @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
     * { box-sizing: border-box; }
     body {
       font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -127,11 +124,11 @@
 <body>
   <header class="doc-header">
     <div class="inst">Universidad Nacional de San Agustín de Arequipa · Métodos Numéricos (GUIA-PRLD-011 — Versión D)</div>
-    <h1>Entregable 2: Documento de Aseguramiento de Calidad (Reporte QA)</h1>
-    <p class="subtitle">FinRisk-Num — Validación Matemática, Pruebas Unitarias, Integración End-to-End y Changelog Beta &rarr; v1.0</p>
+    <h1>Entregable 2: Reporte de Aseguramiento de Calidad (QA)</h1>
+    <p class="subtitle">Business Shell — Pruebas Unitarias, Validación Matemática, Evidencia Gráfica y Correcciones Beta &rarr; v1.0</p>
     <div class="meta-strip">
-      <div><strong>Autor:</strong> Emil Keyser Vizcarra Arana (Individual)</div>
-      <div><strong>Tags Git:</strong> <code>v0.9-beta</code> &rarr; <code>v1.0-release</code></div>
+      <div><strong>Estudiante:</strong> Emil Keyser Vizcarra Arana (Individual)</div>
+      <div><strong>Versiones Git:</strong> <code>v0.9-beta</code> &rarr; <code>v1.0-release</code></div>
       <div><strong>Entorno:</strong> Python 3.12.3 · Node.js 20.20.2 · Next.js 14.2.23</div>
       <div><strong>Fecha:</strong> 03/12/2026</div>
     </div>
@@ -147,8 +144,8 @@
       <div class="k-val">0 Cajas Negra</div>
     </div>
     <div class="kpi-card">
-      <div class="k-label">Paridad Cruzada</div>
-      <div class="k-val">7 / 7 (5 dec)</div>
+      <div class="k-label">Paridad 5 dec</div>
+      <div class="k-val">7 / 7 Exacto</div>
     </div>
     <div class="kpi-card">
       <div class="k-label">Build Frontend</div>
@@ -156,65 +153,66 @@
     </div>
   </div>
 
-  <h2>1. Alcance de la Versión Beta (<code>v0.9-beta</code>) y Evolución a <code>v1.0-release</code></h2>
+  <h2>1. Alcance de la Versión Beta (<code>v0.9-beta</code>) y Mejoras hacia <code>v1.0-release</code></h2>
   <p>
-    En el hito <code>v0.9-beta</code> se congeló al 100% el núcleo matemático puro (<code>backend/src/numerics/</code>), el orquestador
-    multi-ámbito (<code>TECH_IMPORT</code> y <code>CATERING_LOCAL</code>), la API REST FastAPI, los exportadores auditables a MATLAB
-    (<code>.m</code>) y Excel (<code>.xlsx</code>) y la suite inicial de 30 pruebas <code>pytest</code>. Hacia <code>v1.0-release</code>
-    se incorporó la interfaz web responsiva por secciones en Next.js, el simulador controlable <code>Spark Mock API (:8001)</code> con
-    sincronización en vivo (<code>GET /api/alerts/latest</code>, elevando la suite a 31 pruebas) y el script automatizado <code>finrisk.sh</code>.
+    En la versión Beta (<code>v0.9-beta</code>) completé toda la lógica matemática desde cero en <code>backend/src/numerics/</code>, los dos
+    perfiles de negocio (<code>TECH_IMPORT</code> y <code>CATERING_LOCAL</code>), la API REST en FastAPI, los exportadores a MATLAB y Excel
+    y las primeras 30 pruebas automatizadas. Posteriormente, para la versión final (<code>v1.0-release</code>), construí la interfaz web
+    responsiva de <strong>Business Shell</strong> dividida en cuatro secciones claras (Resumen Ejecutivo, Gráficas, Configuración y Dashboard
+    Completo), añadí el <strong>Simulador de Alertas Externas</strong> en el puerto <code>8001</code> con actualización automática en pantalla
+    y agregué el script <code>finrisk.sh</code> para encender y apagar los servicios sin complicaciones.
   </p>
 
-  <h2>2. Pruebas Unitarias y Verificación Matemática (Validation &amp; Verification)</h2>
+  <h2>2. Pruebas Unitarias y Verificación Matemática</h2>
   <p>
-    La auditoría estática AST (<code>test_ast_audit_zero_forbidden_libraries_and_docstrings</code>) verificó <strong>0 importaciones prohibidas</strong>
-    (<code>scipy</code>, <code>numpy</code>, <code>sklearn</code>, <code>statsmodels</code>) y <strong>100% de docstrings con complejidad O(&middot;)</strong>
-    en <code>backend/src/numerics/</code>.
+    Para comprobar que el código matemático realmente está programado desde cero, incluí una prueba que revisa el árbol sintáctico (AST) de
+    <code>backend/src/numerics/</code> y confirma <strong>0 importaciones prohibidas</strong> (<code>scipy</code>, <code>numpy</code>,
+    <code>sklearn</code>, <code>statsmodels</code>) y <strong>100% de funciones documentadas con complejidad O(&middot;)</strong>.
   </p>
   <table>
     <thead>
       <tr>
         <th>Archivo de Pruebas</th>
         <th class="num">Casos</th>
-        <th>Validaciones Matemáticas y de Ingeniería</th>
-        <th>Estado</th>
+        <th>Qué se probó</th>
+        <th>Resultado</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><code>test_least_squares.py</code></td>
         <td class="num">6</td>
-        <td>Pivoteo parcial con a<sub>00</sub>=0, detección de matriz singular (|piv| &le; 10<sup>&minus;12</sup>), ajuste exacto lineal/cuadrático (R<sup>2</sup>=1), serie constante (&sigma;<sub>d</sub>=0), detección de ruptura local 21d, rechazo de series inválidas.</td>
+        <td>Pivoteo parcial con a<sub>00</sub>=0, detección de matriz singular (|piv| &le; 10<sup>&minus;12</sup>), ajuste exacto lineal/cuadrático (R<sup>2</sup>=1), serie constante (&sigma;<sub>d</sub>=0) y detección de aceleración en los últimos 21 días.</td>
         <td><span class="badge-pass">PASSED</span></td>
       </tr>
       <tr>
         <td><code>test_taylor.py</code></td>
         <td class="num">5</td>
-        <td>Constantes normativas z<sub>0.95</sub>=1.64485 y z<sub>0.99</sub>=2.32635, exactitud analítica O1/O2, verificación de orden asintótico O(h<sup>2</sup>) vs O(h<sup>3</sup>) (razones ~4&times; y ~8&times;), choque nulo y rechazo de C<sub>0</sub> &le; 0 o &eta; &le; 0.</td>
+        <td>Constantes z<sub>0.95</sub>=1.64485 y z<sub>0.99</sub>=2.32635, exactitud O1/O2, orden asintótico O(h<sup>2</sup>) vs O(h<sup>3</sup>) (razones ~4&times; y ~8&times;), choque nulo y rechazo de capital o &eta; negativos.</td>
         <td><span class="badge-pass">PASSED</span></td>
       </tr>
       <tr>
         <td><code>test_simpson.py</code></td>
         <td class="num">7</td>
-        <td>Exactitud en cúbicas, orden O(h<sup>4</sup>) en sin(x) (razón ~16&times;), rechazo de n impar / n &lt; 2, convergencia P<sub>cola</sub> &rarr; 1&minus;&alpha; y CVaR cerrado, monotonicidad de convergencia, &sigma;<sub>d</sub>=0 degenerado y decaimiento temporal g(t).</td>
+        <td>Exactitud en polinomios cúbicos, convergencia O(h<sup>4</sup>) en sin(x) (~16&times;), rechazo de n impar, convergencia de P<sub>cola</sub> y CVaR, serie constante segura y decaimiento temporal de alertas.</td>
         <td><span class="badge-pass">PASSED</span></td>
       </tr>
       <tr>
         <td><code>test_attribution_and_cases.py</code></td>
         <td class="num">6</td>
-        <td>Normalización acotada [0, 100), identidad exacta &Sigma;A<sub>i</sub><sup>pts</sup>=R<sub>Total</sub> y &Sigma;A<sub>i</sub><sup>%</sup>=100%, estado <code>NO_ACTIVE_SOURCES</code> con f=[0,0,0,0], aislamiento dual (alerta NVIDIA <code>TECH</code> vs <code>LOCAL_FOOD</code>), serie CSV constante.</td>
+        <td>Escala [0, 100), suma exacta de aportes igual al total, estado seguro <code>NO_ACTIVE_SOURCES</code> con todo apagado y filtrado sectorial entre Hardware (<code>TECH</code>) y Catering (<code>LOCAL_FOOD</code>).</td>
         <td><span class="badge-pass">PASSED</span></td>
       </tr>
       <tr>
         <td><code>test_exporters_and_api.py</code></td>
         <td class="num">7</td>
-        <td>Auditoría AST, endpoints <code>/health</code>, <code>/profiles</code>, <code>/alerts/inject</code>, <code>/alerts/latest</code>, catálogo/UI de <code>mock_spark.py</code>, validación HTTP 422 en <code>/simulate</code> y <code>/upload-csv</code>, pureza de <code>.m</code> y evaluación numérica de fórmulas vivas <code>=SUMPRODUCT</code>/<code>=IF</code> en <code>.xlsx</code>.</td>
+        <td>Auditoría AST, endpoints REST, simulador de alertas externas, rechazo HTTP 422 en CSV erróneos, pureza del archivo <code>.m</code> y evaluación numérica de fórmulas vivas en <code>.xlsx</code>.</td>
         <td><span class="badge-pass">PASSED</span></td>
       </tr>
     </tbody>
   </table>
 
-  <h3>2.1. Convergencia Empírica de Simpson 1/3 (Caso A <code>TECH_NVIDIA_ALERT</code>, T = 90d, &alpha; = 0.95)</h3>
+  <h3>2.1. Convergencia de Simpson 1/3 (<code>TECH_IMPORT</code> con alerta NVIDIA, 90 días, &alpha; = 0.95)</h3>
   <table>
     <thead>
       <tr>
@@ -235,13 +233,13 @@
     </tbody>
   </table>
 
-  <h3>2.2. Errores de Truncamiento de Taylor (Orden 1 vs Orden 2, C<sub>0</sub> = 100,000.00000 PEN)</h3>
+  <h3>2.2. Comparación de Errores de Truncamiento en Taylor (C<sub>0</sub> = 100,000.00000 PEN)</h3>
   <table>
     <thead>
       <tr>
-        <th>Perfil / Horizonte</th>
-        <th class="num">&Delta;S / S<sub>0</sub></th>
-        <th class="num">L<sub>exacta</sub></th>
+        <th>Negocio / Horizonte</th>
+        <th class="num">Alza &Delta;S/S<sub>0</sub></th>
+        <th class="num">Pérdida Exacta</th>
         <th class="num">Taylor O1</th>
         <th class="num">Taylor O2</th>
         <th class="num">E<sub>trunc,1</sub></th>
@@ -250,49 +248,51 @@
       </tr>
     </thead>
     <tbody>
-      <tr><td>TECH (30d, &eta;=1.80)</td><td class="num">0.09842</td><td class="num">19381.15365</td><td class="num">17715.11604</td><td class="num">19284.24272</td><td class="num">1666.03761</td><td class="num">96.91093</td><td class="num">94.18315%</td></tr>
-      <tr><td>TECH (90d, &eta;=1.80)</td><td class="num">0.20724</td><td class="num">45213.20581</td><td class="num">37303.28614</td><td class="num">44260.96192</td><td class="num">7909.91967</td><td class="num">952.24389</td><td class="num">87.96140%</td></tr>
-      <tr><td>TECH (365d, &eta;=1.80)</td><td class="num">0.59501</td><td class="num">191834.01287</td><td class="num">107101.50056</td><td class="num">164455.15766</td><td class="num">84732.51231</td><td class="num">27378.85520</td><td class="num">67.68790%</td></tr>
-      <tr><td>CATERING (30d, &eta;=1.25)</td><td class="num">0.06586</td><td class="num">8581.33460</td><td class="num">8232.93338</td><td class="num">8571.83934</td><td class="num">348.40122</td><td class="num">9.49526</td><td class="num">97.27462%</td></tr>
-      <tr><td>CATERING (90d, &eta;=1.25)</td><td class="num">0.11730</td><td class="num">15792.15025</td><td class="num">14662.65897</td><td class="num">15737.62681</td><td class="num">1129.49128</td><td class="num">54.52344</td><td class="num">95.17274%</td></tr>
-      <tr><td>CATERING (365d, &eta;=1.25)</td><td class="num">0.25179</td><td class="num">36990.43165</td><td class="num">31474.08954</td><td class="num">36427.18110</td><td class="num">5516.34211</td><td class="num">563.25054</td><td class="num">89.78942%</td></tr>
+      <tr><td>Hardware (30d, &eta;=1.80)</td><td class="num">0.09842</td><td class="num">19381.15365</td><td class="num">17715.11604</td><td class="num">19284.24272</td><td class="num">1666.03761</td><td class="num">96.91093</td><td class="num">94.18315%</td></tr>
+      <tr><td>Hardware (90d, &eta;=1.80)</td><td class="num">0.20724</td><td class="num">45213.20581</td><td class="num">37303.28614</td><td class="num">44260.96192</td><td class="num">7909.91967</td><td class="num">952.24389</td><td class="num">87.96140%</td></tr>
+      <tr><td>Hardware (365d, &eta;=1.80)</td><td class="num">0.59501</td><td class="num">191834.01287</td><td class="num">107101.50056</td><td class="num">164455.15766</td><td class="num">84732.51231</td><td class="num">27378.85520</td><td class="num">67.68790%</td></tr>
+      <tr><td>Catering (30d, &eta;=1.25)</td><td class="num">0.06586</td><td class="num">8581.33460</td><td class="num">8232.93338</td><td class="num">8571.83934</td><td class="num">348.40122</td><td class="num">9.49526</td><td class="num">97.27462%</td></tr>
+      <tr><td>Catering (90d, &eta;=1.25)</td><td class="num">0.11730</td><td class="num">15792.15025</td><td class="num">14662.65897</td><td class="num">15737.62681</td><td class="num">1129.49128</td><td class="num">54.52344</td><td class="num">95.17274%</td></tr>
+      <tr><td>Catering (365d, &eta;=1.25)</td><td class="num">0.25179</td><td class="num">36990.43165</td><td class="num">31474.08954</td><td class="num">36427.18110</td><td class="num">5516.34211</td><td class="num">563.25054</td><td class="num">89.78942%</td></tr>
     </tbody>
   </table>
 
   <div class="page-break"></div>
-  <h2>3. Pruebas de Integración (Flujo End-to-End, Evidencia Visual y Paridad Cruzada)</h2>
+  <h2>3. Pruebas de Integración, Evidencia Gráfica y Paridad Cruzada</h2>
   <p>
-    Se ejecutaron pruebas end-to-end sobre los tres servicios activos (<code>FastAPI :8000</code>, <code>Next.js :3000</code> y <code>Spark Mock :8001</code>) y se generaron las gráficas reales directamente desde las respuestas del motor numérico para evidenciar cómo la aplicación emplea cada método sobre los datos reales:
+    Verifiqué el flujo completo conectando los tres procesos (API FastAPI en <code>:8000</code>, Dashboard Next.js en <code>:3000</code> y
+    Simulador de Alertas Externas en <code>:8001</code>). Las siguientes gráficas salen directamente de las ejecuciones reales del motor:
   </p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px;">
     <figure style="margin:0;border:1px solid #cbd5e1;border-radius:6px;padding:6px;background:#fff;">
       <img src="img/fig1_regresion_tech.svg" alt="Regresión Mínimos Cuadrados TECH_IMPORT" style="width:100%;height:auto;display:block;" />
-      <figcaption style="font-size:8pt;color:#475569;margin-top:4px;"><strong>Evidencia 1:</strong> La máquina ajusta la serie histórica y detecta el salto reciente de 21 días.</figcaption>
+      <figcaption style="font-size:8pt;color:#475569;margin-top:4px;"><strong>Evidencia 1:</strong> Ajuste global de los 240 días y detección del salto reciente (21d).</figcaption>
     </figure>
     <figure style="margin:0;border:1px solid #cbd5e1;border-radius:6px;padding:6px;background:#fff;">
       <img src="img/fig2_taylor_o1_o2.svg" alt="Curvas Taylor O1 vs O2" style="width:100%;height:auto;display:block;" />
-      <figcaption style="font-size:8pt;color:#475569;margin-top:4px;"><strong>Evidencia 2:</strong> Comparación visual de cuánto error lineal (O1) corrige Taylor Orden 2.</figcaption>
+      <figcaption style="font-size:8pt;color:#475569;margin-top:4px;"><strong>Evidencia 2:</strong> Diferencia real entre estimar pérdidas en línea recta (O1) vs Taylor O2.</figcaption>
     </figure>
     <figure style="margin:0;border:1px solid #cbd5e1;border-radius:6px;padding:6px;background:#fff;">
       <img src="img/fig3_simpson_var_cvar.svg" alt="Simpson 1/3 VaR y CVaR" style="width:100%;height:auto;display:block;" />
-      <figcaption style="font-size:8pt;color:#475569;margin-top:4px;"><strong>Evidencia 3:</strong> Área de riesgo extremo (VaR / CVaR) integrada con Simpson 1/3.</figcaption>
+      <figcaption style="font-size:8pt;color:#475569;margin-top:4px;"><strong>Evidencia 3:</strong> Área del 5% de peores escenarios (VaR / CVaR) integrada con Simpson 1/3.</figcaption>
     </figure>
     <figure style="margin:0;border:1px solid #cbd5e1;border-radius:6px;padding:6px;background:#fff;">
       <img src="img/fig4_evolucion_dual.svg" alt="Evolución Dual TECH vs CATERING" style="width:100%;height:auto;display:block;" />
-      <figcaption style="font-size:8pt;color:#475569;margin-top:4px;"><strong>Evidencia 4:</strong> Comparación real de los dos sectores con la misma alerta externa.</figcaption>
+      <figcaption style="font-size:8pt;color:#475569;margin-top:4px;"><strong>Evidencia 4:</strong> Comparación real de ambos rubros y efecto del filtro por sector.</figcaption>
     </figure>
   </div>
   <p>
-    Además, se auditó la paridad exacta a 5 decimales entre Python API, fórmulas vivas de Excel (<code>.xlsx</code>) y el script autocontenido de MATLAB (<code>.m</code>) sobre los 7 escenarios:
+    También comparé los resultados a 30, 90 y 365 días entre la API Python, las fórmulas vivas del archivo Excel descargado y el script MATLAB
+    generado, obteniendo coincidencia exacta hasta el quinto decimal en los 7 escenarios:
   </p>
   <table>
     <thead>
       <tr>
-        <th>Escenario Experimental</th>
+        <th>Escenario Probado</th>
         <th>Estado Alerta</th>
-        <th class="num">R<sub>Total</sub> (30d)</th>
-        <th class="num">R<sub>Total</sub> (90d)</th>
-        <th class="num">R<sub>Total</sub> (365d)</th>
+        <th class="num">30 días</th>
+        <th class="num">90 días</th>
+        <th class="num">365 días</th>
         <th>Paridad Py / .xlsx / .m</th>
       </tr>
     </thead>
@@ -303,58 +303,58 @@
       <tr><td><code>CATERING_BASE</code> (d=1, &alpha;=0.95)</td><td>Sin alerta</td><td class="num">7.30018%</td><td class="num">13.00508%</td><td class="num">27.54555%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
       <tr><td><code>CATERING_NVIDIA_FILTERED</code> (TECH)</td><td>Filtrada (0.00000%)</td><td class="num">7.30018%</td><td class="num">13.00508%</td><td class="num">27.54555%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
       <tr><td><code>CATERING_LOCAL_STRIKE</code> (LOCAL_FOOD)</td><td>Aplicada (&lambda;=1.65)</td><td class="num">9.92853%</td><td class="num">14.71578%</td><td class="num">28.99052%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
-      <tr><td><code>ZERO_FLAGS_EDGE</code> (f=[0,0,0,0])</td><td><code>NO_ACTIVE_SOURCES</code></td><td class="num">0.00000%</td><td class="num">0.00000%</td><td class="num">0.00000%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
+      <tr><td><code>ZERO_FLAGS_EDGE</code> (todo apagado)</td><td><code>NO_ACTIVE_SOURCES</code></td><td class="num">0.00000%</td><td class="num">0.00000%</td><td class="num">0.00000%</td><td><span class="badge-pass">EXACTO 5 DEC</span></td></tr>
     </tbody>
   </table>
 
-  <h2>4. Pruebas de Usabilidad y Manejo de Errores (Edge Cases)</h2>
+  <h2>4. Manejo de Errores y Casos Borde</h2>
   <table>
     <thead>
       <tr>
-        <th>Caso Borde Probado</th>
-        <th>Entrada Inválida / Crítica</th>
-        <th>Respuesta Verificada</th>
+        <th>Caso Probado</th>
+        <th>Entrada Crítica</th>
+        <th>Comportamiento Verificado</th>
         <th>Estado</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td>Simpson n impar</td><td><code>simpson_n = 15</code></td><td>HTTP 422 descriptivo (Pydantic + guard en <code>simpson.py</code>).</td><td><span class="badge-pass">PASSED</span></td></tr>
+      <tr><td>Simpson n impar</td><td><code>simpson_n = 15</code></td><td>HTTP 422 explicando que Simpson 1/3 exige n par &ge; 2.</td><td><span class="badge-pass">PASSED</span></td></tr>
       <tr><td>Capital no positivo</td><td><code>capital = -500</code></td><td>HTTP 422 rechazado antes del cálculo.</td><td><span class="badge-pass">PASSED</span></td></tr>
-      <tr><td>Confianza fuera de rango</td><td><code>confidence = 0.9995</code></td><td>HTTP 422 validando intervalo abierto (0.5, 0.999).</td><td><span class="badge-pass">PASSED</span></td></tr>
-      <tr><td>CSV corrupto / negativo</td><td>Columnas erróneas, valor &minus;5, &lt; 3 filas</td><td>HTTP 422 indicando número de fila y motivo exacto.</td><td><span class="badge-pass">PASSED</span></td></tr>
-      <tr><td>Serie constante (&sigma;<sub>d</sub>=0)</td><td>25 días con precio fijo 100.00000</td><td>R<sup>2</sup>=1.0, CVaR degenerado seguro sin <code>ZeroDivisionError</code>.</td><td><span class="badge-pass">PASSED</span></td></tr>
-      <tr><td>Todas las fuentes OFF</td><td><code>flags = [0, 0, 0, 0]</code></td><td>HTTP 200 con <code>status = NO_ACTIVE_SOURCES</code> y 0.00000%.</td><td><span class="badge-pass">PASSED</span></td></tr>
+      <tr><td>Confianza inválida</td><td><code>confidence = 0.9995</code></td><td>HTTP 422 exigiendo valor dentro de (0.5, 0.999).</td><td><span class="badge-pass">PASSED</span></td></tr>
+      <tr><td>CSV mal formado</td><td>Columnas erróneas, valor &minus;5, &lt; 3 filas</td><td>HTTP 422 indicando el número de fila exacto del problema.</td><td><span class="badge-pass">PASSED</span></td></tr>
+      <tr><td>Serie constante (&sigma;<sub>d</sub>=0)</td><td>25 días con precio fijo 100.00000</td><td>R<sup>2</sup>=1.0, cálculo seguro sin división por cero.</td><td><span class="badge-pass">PASSED</span></td></tr>
+      <tr><td>Todas las fuentes apagadas</td><td><code>flags = [0, 0, 0, 0]</code></td><td>Estado <code>NO_ACTIVE_SOURCES</code> y 0.00000% sin caídas.</td><td><span class="badge-pass">PASSED</span></td></tr>
     </tbody>
   </table>
 
-  <h2>5. Registro de Bugs y Plan de Corrección (Changelog hacia v1.0)</h2>
+  <h2>5. Registro de Bugs Corregidos</h2>
   <table>
     <thead>
       <tr>
         <th>ID</th>
         <th>Severidad</th>
-        <th>Incidencia Detectada</th>
-        <th>Corrección Aplicada y Verificación</th>
+        <th>Problema Encontrado</th>
+        <th>Solución Aplicada</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><code>BUG-001</code></td>
         <td>Baja</td>
-        <td><code>SyntaxWarning</code> por <code>\%</code> en docstring de <code>attribution.py</code> y función anidada <code>g_func</code> sin prefijo privado.</td>
-        <td>Convertido a raw docstring y renombrado a <code>_g_func</code>. Verificado con <code>python -W error</code>.</td>
+        <td>Advertencia de sintaxis por <code>\%</code> en docstring de <code>attribution.py</code> y función interna sin guion bajo en <code>simpson.py</code>.</td>
+        <td>Se convirtió a raw docstring y se renombró a <code>_g_func</code> (0 advertencias en Python).</td>
       </tr>
       <tr>
         <td><code>BUG-002</code></td>
         <td>Alta</td>
-        <td>Llaves <code>R_{Total}(T)</code> sin escapar en f-string de <code>matlab_exporter.py</code> (<code>NameError</code>).</td>
-        <td>Escapado a <code>R_{{Total}}(T)</code>. Confirmado por <code>pytest</code> y paridad cruzada.</td>
+        <td>Llaves <code>R_{Total}(T)</code> sin escapar al generar el script MATLAB en <code>matlab_exporter.py</code>.</td>
+        <td>Se escapó como <code>R_{{Total}}(T)</code> y pasó todas las pruebas de exportación.</td>
       </tr>
       <tr>
         <td><code>BUG-003</code></td>
         <td>Media</td>
-        <td>Mezcla de caché <code>frontend/.next</code> entre <code>next dev</code> y <code>next build</code> provocando falta de CSS/JS al recargar.</td>
-        <td>Limpieza de <code>.next</code>, rebuild en frío y reinicio con <code>./finrisk.sh start --prod</code> (CSS HTTP 200 OK).</td>
+        <td>Caché mezclado en <code>frontend/.next</code> al compilar mientras el servidor de desarrollo seguía encendido (página sin CSS).</td>
+        <td>Limpieza de <code>.next</code>, compilación limpia y reinicio en modo producción con <code>./finrisk.sh start --prod</code>.</td>
       </tr>
     </tbody>
   </table>
@@ -374,12 +374,12 @@ $ cd frontend &amp;&amp; npx tsc --noEmit &amp;&amp; npm run build
   <div class="gaidet-box">
     <h3 style="margin-top:0;">Declaración de Uso de Inteligencia Artificial (Taxonomía GAIDeT)</h3>
     <p style="margin-bottom:6px;">
-      Conforme a la taxonomía <strong>GAIDeT</strong>, <strong>Emil Keyser Vizcarra Arana</strong> declara:
+      Siguiendo la taxonomía <strong>GAIDeT</strong>, declaro cómo empleé apoyo de inteligencia artificial durante las pruebas y elaboración de este reporte:
     </p>
     <ul>
-      <li><strong>Herramienta empleada:</strong> <em>Antigravity</em> (Google DeepMind).</li>
-      <li><strong>Tareas delegadas:</strong> Generación de casos de prueba <code>pytest</code>, diseño del auditor estático AST, ejecución de scripts de verificación cruzada y redacción estructurada de este documento QA.</li>
-      <li><strong>Validación humana:</strong> Todas las métricas corresponden a ejecuciones empíricas verificadas en el repositorio del estudiante y auditadas antes de la entrega final.</li>
+      <li><strong>Herramienta utilizada:</strong> Asistente de desarrollo <em>Antigravity</em> (Google DeepMind).</li>
+      <li><strong>Tareas apoyadas:</strong> Escritura de los casos de prueba <code>pytest</code>, automatización de la auditoría AST, verificación cruzada de exportaciones y maquetación de este reporte.</li>
+      <li><strong>Validación propia:</strong> Ejecuté y revisé las pruebas sobre mi entorno local, verifiqué la resolución de cada bug en la aplicación en vivo y asumo la veracidad de todos los resultados reportados.</li>
     </ul>
   </div>
 </body>

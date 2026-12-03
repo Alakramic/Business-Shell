@@ -74,10 +74,10 @@ def test_health_profiles_and_alert_injection() -> None:
 
 
 def test_mock_spark_events_catalog_and_ui() -> None:
-    """Verifica que el API Mock de Spark expone su catalogo de eventos y UI."""
+    """Verifica que el Simulador de Alertas Externas expone su catalogo de eventos y UI."""
     r_ui = mock_client.get("/")
     assert r_ui.status_code == 200
-    assert "Spark Mock Monitor" in r_ui.text
+    assert "Simulador de Alertas Externas" in r_ui.text
 
     r_ev = mock_client.get("/mock/events")
     assert r_ev.status_code == 200
@@ -167,7 +167,7 @@ def test_export_matlab_script_structure_and_purity() -> None:
     assert "text/x-matlab" in resp.headers["content-type"]
 
     code = resp.text
-    assert "function finrisk_num_export()" in code
+    assert "function business_shell_export()" in code
     assert "gaussian_elim_partial_pivot" in code
     assert "simpson_13_pure" in code
     assert "taylor_margin_pure" in code

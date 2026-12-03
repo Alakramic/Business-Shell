@@ -66,9 +66,9 @@ def generate_matlab_script(sim: SimulationResponse) -> str:
     sector_str = _matlab_escape(meta.sector)
     data_source_str = _matlab_escape(meta.data_source)
 
-    script = f"""function finrisk_num_export()
+    script = f"""function business_shell_export()
 % =========================================================================
-% FinRisk-Num - Script Auditable y Autocontenido para MATLAB / GNU Octave
+% Business Shell - Script Auditable y Autocontenido para MATLAB / GNU Octave
 % =========================================================================
 % Generado automaticamente : {generated_at}
 % Perfil de Ambito         : {profile_id_str} ({profile_name_str})
@@ -134,7 +134,7 @@ m_local = c_local(2) / S0;
 t_local_idx = (m - w_local + 1 : m)';
 
 fprintf('===========================================================================\\n');
-fprintf('  FINRISK-NUM | REPORTE NUMERICO AUDITABLE (PRECISION: 5 DECIMALES)\\n');
+fprintf('  BUSINESS SHELL | REPORTE NUMERICO AUDITABLE (PRECISION: 5 DECIMALES)\\n');
 fprintf('===========================================================================\\n');
 fprintf('Perfil      : %s (%s)\\n', profile_id, profile_name);
 fprintf('Alerta      : %s | Aplicada=%d (%s)\\n', alert_label, alert_applied, alert_reason);
@@ -232,7 +232,7 @@ end
 fprintf('===========================================================================\\n');
 
 %% 6. Figura de 4 Paneles: subplot(2,2,...)
-figure('Name', ['FinRisk-Num: ' profile_id], 'Color', 'w', 'Position', [80, 80, 1200, 760]);
+figure('Name', ['Business Shell: ' profile_id], 'Color', 'w', 'Position', [80, 80, 1200, 760]);
 
 % Panel 1: Serie Historica + Regresion Global y Local
 subplot(2, 2, 1);

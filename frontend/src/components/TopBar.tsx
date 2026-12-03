@@ -60,14 +60,14 @@ export default function TopBar({
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-base font-bold tracking-tight text-navy-900">
-                FinRisk-Num
+                Business Shell
               </h1>
               <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-600">
                 v1.0 · 5 dec
               </span>
             </div>
             <p className="text-xs text-slate-500">
-              Monitor de Riesgo Financiero Multi-Horizonte · Métodos Numéricos UNSA
+              Simulador de Riesgo Financiero · Métodos Numéricos UNSA
             </p>
           </div>
         </div>

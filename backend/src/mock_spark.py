@@ -22,8 +22,8 @@ from .domain.schemas import ExternalAlert
 FINRISK_API_URL = os.getenv("FINRISK_API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 mock_app = FastAPI(
-    title="Spark Mock Monitor API",
-    description="Simulador controlable de alertas externas para FinRisk-Num",
+    title="Business Shell — Simulador de Alertas Externas",
+    description="Servicio externo controlable para enviar alertas JSON de prueba a Business Shell",
     version="1.0.0",
 )
 
@@ -117,7 +117,7 @@ async def mock_control_ui() -> str:
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Spark Mock Monitor | FinRisk-Num</title>
+  <title>Simulador de Alertas Externas | Business Shell</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; max-width: 820px; margin: 28px auto; padding: 0 16px; }
     h1 { font-size: 1.25rem; color: #0f2942; margin-bottom: 4px; }
@@ -139,8 +139,8 @@ async def mock_control_ui() -> str:
 <body>
   <div style="display:flex; justify-content:space-between; align-items:center;">
     <div>
-      <h1>Spark Mock Monitor (Puerto 8001)</h1>
-      <p class="sub">Simulador controlable de alertas externas hacia FinRisk-Num (<code>/api/alerts/inject</code>)</p>
+      <h1>Simulador de Alertas Externas (Puerto 8001)</h1>
+      <p class="sub">Emisor controlable de eventos de mercado hacia Business Shell (<code>/api/alerts/inject</code>)</p>
     </div>
     <button class="danger" onclick="clearAlert()">Limpiar Alerta Activa</button>
   </div>

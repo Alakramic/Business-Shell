@@ -507,7 +507,7 @@ export default function DashboardPage() {
           <div className="flex h-80 items-center justify-center rounded-lg border border-slate-200 bg-white">
             <div className="flex items-center gap-2 text-sm text-slate-500">
               <Loader2 className="h-5 w-5 animate-spin text-navy-700" />
-              <span>Calculando modelo numérico FinRisk-Num...</span>
+              <span>Calculando simulación en Business Shell...</span>
             </div>
           </div>
         ) : activeView === "summary" ? (

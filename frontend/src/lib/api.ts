@@ -344,7 +344,7 @@ export async function downloadMatlabApi(payload: SimulationRequest): Promise<voi
   await triggerBlobDownload(
     "/api/export/matlab",
     payload,
-    `finrisk_num_${payload.profile_id.toLowerCase()}.m`
+    `business_shell_${payload.profile_id.toLowerCase()}.m`
   );
 }
 
@@ -352,6 +352,6 @@ export async function downloadExcelApi(payload: SimulationRequest): Promise<void
   await triggerBlobDownload(
     "/api/export/excel",
     payload,
-    `finrisk_num_${payload.profile_id.toLowerCase()}.xlsx`
+    `business_shell_${payload.profile_id.toLowerCase()}.xlsx`
   );
 }

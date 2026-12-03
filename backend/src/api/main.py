@@ -38,10 +38,10 @@ from ..numerics.least_squares import SingularMatrixError
 
 
 app = FastAPI(
-    title="FinRisk-Num API",
+    title="Business Shell API",
     description=(
-        "Motor Cuantitativo de Analisis de Riesgo Financiero Multi-Ambito y "
-        "Multi-Horizonte con Metodos Numericos implementados desde cero."
+        "Simulador de Riesgo Financiero Multi-Ámbito y Multi-Horizonte "
+        "con Métodos Numéricos implementados desde cero."
     ),
     version="1.0.0",
 )
@@ -90,7 +90,7 @@ async def health_check() -> Dict[str, str]:
     """Verificacion de salud del motor FinRisk-Num."""
     return {
         "status": "ok",
-        "service": "FinRisk-Num",
+        "service": "Business Shell",
         "version": "1.0.0",
         "precision": "float64 (5 decimales de reporte)",
     }
@@ -277,7 +277,7 @@ async def export_matlab(payload: SimulationRequest) -> Response:
     sim = run_simulation(payload)
     script_text = generate_matlab_script(sim)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
-    filename = f"finrisk_num_{sim.metadata.profile_id.lower()}_{stamp}.m"
+    filename = f"business_shell_{sim.metadata.profile_id.lower()}_{stamp}.m"
     return Response(
         content=script_text.encode("utf-8"),
         media_type="text/x-matlab",
@@ -291,7 +291,7 @@ async def export_excel(payload: SimulationRequest) -> Response:
     sim = run_simulation(payload)
     xlsx_bytes = generate_excel_workbook_bytes(sim)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d")
-    filename = f"finrisk_num_{sim.metadata.profile_id.lower()}_{stamp}.xlsx"
+    filename = f"business_shell_{sim.metadata.profile_id.lower()}_{stamp}.xlsx"
     return Response(
         content=xlsx_bytes,
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

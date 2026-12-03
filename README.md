@@ -1,9 +1,10 @@
-# FinRisk-Num
+# Business Shell — Simulador de Riesgo Financiero
 
-**Motor Cuantitativo de Análisis de Riesgo Financiero Multi-Ámbito y Multi-Horizonte**  
-*Trabajo Final de Laboratorio (Práctica N° 11 — Versión D) · Métodos Numéricos · Escuela Profesional de Ingeniería de Sistemas — UNSA*
+**Simulador de Riesgo Financiero Multi-Ámbito y Multi-Horizonte**  
+*Trabajo Final de Laboratorio (Práctica N° 11 — Versión D) · Métodos Numéricos · Escuela Profesional de Ingeniería de Sistemas — UNSA*  
+*Estudiante: Emil Keyser Vizcarra Arana*
 
-FinRisk-Num demuestra empíricamente la necesidad de implementar métodos numéricos desde cero (`float64`, reporte consistente a **5 decimales**) para cuantificar el riesgo financiero en horizontes de **30, 90 y 365 días** sobre un único motor parametrizado por **Perfiles de Ámbito** (`TECH_IMPORT` y `CATERING_LOCAL`).
+**Business Shell** demuestra de forma práctica por qué implementar métodos numéricos desde cero (`float64`, reporte consistente a **5 decimales**) es indispensable para estimar el riesgo financiero en horizontes de **30, 90 y 365 días** sobre un único motor parametrizado para dos negocios opuestos (`TECH_IMPORT` y `CATERING_LOCAL`).
 
 ---
 
