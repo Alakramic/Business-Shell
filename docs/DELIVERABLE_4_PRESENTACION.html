@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Presentación Oral — Business Shell | Emil Keyser Vizcarra Arana</title>
   <style>
-    @page { size: 13.333in 7.5in; margin: 0; }
-    * { box-sizing: border-box; }
+    @page { size: 1280px 720px; margin: 0; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body {
       margin: 0;
       font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -52,14 +52,6 @@
       color: #93c5fd;
     }
     .slide-header h2 { margin: 2px 0 0; font-size: 22px; font-weight: 700; }
-    .slide-header .time-pill {
-      background: rgba(255, 255, 255, 0.14);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-family: monospace;
-      font-size: 12px;
-      color: #e2e8f0;
-    }
     .slide-body {
       flex: 1;
       padding: 24px 34px;
@@ -209,18 +201,35 @@
     .notes-drawer.open { display: block; }
     .notes-drawer h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; color: #92400e; }
     @media print {
-      body { background: #fff; overflow: visible; }
-      .deck-viewport { display: block; width: auto; height: auto; padding: 0; }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+        width: 1280px !important;
+      }
+      .deck-viewport {
+        display: block !important;
+        width: 1280px !important;
+        height: auto !important;
+        padding: 0 !important;
+      }
       .controls, .notes-drawer { display: none !important; }
       .slide {
         display: flex !important;
-        width: 13.333in;
-        height: 7.5in;
-        border-radius: 0;
-        box-shadow: none;
+        width: 1280px !important;
+        height: 720px !important;
+        max-height: 720px !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
         page-break-after: always;
         break-after: page;
+        page-break-inside: avoid;
+        break-inside: avoid;
       }
+      .slide-body { overflow: hidden !important; }
       .slide:last-of-type { page-break-after: auto; break-after: auto; }
     }
   </style>
@@ -245,13 +254,12 @@
     </section>
 
     <!-- SLIDE 2: GANCHO Y PROBLEMA -->
-    <section class="slide" data-note="Problema (2 min): Cuando una empresa intenta saber cuánto puede perder si suben sus costos, los promedios y reglas lineales fallan por 3 motivos claros. Aquí explico en simple para qué sirve cada uno de los tres métodos numéricos del curso.">
+    <section class="slide" data-note="Problema: Cuando una empresa intenta saber cuánto puede perder si suben sus costos, los promedios y reglas lineales fallan por 3 motivos claros. Aquí explico en simple para qué sirve cada uno de los tres métodos numéricos asignados a la Versión D.">
       <div class="slide-header">
         <div>
-          <div class="tag">01 · El Problema</div>
+          <div class="tag">El Problema</div>
           <h2>¿Por qué no alcanzan los cálculos básicos para medir riesgo?</h2>
         </div>
-        <div class="time-pill">~ 2 min</div>
       </div>
       <div class="slide-body">
         <div class="grid-3">
@@ -279,13 +287,12 @@
     </section>
 
     <!-- SLIDE 3: CASUÍSTICA DUAL -->
-    <section class="slide" data-note="Dos Negocios (1.5 min): Para probar que el motor realmente sirve en distintos escenarios, lo configuré con dos negocios opuestos usando exactamente el mismo código matemático. Si llega una noticia de NVIDIA, al importador de hardware se le dispara el riesgo, pero al negocio de catering no le afecta en nada (0.00000%).">
+    <section class="slide" data-note="Dos Negocios: Para probar que el motor realmente sirve en distintos escenarios, lo configuré con dos negocios opuestos usando exactamente el mismo código matemático. Si llega una noticia de NVIDIA, al importador de hardware se le dispara el riesgo, pero al negocio de catering no le afecta en nada (0.00000%).">
       <div class="slide-header">
         <div>
-          <div class="tag">02 · Dos Rubros, Un Solo Motor</div>
+          <div class="tag">Dos Rubros, Un Solo Motor</div>
           <h2>Mismas ecuaciones, diagnósticos totalmente distintos</h2>
         </div>
-        <div class="time-pill">~ 1.5 min</div>
       </div>
       <div class="slide-body">
         <div class="grid-2">
@@ -314,13 +321,12 @@
     </section>
 
     <!-- SLIDE 4: PIPELINE PRÁCTICO -->
-    <section class="slide" data-note="Cómo usa la máquina las fórmulas (2 min): Aquí se ve el flujo en lenguaje simple: (1) Mínimos Cuadrados lee los 240 días y detecta la subida reciente; (2) Taylor calcula cuánto dinero del capital se pierde corrigiendo el error lineal; (3) Simpson 1/3 integra el 5% de peores casos y cuánto dura una alerta; (4) Todo se traduce a un porcentaje claro de 0 a 100%.">
+    <section class="slide" data-note="Cómo usa la máquina las fórmulas: Aquí se ve el flujo en lenguaje simple: (1) Mínimos Cuadrados lee los 240 días y detecta la subida reciente; (2) Taylor calcula cuánto dinero del capital se pierde corrigiendo el error lineal; (3) Simpson 1/3 integra el 5% de peores casos y cuánto dura una alerta; (4) Todo se traduce a un porcentaje claro de 0 a 100%.">
       <div class="slide-header">
         <div>
-          <div class="tag">03 · Cómo usa la máquina los métodos</div>
+          <div class="tag">Cómo usa la máquina los métodos</div>
           <h2>De los datos históricos al semáforo de riesgo en 4 pasos</h2>
         </div>
-        <div class="time-pill">~ 2 min</div>
       </div>
       <div class="slide-body">
         <div class="grid-4">
@@ -350,13 +356,12 @@
     </section>
 
     <!-- SLIDE 5: ARQUITECTURA -->
-    <section class="slide" data-note="Arquitectura (1 min): Muestro cómo organicé Business Shell: backend en Python/FastAPI con el núcleo numérico aislado, interfaz web en Next.js dividida en secciones para no saturar la pantalla, un simulador de alertas externas en el puerto 8001 y exportadores directos a Excel y MATLAB.">
+    <section class="slide" data-note="Arquitectura: Muestro cómo organicé Business Shell: backend en Python/FastAPI con el núcleo numérico aislado, interfaz web en Next.js dividida en secciones para no saturar la pantalla, un simulador de alertas externas en el puerto 8001 y exportadores directos a Excel y MATLAB.">
       <div class="slide-header">
         <div>
-          <div class="tag">04 · Arquitectura de Software</div>
+          <div class="tag">Arquitectura de Software</div>
           <h2>Estructura modular, alertas en vivo y exportadores auditables</h2>
         </div>
-        <div class="time-pill">~ 1 min</div>
       </div>
       <div class="slide-body">
         <div class="grid-3">
@@ -390,13 +395,12 @@
     </section>
 
     <!-- SLIDE 6: DEMO EN VIVO -->
-    <section class="slide" data-note="Demo en Vivo (4–5 min): Paso al navegador con los servicios ya encendidos (./finrisk.sh start --prod --mock) y recorro estos 5 puntos exactos: (1) Resumen Ejecutivo en Hardware, (2) Disparo alerta TECH desde :8001 y vemos el cambio en vivo, (3) Cambio a Catering y muestro cómo la filtra, (4) Muestro las gráficas + Auditoría Matemática + caso todo apagado, (5) Descargo Excel y MATLAB.">
+    <section class="slide" data-note="Demo en Vivo: Paso al navegador con los servicios ya encendidos (./finrisk.sh start --prod --mock) y recorro estos 5 puntos exactos: (1) Resumen Ejecutivo en Hardware, (2) Disparo alerta TECH desde :8001 y vemos el cambio en vivo, (3) Cambio a Catering y muestro cómo la filtra, (4) Muestro las gráficas + Auditoría Matemática + caso todo apagado, (5) Descargo Excel y MATLAB.">
       <div class="slide-header">
         <div>
-          <div class="tag">05 · Demostración en Vivo</div>
+          <div class="tag">Demostración en Vivo</div>
           <h2>Recorrido de la Demo en Tiempo Real</h2>
         </div>
-        <div class="time-pill">~ 4.5 min</div>
       </div>
       <div class="slide-body">
         <div class="step-row">
@@ -424,13 +428,12 @@
     </section>
 
     <!-- SLIDE 7: RESULTADOS TAYLOR -->
-    <section class="slide" data-note="Por qué sirve Taylor Orden 2 (1.5 min): Señalar la gráfica real. La línea roja (lineal) se queda por debajo de la pérdida real cuando el costo sube fuerte. En Hardware a 90 días, asumir linealidad oculta 7,910 PEN; con Taylor Orden 2 el error baja a solo 952 PEN (-87.96%).">
+    <section class="slide" data-note="Por qué sirve Taylor Orden 2: Señalar la gráfica real. La línea roja (lineal) se queda por debajo de la pérdida real cuando el costo sube fuerte. En Hardware a 90 días, asumir linealidad oculta 7,910 PEN; con Taylor Orden 2 el error baja a solo 952 PEN (-87.96%).">
       <div class="slide-header">
         <div>
-          <div class="tag">06 · Resultados Reales · Series de Taylor</div>
+          <div class="tag">Resultados Reales · Series de Taylor</div>
           <h2>¿Para qué sirve Taylor Orden 2? Evita subestimar pérdidas</h2>
         </div>
-        <div class="time-pill">~ 1.5 min</div>
       </div>
       <div class="slide-body">
         <div class="grid-2" style="align-items:center;">
@@ -458,13 +461,12 @@
     </section>
 
     <!-- SLIDE 8: RESULTADOS SIMPSON -->
-    <section class="slide" data-note="Por qué sirve Simpson 1/3 (1 min): Señalar la campana real. El área roja sombreada representa el 5% de los peores escenarios; como no tiene fórmula cerrada simple, la máquina la integra con Simpson 1/3 y verifica convergencia de orden 4.">
+    <section class="slide" data-note="Por qué sirve Simpson 1/3: Señalar la campana real. El área roja sombreada representa el 5% de los peores escenarios; como no tiene solución directa simple, la máquina la integra con Simpson 1/3 y verifica convergencia de orden 4.">
       <div class="slide-header">
         <div>
-          <div class="tag">07 · Resultados Reales · Simpson 1/3</div>
+          <div class="tag">Resultados Reales · Simpson 1/3</div>
           <h2>¿Para qué sirve Simpson 1/3? Medir el 5% de peores escenarios</h2>
         </div>
-        <div class="time-pill">~ 1 min</div>
       </div>
       <div class="slide-body">
         <div class="grid-2" style="align-items:center;">
@@ -498,13 +500,12 @@
     </section>
 
     <!-- SLIDE 9: QA Y REPRODUCIBILIDAD -->
-    <section class="slide" data-note="Pruebas y Paridad (1 min): Para asegurar que no haya fallos ni diferencias de cálculo, validé todo con 31 pruebas automatizadas, auditoría AST sin librerías prohibidas y paridad exacta a 5 decimales entre Python, Excel y MATLAB.">
+    <section class="slide" data-note="Pruebas y Paridad: Para asegurar que no haya fallos ni diferencias de cálculo, validé todo con 31 pruebas automatizadas, auditoría AST sin librerías prohibidas y paridad exacta a 5 decimales entre Python, Excel y MATLAB.">
       <div class="slide-header">
         <div>
-          <div class="tag">08 · Control de Calidad (QA)</div>
+          <div class="tag">Control de Calidad (QA)</div>
           <h2>Pruebas Automatizadas y Coincidencia a 5 Decimales</h2>
         </div>
-        <div class="time-pill">~ 1 min</div>
       </div>
       <div class="slide-body">
         <div class="grid-4">
@@ -536,13 +537,12 @@
     </section>
 
     <!-- SLIDE 10: CONCLUSIONES -->
-    <section class="slide" data-note="Cierre (1.5 min): Resumo lo aprendido, menciono con transparencia el apoyo de IA bajo la taxonomía GAIDeT y quedo atento a las preguntas.">
+    <section class="slide" data-note="Cierre: Resumo lo aprendido en Business Shell y declaro con transparencia el uso de IA bajo la taxonomía GAIDeT.">
       <div class="slide-header">
         <div>
-          <div class="tag">09 · Cierre</div>
-          <h2>Conclusiones, Integridad (GAIDeT) y Preguntas</h2>
+          <div class="tag">Cierre</div>
+          <h2>Conclusiones y Declaración de Integridad (GAIDeT)</h2>
         </div>
-        <div class="time-pill">~ 1.5 min</div>
       </div>
       <div class="slide-body">
         <div class="grid-2">
@@ -563,7 +563,7 @@
           </div>
         </div>
         <div class="highlight-box" style="text-align:center;font-weight:700;font-size:15px;">
-          Muchas gracias · ¿Preguntas? &nbsp;|&nbsp; Emil Keyser Vizcarra Arana — UNSA 2026
+          Muchas gracias &nbsp;|&nbsp; Emil Keyser Vizcarra Arana — UNSA 2026
         </div>
       </div>
       <div class="slide-footer"><span>Business Shell · Versión 1.0</span><span>Diapositiva 10 / 10</span></div>
