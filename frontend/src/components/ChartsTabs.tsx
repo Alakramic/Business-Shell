@@ -136,7 +136,7 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
               </div>
             </div>
 
-            <div className="h-[360px] w-full">
+            <div className="h-[270px] sm:h-[310px] lg:h-[calc(100vh-300px)] lg:min-h-[260px] lg:max-h-[420px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart
                   data={sim.stage1.series}
@@ -220,7 +220,7 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
               </div>
             </div>
 
-            <div className="h-[360px] w-full">
+            <div className="h-[270px] sm:h-[310px] lg:h-[calc(100vh-300px)] lg:min-h-[260px] lg:max-h-[420px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
                   data={taylorChartData}
@@ -348,7 +348,7 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
               </div>
             )}
 
-            <div className="h-[330px] w-full">
+            <div className="h-[250px] sm:h-[290px] lg:h-[calc(100vh-320px)] lg:min-h-[240px] lg:max-h-[400px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart
                   data={bellChartData}
@@ -432,7 +432,7 @@ export default function ChartsTabs({ sim }: ChartsTabsProps) {
               </p>
             </div>
 
-            <div className="h-[360px] w-full">
+            <div className="h-[270px] sm:h-[310px] lg:h-[calc(100vh-300px)] lg:min-h-[260px] lg:max-h-[420px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
                   data={sim.evolution_curve}

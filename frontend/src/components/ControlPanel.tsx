@@ -43,6 +43,7 @@ interface ControlPanelProps {
     field: K,
     value: ExternalAlert[K]
   ) => void;
+  layout?: "stack" | "grid";
 }
 
 const FLAG_META = [
@@ -76,11 +77,18 @@ export default function ControlPanel({
   onResetProfileDefaults,
   onSelectAlert,
   onUpdateAlertField,
+  layout = "stack",
 }: ControlPanelProps) {
   const activeWeightSum = flags.reduce((acc, f, idx) => acc + f * weights[idx], 0);
 
   return (
-    <aside className="space-y-4">
+    <aside
+      className={
+        layout === "grid"
+          ? "grid grid-cols-1 gap-3 md:grid-cols-2"
+          : "space-y-3"
+      }
+    >
       {/* Perfil Activo */}
       {profile && (
         <section className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">

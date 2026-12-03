@@ -411,11 +411,11 @@ export default function DashboardPage() {
         isLoading={isLoading}
       />
 
-      <main className="mx-auto max-w-[1600px] px-4 py-4 sm:px-6">
+      <main className="mx-auto max-w-[1600px] px-4 py-3 sm:px-6">
         {/* Navegación por secciones */}
         <nav
           aria-label="Secciones del dashboard"
-          className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-1.5 shadow-sm"
+          className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white p-1 shadow-sm"
         >
           <div className="flex flex-wrap items-center gap-1">
             {(
@@ -523,25 +523,43 @@ export default function DashboardPage() {
             <ChartsTabs sim={simulation} />
           </div>
         ) : activeView === "config" ? (
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            <div className="lg:col-span-5 xl:col-span-4">{controlPanelNode}</div>
-            <div className="lg:col-span-7 xl:col-span-8">
-              <HorizonKPIs
-                horizons={simulation.horizons}
-                alertStatus={simulation.alert_status}
-                metadata={simulation.metadata}
-                currentCostValue={simulation.stage1.s0}
-                sampleSize={simulation.stage1.sample_size}
-              />
-            </div>
+          <div className="space-y-4">
+            <ControlPanel
+              layout="grid"
+              profile={selectedProfile}
+              capital={capital}
+              eta={eta}
+              confidence={confidence}
+              simpsonN={simpsonN}
+              polyDegree={polyDegree}
+              flags={flags}
+              weights={weights}
+              presetAlerts={presetAlerts}
+              activeAlert={activeAlert}
+              alertStatus={simulation.alert_status}
+              onChangeCapital={setCapital}
+              onChangeEta={setEta}
+              onChangeConfidence={setConfidence}
+              onChangeSimpsonN={setSimpsonN}
+              onChangePolyDegree={setPolyDegree}
+              onToggleFlag={handleToggleFlag}
+              onDisableAllFlags={() => setFlags([0, 0, 0, 0])}
+              onEnableAllFlags={() => setFlags([1, 1, 1, 1])}
+              onChangeWeight={handleChangeWeight}
+              onResetProfileDefaults={handleResetProfileDefaults}
+              onSelectAlert={handleSelectAlert}
+              onUpdateAlertField={handleUpdateAlertField}
+            />
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-            {/* Panel lateral izquierdo de controles */}
-            <div className="lg:col-span-4 xl:col-span-3">{controlPanelNode}</div>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            {/* Panel lateral izquierdo con scroll independiente en desktop */}
+            <div className="lg:col-span-4 xl:col-span-3 lg:max-h-[calc(100vh-135px)] lg:overflow-y-auto lg:pr-1">
+              {controlPanelNode}
+            </div>
 
-            {/* Espacio analitico principal */}
-            <div className="space-y-5 lg:col-span-8 xl:col-span-9">
+            {/* Espacio analitico principal con scroll independiente en desktop */}
+            <div className="space-y-4 lg:col-span-8 xl:col-span-9 lg:max-h-[calc(100vh-135px)] lg:overflow-y-auto lg:pr-1">
               <HorizonKPIs
                 horizons={simulation.horizons}
                 alertStatus={simulation.alert_status}
