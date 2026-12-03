@@ -326,43 +326,40 @@
     </section>
 
     <!-- SLIDE 4: PIPELINE MATEMÁTICO -->
-    <section class="slide" data-note="Pipeline Matemático (2 min): Explicar visualmente cómo la salida de una etapa alimenta a la siguiente, sin saturar de álgebra: Etapa 1 extrae tendencias y volatilidad -> Etapa 2 calcula erosión lineal vs convexa -> Etapa 3 integra cola CVaR y decaimiento de alertas -> Etapa 4 normaliza a [0,100%] con feature flags.">
+    <section class="slide" data-note="Cómo usa la máquina las fórmulas (2 min): En vez de recitar álgebra, explicar qué hace el programa en cada paso: (1) Mínimos Cuadrados lee el historial de precios y detecta si el costo viene subiendo lento o se disparó este mes; (2) Taylor calcula cuánto dinero del capital se pierde cuando el costo sube, corrigiendo el error de una regla de tres lineal; (3) Simpson 1/3 calcula el área del 5% de peores escenarios y cuánto dura una noticia mala; (4) Todo se junta en un porcentaje simple de 0 a 100%.">
       <div class="slide-header">
         <div>
-          <div class="tag">03 · Solución Matemática (Pipeline)</div>
-          <h2>Flujo secuencial de las 4 etapas numéricas (float64)</h2>
+          <div class="tag">03 · Cómo usa la máquina los métodos</div>
+          <h2>De los datos del negocio al semáforo de riesgo en 4 pasos</h2>
         </div>
         <div class="time-pill">~ 2 min</div>
       </div>
       <div class="slide-body">
         <div class="grid-4">
           <div class="card navy">
-            <h3>Etapa 1 · LSQ</h3>
-            <p><strong>Mínimos Cuadrados</strong></p>
-            <p>Ecuaciones normales + <em>Eliminación Gaussiana con Pivoteo Parcial</em> (|piv| &gt; 10<sup>&minus;12</sup>).</p>
-            <p style="font-family:monospace;font-size:11.5px;color:#0f2942;">&rarr; &mu;<sub>d</sub>, &sigma;<sub>d</sub>, m<sub>struct</sub>, m<sub>local</sub>, u<sub>1</sub>(T)</p>
+            <h3>1. Mínimos Cuadrados</h3>
+            <p><strong>¿Para qué lo usa?</strong></p>
+            <p>Lee los 240 días de precios y separa la subida normal del año de una disparada reciente (21 días).</p>
           </div>
           <div class="card blue">
-            <h3>Etapa 2 · Taylor</h3>
-            <p><strong>Taylor Orden 1 vs 2</strong></p>
-            <p>Expansión de erosión no lineal V(S) = C<sub>0</sub>(2 &minus; e<sup>&eta;&delta;</sup>) y errores de truncamiento.</p>
-            <p style="font-family:monospace;font-size:11.5px;color:#1d4ed8;">&rarr; u<sub>2</sub>(T), u<sub>3</sub>(T), E<sub>trunc,1/2</sub></p>
+            <h3>2. Series de Taylor</h3>
+            <p><strong>¿Para qué lo usa?</strong></p>
+            <p>Estima cuánto capital se pierde si sube el costo. El <strong>Orden 2</strong> corrige lo que una regla lineal oculta.</p>
           </div>
           <div class="card red">
-            <h3>Etapa 3 · Simpson</h3>
-            <p><strong>Simpson 1/3 Compuesto</strong></p>
-            <p>Cuadratura par O(h<sup>4</sup>) sobre cola normal [x<sub>&alpha;</sub>, 6&sigma;] y decaimiento g(t).</p>
-            <p style="font-family:monospace;font-size:11.5px;color:#b91c1c;">&rarr; P<sub>cola</sub>, CVaR, u<sub>4</sub>(T)</p>
+            <h3>3. Simpson 1/3</h3>
+            <p><strong>¿Para qué lo usa?</strong></p>
+            <p>Calcula el área del 5% de peores escenarios (CVaR) y promedia cuánto dura una alerta externa.</p>
           </div>
           <div class="card emerald">
-            <h3>Etapa 4 · Índice</h3>
-            <p><strong>Atribución Exacta</strong></p>
-            <p>Normalización exponencial [0,100%), feature flags f<sub>i</sub> y pesos w<sub>i</sub>.</p>
-            <p style="font-family:monospace;font-size:11.5px;color:#047857;">&rarr; R<sub>Total</sub>(T) = &Sigma; A<sub>i</sub><sup>pts</sup></p>
+            <h3>4. Índice Final</h3>
+            <p><strong>¿Qué entrega?</strong></p>
+            <p>Traduce las 3 salidas a una escala clara de <strong>0% a 100%</strong> a 1 mes, 3 meses y 1 año.</p>
           </div>
         </div>
-        <div class="highlight-box">
-          <strong>Horizontes simultáneos:</strong> Cada simulación evalúa <strong>1 Mes (30d)</strong>, <strong>3 Meses (90d)</strong> y <strong>1 Año (365d)</strong> más una curva continua R(t), permitiendo ver cómo las alertas se disipan mientras crece la convexidad estructural.
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;">
+          <img src="img/fig1_regresion_tech.svg" alt="Salida real Mínimos Cuadrados" style="width:100%;max-height:245px;object-fit:contain;border-radius:6px;" />
+          <img src="img/fig4_evolucion_dual.svg" alt="Salida real Evolución Dual" style="width:100%;max-height:245px;object-fit:contain;border-radius:6px;" />
         </div>
       </div>
       <div class="slide-footer"><span>FinRisk-Num · UNSA Métodos Numéricos</span><span>Diapositiva 4 / 10</span></div>
@@ -443,91 +440,73 @@
     </section>
 
     <!-- SLIDE 7: VALIDACIÓN TAYLOR -->
-    <section class="slide" data-note="Validación Taylor (1.5 min): Demostrar con cifras reales de C0 = 100,000 PEN cuánto dinero se oculta si solo se usa una aproximación lineal (Taylor O1). En TECH a 90 días, el error cae de 7,909.92 PEN a 952.24 PEN (-87.96%); en Catering a 30 días, -97.27%.">
+    <section class="slide" data-note="Por qué sirve Taylor Orden 2 (1.5 min): Señalar la gráfica real a la izquierda. La línea roja (lineal) se queda corta cuando el choque de costos es grande. En TECH a 90 días, asumir linealidad oculta 7,910 PEN de pérdida; al sumar el término de Taylor Orden 2 (línea morada), el error baja a solo 952 PEN (-87.96%).">
       <div class="slide-header">
         <div>
-          <div class="tag">06 · Validación Numérica (Etapa 2)</div>
-          <h2>Error de Truncamiento: Por qué Taylor O2 supera al modelo lineal</h2>
+          <div class="tag">06 · Resultados Reales · Series de Taylor</div>
+          <h2>¿Para qué sirve Taylor Orden 2? Evita subestimar pérdidas</h2>
         </div>
         <div class="time-pill">~ 1.5 min</div>
       </div>
       <div class="slide-body">
-        <div class="grid-3">
-          <div class="card emerald">
-            <h3>Reducción Error · TECH 30d</h3>
-            <div class="kpi-big green">94.18315%</div>
-            <p>De 1,666.04 PEN a 96.91 PEN</p>
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <img src="img/fig2_taylor_o1_o2.svg" alt="Gráfica real Taylor O1 vs O2" style="width:100%;height:auto;border-radius:6px;" />
           </div>
-          <div class="card emerald">
-            <h3>Reducción Error · TECH 90d</h3>
-            <div class="kpi-big green">87.96140%</div>
-            <p>De 7,909.92 PEN a 952.24 PEN</p>
-          </div>
-          <div class="card emerald">
-            <h3>Reducción Error · CAT 30d</h3>
-            <div class="kpi-big green">97.27462%</div>
-            <p>De 348.40 PEN a 9.50 PEN</p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="card emerald">
+              <h3>Reducción de error en TECH (90 días)</h3>
+              <div class="kpi-big green">-87.96140%</div>
+              <p>Una regla lineal falla por <strong>7,909.92 PEN</strong>; con Taylor O2 el error cae a <strong>952.24 PEN</strong>.</p>
+            </div>
+            <div class="card emerald">
+              <h3>Reducción de error en Catering (30 días)</h3>
+              <div class="kpi-big green">-97.27462%</div>
+              <p>El error cae de <strong>348.40 PEN</strong> a solo <strong>9.50 PEN</strong> sobre un capital de 100,000 PEN.</p>
+            </div>
+            <div class="highlight-box">
+              <strong>Conclusión práctica:</strong> Cuanto mayor es el choque de costos, más falla una estimación lineal y más indispensable es Taylor de 2do orden.
+            </div>
           </div>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Perfil / Horizonte (&alpha;=0.95)</th>
-              <th class="num">&Delta;S / S<sub>0</sub></th>
-              <th class="num">Pérdida Exacta</th>
-              <th class="num">Taylor O1</th>
-              <th class="num">Taylor O2</th>
-              <th class="num">E<sub>trunc,1</sub></th>
-              <th class="num">E<sub>trunc,2</sub></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>TECH_IMPORT · 30 días</td><td class="num">9.84173%</td><td class="num">19381.15365</td><td class="num">17715.11604</td><td class="num">19284.24272</td><td class="num">1666.03761</td><td class="num">96.91093</td></tr>
-            <tr><td>TECH_IMPORT · 90 días</td><td class="num">20.72405%</td><td class="num">45213.20581</td><td class="num">37303.28614</td><td class="num">44260.96192</td><td class="num">7909.91967</td><td class="num">952.24389</td></tr>
-            <tr><td>TECH_IMPORT · 365 días</td><td class="num">59.50083%</td><td class="num">191834.01287</td><td class="num">107101.50056</td><td class="num">164455.15766</td><td class="num">84732.51231</td><td class="num">27378.85520</td></tr>
-            <tr><td>CATERING_LOCAL · 90 días</td><td class="num">11.73013%</td><td class="num">15792.15025</td><td class="num">14662.65897</td><td class="num">15737.62681</td><td class="num">1129.49128</td><td class="num">54.52344</td></tr>
-          </tbody>
-        </table>
       </div>
       <div class="slide-footer"><span>FinRisk-Num · UNSA Métodos Numéricos</span><span>Diapositiva 7 / 10</span></div>
     </section>
 
     <!-- SLIDE 8: VALIDACIÓN SIMPSON -->
-    <section class="slide" data-note="Validación Simpson 1/3 (1 min): Destacar la verificación empírica del orden O(h^4). Al pasar de n=50 a n=100, el error relativo cae 15.82 veces (teórico 2^4 = 16). Con n=100 ya se superan sobradamente los 5 decimales exactos.">
+    <section class="slide" data-note="Por qué sirve Simpson 1/3 (1 min): Señalar la campana real a la izquierda. El área roja sombreada es el 5% de los peores casos posibles; esa integral no tiene fórmula elemental cerrada, así que la máquina la parte en n=100 tiras pares con Simpson 1/3 y obtiene exactamente 0.05000 con error 1.99e-8.">
       <div class="slide-header">
         <div>
-          <div class="tag">07 · Validación Numérica (Etapa 3)</div>
-          <h2>Convergencia O(h⁴) de Simpson 1/3 Compuesto (VaR / CVaR)</h2>
+          <div class="tag">07 · Resultados Reales · Simpson 1/3</div>
+          <h2>¿Para qué sirve Simpson 1/3? Medir el 5% de peores escenarios</h2>
         </div>
         <div class="time-pill">~ 1 min</div>
       </div>
       <div class="slide-body">
-        <table>
-          <thead>
-            <tr>
-              <th class="num">Subintervalos n</th>
-              <th class="num">Paso h</th>
-              <th class="num">P<sub>cola</sub> (&alpha;=0.95)</th>
-              <th class="num">CVaR Relativo</th>
-              <th class="num">Error Rel. P<sub>cola</sub> (vs n=2000)</th>
-              <th class="num">Error Rel. CVaR (vs n=2000)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td class="num">10</td><td class="num">0.05730</td><td class="num">0.04999</td><td class="num">0.35809</td><td class="num">1.10991e-04</td><td class="num">8.65939e-04</td></tr>
-            <tr><td class="num">50</td><td class="num">0.01146</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">3.14826e-07</td><td class="num">1.19717e-06</td></tr>
-            <tr><td class="num">100</td><td class="num">0.00573</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">1.98961e-08</td><td class="num">7.44846e-08</td></tr>
-            <tr><td class="num">500</td><td class="num">0.00115</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">3.18200e-11</td><td class="num">1.18540e-10</td></tr>
-          </tbody>
-        </table>
-        <div class="grid-2">
-          <div class="card navy">
-            <h3>Verificación de orden teórico</h3>
-            <p>Al duplicar malla de <code>n = 50</code> a <code>n = 100</code>, el error cae por factor <strong>15.82&times;</strong> (teórico 2<sup>4</sup> = 16&times;), demostrando implementación pura O(h<sup>4</sup>).</p>
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <img src="img/fig3_simpson_var_cvar.svg" alt="Gráfica real Simpson 1/3 VaR y CVaR" style="width:100%;height:auto;border-radius:6px;" />
           </div>
-          <div class="card emerald">
-            <h3>Eficiencia computacional</h3>
-            <p>Con <code>n = 100</code> se obtiene error relativo de <strong>1.99&times;10<sup>&minus;8</sup></strong> (3 órdenes más preciso que el requisito de 5 decimales) en tiempo O(n).</p>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">n</th>
+                  <th class="num">P<sub>cola</sub></th>
+                  <th class="num">CVaR</th>
+                  <th class="num">Error Rel.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">10</td><td class="num">0.04999</td><td class="num">0.35809</td><td class="num">1.11e-04</td></tr>
+                <tr><td class="num">50</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">3.15e-07</td></tr>
+                <tr><td class="num">100</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">1.99e-08</td></tr>
+                <tr><td class="num">500</td><td class="num">0.05000</td><td class="num">0.35840</td><td class="num">3.18e-11</td></tr>
+              </tbody>
+            </table>
+            <div class="highlight-box">
+              <strong>Rigor comprobado:</strong> Al pasar de <code>n=50</code> a <code>n=100</code> el error baja <strong>15.82&times;</strong> (teórico 2<sup>4</sup>=16), logrando mucha más precisión que los 5 decimales exigidos con costo mínimo.
+            </div>
           </div>
         </div>
       </div>
