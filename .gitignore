@@ -23,3 +23,7 @@ frontend/tsconfig.tsbuildinfo
 *.m
 !backend/src/exporters/*
 .DS_Store
+*:Zone.Identifier
+
+# Academic deliverables (submitted separately, kept local only)
+docs/

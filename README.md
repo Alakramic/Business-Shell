@@ -33,13 +33,7 @@ Sin uso de cajas negra (`scipy`, `numpy`, `sklearn`, `statsmodels` prohibidos y 
 │   │   └── api/main.py         # API REST FastAPI
 │   └── tests/                  # Suite QA (31 pruebas unitarias, API, AST y casos borde)
 ├── frontend/                   # Dashboard interactivo Next.js 14 + TS + Tailwind + Recharts
-└── docs/
-    ├── FINRISK_NUM_MASTER_DIRECTIVE.md
-    ├── ANTIGRAVITY_CONTROL_TRACKER.md
-    ├── DELIVERABLE_1_SRS.html
-    ├── DELIVERABLE_2_QA_REPORT.html
-    ├── DELIVERABLE_3_IEEE_PAPER.html
-    └── DELIVERABLE_4_PRESENTACION.html
+└── finrisk.sh                  # Script de arranque, parada, logs y pruebas
 ```
 
 ---
@@ -86,4 +80,3 @@ Abrir `http://127.0.0.1:3000` en el navegador.
 
 - **MATLAB / GNU Octave (`.m`):** Descargable desde la barra superior (`POST /api/export/matlab`). Script 100% autocontenido con funciones numéricas puras, salida `fprintf('%.5f')` y figura `subplot(2,2,...)`.
 - **Excel (`.xlsx`):** Descargable desde la barra superior (`POST /api/export/excel`). 4 hojas (`1_Resumen_Ejecutivo`, `2_Datos_y_Regresion`, `3_Taylor_Sensibilidad`, `4_Simpson_Convergencia`) con fórmulas vivas (`=SUMPRODUCT`, `=IF`, `=EXP`) y formato `0.00000`.
-- **Entregables Académicos listos para imprimir a PDF:** Abrir los archivos `docs/DELIVERABLE_1_SRS.html`, `docs/DELIVERABLE_2_QA_REPORT.html`, `docs/DELIVERABLE_3_IEEE_PAPER.html` y `docs/DELIVERABLE_4_PRESENTACION.html` (tecla `G` muestra el guion oral) en cualquier navegador y elegir *Imprimir -> Guardar como PDF*.
