@@ -32,10 +32,10 @@ const SEGMENT_DOTS = [
 ];
 
 const SHORT_NAMES = [
-  "Tendencia del costo (Mín. Cuadr.)",
-  "Erosión lineal (Taylor O1)",
-  "Aceleración (Taylor O2)",
-  "Alerta sectorial (Simpson 1/3)",
+  "Mín. Cuadrados",
+  "Taylor O1",
+  "Taylor O2",
+  "Simpson 1/3",
 ];
 
 function classifyRisk(rTotal: number): {
@@ -233,31 +233,26 @@ export default function HorizonKPIs({
                   </div>
                 </div>
 
-                {/* Tabla compacta de atribucion */}
-                <div className="mt-3 divide-y divide-slate-100 border-t border-slate-100 text-[11px]">
+                {/* Desglose compacto 2x2 de aportes */}
+                <div className="mt-2.5 grid grid-cols-2 gap-x-3 gap-y-1 border-t border-slate-100 pt-2 text-[11px]">
                   {ev.components.map((comp, idx) => (
                     <div
                       key={comp.key}
-                      className={`flex items-center justify-between py-1 ${
-                        comp.flag === 0 ? "opacity-45" : ""
+                      className={`flex items-center justify-between ${
+                        comp.flag === 0 ? "opacity-40" : ""
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 truncate pr-2">
+                      <div className="flex items-center gap-1 truncate">
                         <span
                           className={`inline-block h-2 w-2 shrink-0 rounded-full ${SEGMENT_DOTS[idx]}`}
                         />
-                        <span className="truncate text-slate-700">
+                        <span className="truncate text-slate-600">
                           {SHORT_NAMES[idx]}
                         </span>
                       </div>
-                      <div className="flex shrink-0 items-center gap-2 font-mono tabular-nums">
-                        <span className="font-semibold text-slate-900">
-                          {fmt5(comp.points_contribution)}
-                        </span>
-                        <span className="w-16 text-right text-[10px] text-slate-500">
-                          ({fmtPct5(comp.pct_share)})
-                        </span>
-                      </div>
+                      <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                        {fmtPct5(comp.pct_share)}
+                      </span>
                     </div>
                   ))}
                 </div>

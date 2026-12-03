@@ -516,7 +516,6 @@ export default function DashboardPage() {
             presetAlerts={presetAlerts}
             activeAlert={activeAlert}
             onSelectAlert={handleSelectAlert}
-            onNavigateView={setActiveView}
           />
         ) : activeView === "charts" ? (
           <div className="space-y-4">

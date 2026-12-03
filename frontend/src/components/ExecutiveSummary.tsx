@@ -3,15 +3,11 @@
 import React from "react";
 import {
   AlertTriangle,
-  ArrowRight,
-  BarChart3,
   BellRing,
   CheckCircle2,
   Layers,
-  LayoutGrid,
   ShieldAlert,
   ShieldCheck,
-  Sliders,
 } from "lucide-react";
 import type { ExternalAlert, SimulationResponse } from "@/lib/api";
 import { fmt5, fmtPct5 } from "@/lib/api";
@@ -21,7 +17,6 @@ interface ExecutiveSummaryProps {
   presetAlerts: ExternalAlert[];
   activeAlert: ExternalAlert | null;
   onSelectAlert: (alert: ExternalAlert | null) => void;
-  onNavigateView: (view: "summary" | "charts" | "config" | "full") => void;
 }
 
 const SEGMENT_COLORS = [
@@ -107,7 +102,6 @@ export default function ExecutiveSummary({
   presetAlerts,
   activeAlert,
   onSelectAlert,
-  onNavigateView,
 }: ExecutiveSummaryProps) {
   const h30 = sim.horizons["30"];
   const h90 = sim.horizons["90"];
@@ -151,18 +145,8 @@ export default function ExecutiveSummary({
                   </span>
                 </div>
                 <p className="mt-1 text-xs sm:text-sm font-medium">{verdict.summary}</p>
-                <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px]">
-                  <span>
-                    Capital Base: <strong>{fmt5(sim.metadata.capital)} {sim.metadata.currency_label}</strong>
-                  </span>
-                  <span>
-                    Pérdida est. (30d):{" "}
-                    <strong>{fmt5(h30.taylor.loss_exact)} {sim.metadata.currency_label}</strong>
-                  </span>
-                  <span>
-                    Pérdida est. (90d):{" "}
-                    <strong>{fmt5(h90.taylor.loss_exact)} {sim.metadata.currency_label}</strong>
-                  </span>
+                <div className="mt-1.5 font-mono text-[11px]">
+                  Capital Base: <strong>{fmt5(sim.metadata.capital)} {sim.metadata.currency_label}</strong>
                 </div>
               </div>
             </div>
@@ -302,64 +286,34 @@ export default function ExecutiveSummary({
         })}
       </div>
 
-      {/* 4. Barra inferior de Alerta Rápida y Accesos Directos */}
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm lg:col-span-7">
-          <div className="flex items-center gap-2">
-            <BellRing className="h-4 w-4 text-navy-700" />
-            <span className="text-xs font-bold text-slate-800">
-              Probar Alerta Externa:
-            </span>
-          </div>
-          <select
-            value={activeAlert ? activeAlert.alert_id : ""}
-            onChange={(e) => {
-              const id = e.target.value;
-              if (!id) {
-                onSelectAlert(null);
-                return;
-              }
-              const found = presetAlerts.find((a) => a.alert_id === id);
-              if (found) onSelectAlert({ ...found });
-            }}
-            className="min-w-[240px] flex-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-navy-600 focus:outline-none"
-          >
-            <option value="">-- Sin alerta externa activa --</option>
-            {presetAlerts.map((a) => (
-              <option key={a.alert_id} value={a.alert_id}>
-                [{a.sector}] {a.label}
-              </option>
-            ))}
-          </select>
+      {/* 4. Barra compacta de Alerta Rápida */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm">
+        <div className="flex items-center gap-2">
+          <BellRing className="h-4 w-4 text-navy-700" />
+          <span className="text-xs font-bold text-slate-800">
+            Simular Alerta Externa:
+          </span>
         </div>
-
-        <div className="flex flex-wrap items-center justify-end gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 shadow-sm lg:col-span-5">
-          <button
-            type="button"
-            onClick={() => onNavigateView("charts")}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            <BarChart3 className="h-3.5 w-3.5 text-navy-700" />
-            <span>Ver Gráficas</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigateView("config")}
-            className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            <Sliders className="h-3.5 w-3.5 text-navy-700" />
-            <span>Ajustar Parámetros</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigateView("full")}
-            className="inline-flex items-center gap-1.5 rounded-md bg-navy-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-navy-900"
-          >
-            <LayoutGrid className="h-3.5 w-3.5" />
-            <span>Ver Dashboard Completo</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
+        <select
+          value={activeAlert ? activeAlert.alert_id : ""}
+          onChange={(e) => {
+            const id = e.target.value;
+            if (!id) {
+              onSelectAlert(null);
+              return;
+            }
+            const found = presetAlerts.find((a) => a.alert_id === id);
+            if (found) onSelectAlert({ ...found });
+          }}
+          className="min-w-[260px] flex-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:border-navy-600 focus:outline-none"
+        >
+          <option value="">-- Sin alerta externa activa --</option>
+          {presetAlerts.map((a) => (
+            <option key={a.alert_id} value={a.alert_id}>
+              [{a.sector}] {a.label}
+            </option>
+          ))}
+        </select>
       </div>
     </div>
   );

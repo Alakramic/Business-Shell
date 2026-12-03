@@ -110,17 +110,6 @@ export default function ControlPanel({
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
           </div>
-          <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-            {profile.description}
-          </p>
-          <div className="mt-2.5 border-t border-slate-100 pt-2 text-[11px] text-slate-600">
-            <div className="font-semibold text-slate-700">Variables consideradas en el costo:</div>
-            <ul className="mt-1 list-disc space-y-0.5 pl-4 text-slate-600">
-              {profile.monitored_variables.map((v) => (
-                <li key={v}>{v}</li>
-              ))}
-            </ul>
-          </div>
           <div className="mt-2 border-t border-slate-100 pt-2 text-[11px] text-slate-500">
             <span className="font-semibold text-slate-700">Alertas aceptadas: </span>
             <span className="font-mono">{profile.accepted_alert_sectors.join(", ")}</span>
@@ -246,13 +235,6 @@ export default function ControlPanel({
               }}
               className="mt-1 w-full accent-navy-800"
             />
-            <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
-              <span>10</span>
-              <span>50</span>
-              <span>100</span>
-              <span>250</span>
-              <span>500</span>
-            </div>
           </div>
         </div>
       </section>
