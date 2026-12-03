@@ -172,7 +172,7 @@
     <ul class="compact">
       <li><strong>Datos discretos con ruido y quiebres recientes:</strong> Una serie diaria de costos mezcla ruido aleatorio, una tendencia estructural de fondo y posibles saltos bruscos recientes. Separar la tendencia anual de la pendiente acelerada de los últimos 21 días exige formular ecuaciones normales por Mínimos Cuadrados y resolverlas de manera estable mediante Eliminación Gaussiana con Pivoteo Parcial [2], [6].</li>
       <li><strong>Erosión no lineal del capital:</strong> Cuando el costo de compra sube con fuerza y los precios de venta tienen rigidez contractual, la pérdida crece más rápido que una línea recta. Truncar el cálculo en primer orden (modelo lineal) introduce errores de orden O(&delta;<sub>S</sub><sup>2</sup>) que subestiman el riesgo real, haciendo necesario incorporar la curvatura mediante Series de Taylor de segundo orden.</li>
-      <li><strong>Integrales sin primitiva elemental cerrada:</strong> Calcular la probabilidad acumulada de la cola normal, el <em>Value at Risk</em> (VaR), el <em>Expected Shortfall</em> (CVaR) [4], [5] y el impacto promedio de una alerta externa cuyo efecto se disipa con los días requiere cuadratura numérica controlada como la Regla de Simpson 1/3 Compuesto [3].</li>
+      <li><strong>Integrales sin solución directa simple:</strong> Calcular la probabilidad acumulada de la cola normal, el <em>Value at Risk</em> (VaR), el <em>Expected Shortfall</em> (CVaR) [4], [5] y el impacto promedio de una alerta externa cuyo efecto se disipa con los días requiere integración numérica como la Regla de Simpson 1/3 Compuesto [3].</li>
     </ul>
     <p>
       Además, utilizar librerías de caja negra (como <code>scipy</code>, <code>statsmodels</code> o <code>sklearn</code>) impide observar cómo la máquina construye el sistema lineal, controla la singularidad o reduce el error al refinar la malla. Por ello desarrollé <strong>Business Shell</strong>, una aplicación web que ejecuta los tres métodos en cadena escritos desde cero en Python puro (solo con <code>math</code>) y aplica exactamente el mismo motor a dos rubros opuestos sin duplicar código matemático.
@@ -210,7 +210,7 @@
       <div class="eq-num">(4)</div>
     </div>
     <p>
-      El motor ejecuta dos regresiones complementarias: una <em>global</em> sobre los m días (obteniendo la pendiente normalizada m<sub>struct</sub> = P&apos;<sub>d</sub>(t<sub>m</sub>)/S<sub>0</sub>) y una <em>local lineal</em> sobre los últimos 21 días hábiles en coordenada relativa u &isin; {1, ..., 21} para mejorar el condicionamiento numérico (obteniendo m<sub>local</sub> = c<sub>1,local</sub>/S<sub>0</sub>). Para cada horizonte T &isin; {30, 90, 365} días, la exposición estructural u<sub>1</sub>(T) combina volatilidad, tendencia de fondo y aceleración reciente amortiguada:
+      El motor ejecuta dos regresiones complementarias: una <em>global</em> sobre los m días (obteniendo la pendiente normalizada m<sub>struct</sub> = P&apos;<sub>d</sub>(t<sub>m</sub>)/S<sub>0</sub>) y una <em>local lineal</em> sobre los últimos 21 días hábiles usando índice relativo u &isin; {1, ..., 21} para trabajar con números más pequeños y estables (obteniendo m<sub>local</sub> = c<sub>1,local</sub>/S<sub>0</sub>). Para cada horizonte T &isin; {30, 90, 365} días, la exposición estructural u<sub>1</sub>(T) combina volatilidad, tendencia de fondo y aceleración reciente amortiguada:
     </p>
     <div class="eq-row">
       <div class="eq-body">u<sub>1</sub>(T) = &sigma;<sub>d</sub>&radic;T + max(0, m<sub>struct</sub>)T + max(0, m<sub>local</sub> &minus; m<sub>struct</sub>)&middot;[30T/(T+30)]</div>
@@ -243,7 +243,7 @@
       <div class="eq-num">(8)</div>
     </div>
     <p>
-      Según el residuo de Lagrange [2], el error de truncamiento baja de O(&delta;<sub>S</sub><sup>2</sup>) en Orden 1 a O(&delta;<sub>S</sub><sup>3</sup>) en Orden 2. El simulador reporta explícitamente E<sub>trunc,1</sub> = |L<sub>exacta</sub> &minus; L<sub>O1</sub>| y E<sub>trunc,2</sub> = |L<sub>exacta</sub> &minus; L<sub>O2</sub>|, y entrega las salidas normalizadas al capital:
+      Por la teoría del error de truncamiento de Taylor [2], el error baja de orden cuadrático O(&delta;<sub>S</sub><sup>2</sup>) en Orden 1 a orden cúbico O(&delta;<sub>S</sub><sup>3</sup>) en Orden 2. El simulador reporta explícitamente E<sub>trunc,1</sub> = |L<sub>exacta</sub> &minus; L<sub>O1</sub>| y E<sub>trunc,2</sub> = |L<sub>exacta</sub> &minus; L<sub>O2</sub>|, y entrega las salidas normalizadas al capital:
     </p>
     <div class="eq-row">
       <div class="eq-body">u<sub>2</sub>(T) = L<sub>O1</sub>(&Delta;S(T)) / C<sub>0</sub>, &nbsp;&nbsp; u<sub>3</sub>(T) = &Delta;L<sub>O2</sub>(&Delta;S(T)) / C<sub>0</sub></div>
@@ -557,7 +557,7 @@
 
     <h2>VI. Discusión y Trabajo Futuro</h2>
     <p>
-      El diseño actual deja abiertas mejoras concretas para versiones futuras: (1) sustituir o complementar la densidad normal con distribuciones de colas más pesadas (como <em>t</em> de Student) manteniendo intacto el integrador Simpson 1/3 [8]; (2) incorporar un tercer término de Taylor o aproximantes de Padé cuando &eta;&delta;<sub>S</sub> &gt; 1 en choques anuales extremos; (3) reemplazar las ecuaciones normales por factorización QR si se extendiera la regresión a grados d &ge; 4 para preservar el condicionamiento [6], [9]; y (4) conectar el endpoint desacoplado <code>/api/alerts/inject</code> a flujos reales de noticias (RSS o automatizaciones) sin alterar el núcleo determinista.
+      El diseño actual deja abiertas mejoras prácticas para futuras versiones: (1) incorporar otros modelos de distribución de probabilidad para reflejar caídas bruscas de mercado reutilizando el mismo integrador Simpson 1/3 [8]; (2) añadir el término de 3er orden en la Serie de Taylor cuando los choques anuales sean muy altos; (3) comparar el rendimiento de Simpson 1/3 frente a Simpson 3/8 o integración con paso adaptativo [2], [3]; y (4) conectar el endpoint desacoplado <code>/api/alerts/inject</code> a fuentes reales de noticias (RSS o APIs financieras) para monitoreo automático sin alterar el núcleo determinista.
     </p>
 
     <h2>VII. Conclusiones</h2>
