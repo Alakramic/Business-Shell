@@ -26,6 +26,13 @@ const SEGMENT_COLORS = [
   "bg-[#dc2626]",
 ];
 
+const SEGMENT_LABELS = [
+  "Tendencia del costo (Mín. Cuadrados)",
+  "Pérdida lineal (Taylor O1)",
+  "Aceleración de pérdida (Taylor O2)",
+  "Alerta del sector (Simpson 1/3)",
+];
+
 function getVerdict(r90: number, r30: number) {
   const ref = Math.max(r30, r90);
   if (ref < 15) {
@@ -270,6 +277,7 @@ export default function ExecutiveSummary({
                       key={idx}
                       style={{ width: `${Math.max(0, Math.min(100, share))}%` }}
                       className={`${SEGMENT_COLORS[idx]} transition-all duration-300`}
+                      title={`${SEGMENT_LABELS[idx]}: ${fmtPct5(share)}`}
                     />
                   ))}
                 </div>
@@ -284,6 +292,17 @@ export default function ExecutiveSummary({
             </article>
           );
         })}
+      </div>
+
+      {/* Leyenda compacta de colores de la barra de composición */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-[11px] text-slate-600">
+        <span className="font-semibold text-slate-500">Composición:</span>
+        {SEGMENT_LABELS.map((label, idx) => (
+          <span key={label} className="inline-flex items-center gap-1.5">
+            <span className={`inline-block h-2.5 w-2.5 rounded-full ${SEGMENT_COLORS[idx]}`} />
+            <span>{label}</span>
+          </span>
+        ))}
       </div>
 
       {/* 4. Barra compacta de Alerta Rápida */}
