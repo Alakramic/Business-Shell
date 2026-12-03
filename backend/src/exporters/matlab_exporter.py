@@ -18,11 +18,15 @@ def _matlab_escape(text: str) -> str:
     return text.replace("'", "''")
 
 
-def _format_matlab_vector(values: List[float], per_line: int = 8) -> str:
-    """Formatea un vector numerico de Python como arreglo columna de MATLAB."""
+def _format_matlab_vector(values: List[float], per_line: int = 6) -> str:
+    """Formatea un vector numerico de Python como vector columna (m x 1) de MATLAB.
+
+    Usa punto y coma (;) entre cada elemento para preservar el orden cronologico
+    exacto en cualquier longitud m (evitando matrices 2D reordenadas por S(:)).
+    """
     chunks: List[str] = []
     for i in range(0, len(values), per_line):
-        row = ", ".join(f"{v:.10f}" for v in values[i : i + per_line])
+        row = "; ".join(f"{v:.10f}" for v in values[i : i + per_line])
         chunks.append(f"    {row}")
     return "[\n" + "; ...\n".join(chunks) + "\n]"
 
@@ -232,20 +236,27 @@ end
 fprintf('===========================================================================\\n');
 
 %% 6. Figura de 4 Paneles: subplot(2,2,...)
-figure('Name', ['Business Shell: ' profile_id], 'Color', 'w', 'Position', [80, 80, 1200, 760]);
+fig = figure('Name', ['Business Shell: ' profile_id], 'Color', 'w', 'Position', [80, 80, 1200, 760]);
+try
+    if isprop(fig, 'Theme')
+        fig.Theme = 'light';
+    end
+catch
+end
 
 % Panel 1: Serie Historica + Regresion Global y Local
-subplot(2, 2, 1);
-plot(t_global, S, 'Color', [0.35, 0.45, 0.58], 'LineWidth', 1.1); hold on;
-plot(t_global, S_hat_global, 'Color', [0.06, 0.25, 0.48], 'LineWidth', 1.8);
-plot(t_local_idx, S_hat_local, 'Color', [0.80, 0.18, 0.18], 'LineWidth', 2.2);
+ax1 = subplot(2, 2, 1);
+plot(t_global, S, 'Color', [0.35, 0.45, 0.58], 'LineWidth', 1.2); hold on;
+plot(t_global, S_hat_global, 'Color', [0.06, 0.25, 0.48], 'LineWidth', 1.9);
+plot(t_local_idx, S_hat_local, 'Color', [0.80, 0.18, 0.18], 'LineWidth', 2.3);
 grid on;
 title(sprintf('1. Minimos Cuadrados (R^2=%.5f)', R2_global));
 xlabel('Dia habil (t_k)'); ylabel('Indice de Costo S_t');
-legend('Observado S_t', sprintf('Global (d=%d)', poly_deg), 'Local (21d)', 'Location', 'northwest');
+lg1 = legend('Observado S_t', sprintf('Global (d=%d)', poly_deg), 'Local (21d)', 'Location', 'northwest');
+style_light_axes(ax1, lg1);
 
 % Panel 2: Perdida Exacta vs Taylor O1 vs Taylor O2
-subplot(2, 2, 2);
+ax2 = subplot(2, 2, 2);
 upper_ds = max(delta_s_max, 0.25 * S0);
 ds_grid = linspace(0, upper_ds, 40);
 L_ex = zeros(size(ds_grid));
@@ -257,21 +268,22 @@ for j = 1:length(ds_grid)
     L_o1(j) = tr.loss_o1;
     L_o2(j) = tr.loss_o2;
 end
-plot(ds_grid / S0 * 100, L_ex, 'k-', 'LineWidth', 2.0); hold on;
-plot(ds_grid / S0 * 100, L_o1, 'r--', 'LineWidth', 1.6);
-plot(ds_grid / S0 * 100, L_o2, 'b-.', 'LineWidth', 1.8);
+plot(ds_grid / S0 * 100, L_ex, 'k-', 'LineWidth', 2.1); hold on;
+plot(ds_grid / S0 * 100, L_o1, 'r--', 'LineWidth', 1.7);
+plot(ds_grid / S0 * 100, L_o2, 'b-.', 'LineWidth', 1.9);
 grid on;
 title(sprintf('2. Erosion No Lineal vs Taylor (eta=%.2f)', eta));
 xlabel('Choque Relativo Delta S / S_0 (%)'); ylabel('Perdida de Capital');
-legend('Exacta', 'Taylor Orden 1', 'Taylor Orden 2', 'Location', 'northwest');
+lg2 = legend('Exacta', 'Taylor Orden 1', 'Taylor Orden 2', 'Location', 'northwest');
+style_light_axes(ax2, lg2);
 
 % Panel 3: Campana de Distribucion Normal (T = 90d) y Cola VaR (Simpson 1/3)
-subplot(2, 2, 3);
+ax3 = subplot(2, 2, 3);
 c90 = var_cvar_simpson_pure(mu_d, sigma_d, 90, z_alpha, simpson_n, eff_mult);
 if c90.sigma_eff > 1e-15
     x_bell = linspace(c90.mu_t - 4*c90.sigma_eff, c90.mu_t + 5*c90.sigma_eff, 200);
     p_bell = (1.0 / (c90.sigma_eff * sqrt(2*pi))) * exp(-0.5 * ((x_bell - c90.mu_t) / c90.sigma_eff).^2);
-    plot(x_bell * 100, p_bell, 'Color', [0.06, 0.25, 0.48], 'LineWidth', 1.8); hold on;
+    plot(x_bell * 100, p_bell, 'Color', [0.06, 0.25, 0.48], 'LineWidth', 1.9); hold on;
     mask = x_bell >= c90.x_alpha;
     x_tail = x_bell(mask);
     p_tail_y = p_bell(mask);
@@ -280,14 +292,16 @@ if c90.sigma_eff > 1e-15
     grid on;
     title(sprintf('3. Simpson 1/3 VaR/CVaR 90d (P=%.5f)', c90.p_tail));
     xlabel('Retorno Acumulado (%)'); ylabel('Densidad p(x)');
-    legend('Densidad N(mu_T, sigma_eff^2)', 'Cola VaR / CVaR', 'Location', 'northeast');
+    lg3 = legend('Densidad N(mu_T, sigma_{{eff}}^2)', 'Cola VaR / CVaR', 'Location', 'northeast');
+    style_light_axes(ax3, lg3);
 else
     title('3. Distribucion Degenerada (sigma_d = 0)');
     grid on;
+    style_light_axes(ax3, []);
 end
 
 % Panel 4: Evolucion Temporal Multi-Horizonte R(t)
-subplot(2, 2, 4);
+ax4 = subplot(2, 2, 4);
 t_eval = [1, 5, 10, 15, 20, 30, 45, 60, 75, 90, 120, 150, 180, 210, 240, 270, 300, 330, 365];
 rt_curve = zeros(size(t_eval));
 r4_curve = zeros(size(t_eval));
@@ -309,13 +323,28 @@ for j = 1:length(t_eval)
     r4_curve(j) = aj.r_comp(4);
 end
 plot(t_eval, rt_curve, 'Color', [0.06, 0.25, 0.48], 'LineWidth', 2.0); hold on;
-plot(t_eval, r4_curve, 'Color', [0.85, 0.33, 0.10], 'LineStyle', '--', 'LineWidth', 1.6);
+plot(t_eval, r4_curve, 'Color', [0.85, 0.33, 0.10], 'LineStyle', '--', 'LineWidth', 1.7);
 grid on;
 title('4. Evolucion Multi-Horizonte R(t)');
 xlabel('Horizonte T (dias)'); ylabel('Indice de Riesgo (%)');
 ylim([0, 100]);
-legend('R_{{Total}}(T)', 'R_4 Alerta Externa(T)', 'Location', 'northwest');
+lg4 = legend('R_{{Total}}(T)', 'R_4 Alerta Externa(T)', 'Location', 'northwest');
+style_light_axes(ax4, lg4);
 
+end
+
+function style_light_axes(ax, lg)
+    set(ax, 'Color', 'w', 'XColor', [0.15, 0.18, 0.24], 'YColor', [0.15, 0.18, 0.24], ...
+        'GridColor', [0.78, 0.82, 0.88]);
+    if isprop(ax, 'GridAlpha')
+        set(ax, 'GridAlpha', 0.9);
+    end
+    set(get(ax, 'Title'), 'Color', [0.06, 0.16, 0.26]);
+    set(get(ax, 'XLabel'), 'Color', [0.15, 0.18, 0.24]);
+    set(get(ax, 'YLabel'), 'Color', [0.15, 0.18, 0.24]);
+    if nargin >= 2 && ~isempty(lg)
+        set(lg, 'Color', 'w', 'TextColor', [0.10, 0.14, 0.20], 'EdgeColor', [0.78, 0.82, 0.88]);
+    end
 end
 
 %% ===================== FUNCIONES NUMERICAS PURAS ===================== %%

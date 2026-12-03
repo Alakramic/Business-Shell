@@ -174,6 +174,12 @@ def test_export_matlab_script_structure_and_purity() -> None:
     assert "fprintf(" in code and "%.5f" in code
     assert "subplot(2, 2, 1)" in code
     assert "subplot(2, 2, 4)" in code
+    assert "style_light_axes" in code
+    # Verificar que S se exporta como vector columna puro (separado por ';' y nunca por ',')
+    s_block = code.split("S = [\n", 1)[1].split("\n];", 1)[0]
+    assert "," not in s_block, "S no debe ser matriz 2D (S(:) desordenaria la serie en orden columna-mayor)"
+    parsed_s = [float(tok.strip()) for tok in s_block.replace("...", "").split(";") if tok.strip()]
+    assert len(parsed_s) == 240
     # Sin llamadas a toolboxes de pago ni polyfit
     for forbidden_fn in ("polyfit(", "normcdf(", "norminv(", "normpdf(", "trapz("):
         assert forbidden_fn not in code
